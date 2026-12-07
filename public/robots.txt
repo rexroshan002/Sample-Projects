@@ -25,4 +25,4 @@ Allow: /
 User-agent: Google-Extended
 Allow: /
 
-Sitemap: https://rexroshan002.github.io/frontend-practice-library/sitemap.xml
+Sitemap: https://rexroshan002.github.io/Sample-Projects/sitemap.xml

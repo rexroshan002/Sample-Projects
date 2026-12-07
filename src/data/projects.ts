@@ -35,7 +35,6 @@ export interface ProjectEntry {
   previewImage?: string;
   stageKind: StageVisualKind;
   sourceFiles: SourceFileSpec[];
-  repairsApplied?: string;
 }
 
 export interface TrackMeta {
@@ -102,7 +101,6 @@ export const PROJECTS: ProjectEntry[] = [
       { label: 'style.css', path: '01-ui-layouts/responsive-flex-layout/css/style.css', language: 'css' },
       { label: 'main.js', path: '01-ui-layouts/responsive-flex-layout/js/main.js', language: 'javascript' },
     ],
-    repairsApplied: 'Built 4-stage cloud workflow persisted in localStorage: streaming CLI + 5-region latency tester, resource pricing sliders, Node/Python/Go/Rust API sandbox, and cross-page Deploy Wizard.',
   },
   {
     id: 'acme-agency-landing',
@@ -123,7 +121,6 @@ export const PROJECTS: ProjectEntry[] = [
       { label: 'style.css', path: '01-ui-layouts/acme-agency-landing/css/style.css', language: 'css' },
       { label: 'main.js', path: '01-ui-layouts/acme-agency-landing/js/main.js', language: 'javascript' },
     ],
-    repairsApplied: 'Engineered 3-page stateful pipeline: filterable case-study work, deliverables/urgency/squad estimator with live sprint roadmap, and pre-filled SOW proposal generator.',
   },
   {
     id: 'acme-product-landing',
@@ -142,7 +139,6 @@ export const PROJECTS: ProjectEntry[] = [
       { label: 'style.css', path: '01-ui-layouts/acme-product-landing/css/style.css', language: 'css' },
       { label: 'main.js', path: '01-ui-layouts/acme-product-landing/js/main.js', language: 'javascript' },
     ],
-    repairsApplied: 'Built 3-stage ecosystem: Desktop/Mobile/Spatial comparison, multi-track Web Audio player with Canvas spectrum & reorderable queue, and Gift Card designer + wallet redemption.',
   },
   {
     id: 'acrylic-art-gallery',
@@ -161,7 +157,6 @@ export const PROJECTS: ProjectEntry[] = [
       { label: 'style.css', path: '01-ui-layouts/acrylic-art-gallery/css/style.css', language: 'css' },
       { label: 'main.js', path: '01-ui-layouts/acrylic-art-gallery/js/main.js', language: 'javascript' },
     ],
-    repairsApplied: 'Built 3-stage collector flow: filterable 7-piece exhibition, interactive wall-tone/lighting/float-frame studio, and numbered Digital COA ledger persisted in localStorage.',
   },
   {
     id: 'apple-product-landing',
@@ -179,7 +174,6 @@ export const PROJECTS: ProjectEntry[] = [
       { label: 'style.css', path: '01-ui-layouts/apple-product-landing/css/style.css', language: 'css' },
       { label: 'main.js', path: '01-ui-layouts/apple-product-landing/js/main.js', language: 'javascript' },
     ],
-    repairsApplied: 'Rebuilt into 4-stage India commerce app: catalog + comparison matrix, finish/storage/AppleCare+/trade-in configurator, pincode/promo IGST bag, and 3-step printable GST invoice.',
   },
   {
     id: 'beach-travel-landing',
@@ -198,7 +192,6 @@ export const PROJECTS: ProjectEntry[] = [
       { label: 'style.css', path: '01-ui-layouts/beach-travel-landing/css/style.css', language: 'css' },
       { label: 'app.js', path: '01-ui-layouts/beach-travel-landing/js/app.js', language: 'javascript' },
     ],
-    repairsApplied: 'Built 3-stage coastal journey: seasonal tide/visibility widget, date/villa/excursion tariff calculator with eco levy, and printable day-by-day itinerary stored in localStorage.',
   },
   {
     id: 'blur-landing-page',
@@ -217,7 +210,6 @@ export const PROJECTS: ProjectEntry[] = [
       { label: 'style.css', path: '01-ui-layouts/blur-landing-page/style.css', language: 'css' },
       { label: 'main.js', path: '01-ui-layouts/blur-landing-page/main.js', language: 'javascript' },
     ],
-    repairsApplied: 'Upgraded to 3-stage studio app: Hover/Sharp/Bokeh aperture telemetry hero, filterable production reels with camera/lens specs, and instant shoot quote & call sheet wizard.',
   },
   {
     id: 'netflix-landing',
@@ -236,7 +228,6 @@ export const PROJECTS: ProjectEntry[] = [
       { label: 'style.css', path: '01-ui-layouts/netflix-landing/CSS/style.css', language: 'css' },
       { label: 'main.js', path: '01-ui-layouts/netflix-landing/Js/main.js', language: 'javascript' },
     ],
-    repairsApplied: 'Built 3-stage streaming flow: INR/USD/EUR/GBP plan matrix, genre-filtered catalog + Canvas/Web Audio trailer scrubber + persistent My List, and 3-step member onboarding.',
   },
   {
     id: 'parallax-landing',
@@ -255,7 +246,6 @@ export const PROJECTS: ProjectEntry[] = [
       { label: 'style.css', path: '01-ui-layouts/parallax-landing/css/style.css', language: 'css' },
       { label: 'main.js', path: '01-ui-layouts/parallax-landing/js/main.js', language: 'javascript' },
     ],
-    repairsApplied: 'Upgraded with reduced-motion-safe multi-layer parallax calibration, IntersectionObserver Chapter Rail, 3-reel Canvas + Web Audio scrubber, Light/Dark paper toggle, and Dossier export.',
   },
   {
     id: 'parallax-multi-section',
@@ -274,7 +264,6 @@ export const PROJECTS: ProjectEntry[] = [
       { label: 'style.css', path: '01-ui-layouts/parallax-multi-section/css/style.css', language: 'css' },
       { label: 'main.js', path: '01-ui-layouts/parallax-multi-section/js/main.js', language: 'javascript' },
     ],
-    repairsApplied: 'Built 3-stage monograph reader: fixed-parallax chapters with IntersectionObserver rail, 6-plate interactive archive & elevation spec drawer, paper/type toggles, and downloadable Edition Manifest.',
   },
   {
     id: 'pluralsight-homepage',
@@ -293,7 +282,6 @@ export const PROJECTS: ProjectEntry[] = [
       { label: 'style.css', path: '01-ui-layouts/pluralsight-homepage/css/style.css', language: 'css' },
       { label: 'main.js', path: '01-ui-layouts/pluralsight-homepage/js/main.js', language: 'javascript' },
     ],
-    repairsApplied: 'Built 2-stage stateful portal: Sign In/Sign Up/SSO with Shannon entropy meter & 1-click demo autofill unlocking a persisted Skill Path Tracker and 5-question Skill IQ diagnostic.',
   },
   {
     id: 'shoe-store-landing',
@@ -312,7 +300,6 @@ export const PROJECTS: ProjectEntry[] = [
       { label: 'style.css', path: '01-ui-layouts/shoe-store-landing/css/style.css', language: 'css' },
       { label: 'main.js', path: '01-ui-layouts/shoe-store-landing/js/main.js', language: 'javascript' },
     ],
-    repairsApplied: 'Upgraded to 3-stage sneaker studio: pointer 3D tilt & colorway switcher, US/UK/EU size converter + midsole density telemetry, and size-locked Quick-Bag with promo codes.',
   },
 
   // ── 02 DOM PROJECTS (6) ──
@@ -333,7 +320,6 @@ export const PROJECTS: ProjectEntry[] = [
       { label: 'style.css', path: '02-dom-projects/event-countdown-timer/css/style.css', language: 'css' },
       { label: 'main.js', path: '02-dom-projects/event-countdown-timer/js/main.js', language: 'javascript' },
     ],
-    repairsApplied: 'Built 3-stage command center: multi-event radar with IST/UTC/EST/PST/JST conversion, 3D flip digits + Canvas starfield + Focus Mode (F), and localStorage Custom Event Builder with .ics export.',
   },
   {
     id: 'image-carousel-slider',
@@ -351,7 +337,6 @@ export const PROJECTS: ProjectEntry[] = [
       { label: 'style.css', path: '02-dom-projects/image-carousel-slider/css/style.css', language: 'css' },
       { label: 'main.js', path: '02-dom-projects/image-carousel-slider/js/main.js', language: 'javascript' },
     ],
-    repairsApplied: 'Built 3-stage travel atlas: zero-dependency 3D perspective coverflow with bespoke SVG destination plates, seasonal Field Guide drawer, and persistent multi-stop trip budget planner with .txt export.',
   },
   {
     id: 'marvel-slider',
@@ -370,7 +355,6 @@ export const PROJECTS: ProjectEntry[] = [
       { label: 'style.css', path: '02-dom-projects/marvel-slider/css/style.css', language: 'css' },
       { label: 'main.js', path: '02-dom-projects/marvel-slider/js/main.js', language: 'javascript' },
     ],
-    repairsApplied: 'Built 3-stage multiverse suite: diagonal split-mask hero slider with Web Audio swooshes, Power-Grid Dossier drawer, and persistent 3-hero Strike Squad Synergy & Role Balance Calculator.',
   },
   {
     id: 'rock-paper-scissors-game',
@@ -389,7 +373,6 @@ export const PROJECTS: ProjectEntry[] = [
       { label: 'style.css', path: '02-dom-projects/rock-paper-scissors-game/css/style.css', language: 'css' },
       { label: 'main.js', path: '02-dom-projects/rock-paper-scissors-game/js/main.js', language: 'javascript' },
     ],
-    repairsApplied: 'Built 3-stage arena: Best-of-3/5/Endless + Random/Markov/Counter-Bot AI, animated 3-2-1 SVG hands with Web Audio SFX & ×1–×5 streaks (R/P/S/M/L), and persistent Telemetry & Leaderboard drawer.',
   },
   {
     id: 'scroll-animation-effects',
@@ -408,7 +391,6 @@ export const PROJECTS: ProjectEntry[] = [
       { label: 'style.css', path: '02-dom-projects/scroll-animation-effects/css/style.css', language: 'css' },
       { label: 'main.js', path: '02-dom-projects/scroll-animation-effects/js/main.js', language: 'javascript' },
     ],
-    repairsApplied: 'Built 3-stage creator studio: cubic-bezier expanding panels with category filters & Web Audio snaps, Media Kit & Rate Card drawer with handle copy, and persistent Campaign Roster shortlist + brief export.',
   },
   {
     id: 'scroll-image-gallery',
@@ -427,7 +409,6 @@ export const PROJECTS: ProjectEntry[] = [
       { label: 'style.css', path: '02-dom-projects/scroll-image-gallery/css/style.css', language: 'css' },
       { label: 'main.js', path: '02-dom-projects/scroll-image-gallery/js/main.js', language: 'javascript' },
     ],
-    repairsApplied: 'Built 3-stage darkroom: masonry gallery with genre & focal-length filters, EXIF/LUT hex swatches + interactive Before/After grade slider + Fine-Art Print quote drawer, and fullscreen lightbox (←/→/Esc/I).',
   },
 
   // ── 03 LOGIC APPS (4) ──
@@ -447,7 +428,6 @@ export const PROJECTS: ProjectEntry[] = [
       { label: 'style.css', path: '03-logic-apps/minesweeper-js-game/css/style.css', language: 'css' },
       { label: 'main.js', path: '03-logic-apps/minesweeper-js-game/js/main.js', language: 'javascript' },
     ],
-    repairsApplied: 'Built 3-stage Minesweeper Pro: custom grid & shareable deterministic seeds, Web Audio SFX + Canvas detonation FX + Chord Reveal + 3-hint Tactical Scanner (H), and persistent 3BV/clicks-per-sec Records Vault.',
   },
   {
     id: 'password-generator-app',
@@ -466,7 +446,6 @@ export const PROJECTS: ProjectEntry[] = [
       { label: 'style.css', path: '03-logic-apps/password-generator-app/css/style.css', language: 'css' },
       { label: 'main.js', path: '03-logic-apps/password-generator-app/js/main.js', language: 'javascript' },
     ],
-    repairsApplied: 'Built 3-stage crypto suite: Web Crypto random + Diceware passphrase modes with mechanical ticks, live Shannon entropy & 100B/s GPU crack-time + weak-pattern audit, and searchable JSON-exportable vault with 15s clipboard clear.',
   },
   {
     id: 'auth-ui-localstorage',
@@ -484,7 +463,6 @@ export const PROJECTS: ProjectEntry[] = [
       { label: 'style.css', path: '03-logic-apps/auth-ui-localstorage/css/style.css', language: 'css' },
       { label: 'main.js', path: '03-logic-apps/auth-ui-localstorage/js/main.js', language: 'javascript' },
     ],
-    repairsApplied: 'Built 3-stage Reading OS: Grid/Table switcher with status tabs & quick page logging, Book Inspector drawer with star ratings & completion ETA, Annual Goal modal, 5s Undo-Delete toast, and FileReader JSON backup.',
   },
   {
     id: 'contacts-manager-app',
@@ -503,7 +481,6 @@ export const PROJECTS: ProjectEntry[] = [
       { label: 'style.css', path: '03-logic-apps/contacts-manager-app/css/style.css', language: 'css' },
       { label: 'main.js', path: '03-logic-apps/contacts-manager-app/js/main.js', language: 'javascript' },
     ],
-    repairsApplied: 'Built 3-stage Pulse CRM: A–Z quick-jump & safe <mark> search highlighting, Contact Profile + Activity Timeline drawer with 1-click .vcf vCard export, and multi-select bulk tag/delete with 5s Undo + CSV/JSON export.',
   },
 
   // ── 04 ADVANCED UI (4) ──
@@ -524,7 +501,6 @@ export const PROJECTS: ProjectEntry[] = [
       { label: 'style.css', path: '04-advanced-ui/microsoft-homepage-clone/css/style.css', language: 'css' },
       { label: 'main.js', path: '04-advanced-ui/microsoft-homepage-clone/js/main.js', language: 'javascript' },
     ],
-    repairsApplied: 'Built 4-stage Fluent 2 storefront: Mica header + 4-column Mega-Menu + auto-progress carousel, ⌘K Search & 3-device Spec Compare modal, Surface/Copilot+ Configurator drawer, and Personal/Enterprise (-8%) bag checkout.',
   },
   {
     id: 'personal-portfolio-v1',
@@ -543,7 +519,6 @@ export const PROJECTS: ProjectEntry[] = [
       { label: 'style.css', path: '04-advanced-ui/personal-portfolio-v1/css/style.css', language: 'css' },
       { label: 'main.js', path: '04-advanced-ui/personal-portfolio-v1/js/main.js', language: 'javascript' },
     ],
-    repairsApplied: 'Built 3-stage interactive portfolio: Dark/Light theme + magnetic physics + Web Audio clicks, React/TypeScript/WebGL/Automation filter + Case-Study Dossier modal, and persistent Scoped Inquiry receipt drawer.',
   },
   {
     id: 'lume-modern-website',
@@ -565,7 +540,6 @@ export const PROJECTS: ProjectEntry[] = [
       { label: 'style.css', path: '04-advanced-ui/lume-modern-website/css/style.css', language: 'css' },
       { label: 'main.js', path: '04-advanced-ui/lume-modern-website/js/main.js', language: 'javascript' },
     ],
-    repairsApplied: 'Built 4-page stateful studio pipeline: interactive Product Tour & Studio Benchmarks, Monthly/Annual (-20%) Plan & Sprint Configurator + Spec Drawer, and auto-hydrated Printable Kickoff Receipt persisted in localStorage.',
   },
   {
     id: 'responsive-grid-demo',
@@ -584,8 +558,6 @@ export const PROJECTS: ProjectEntry[] = [
       { label: 'style.css', path: '04-advanced-ui/responsive-grid-demo/css/style.css', language: 'css' },
       { label: 'main.js', path: '04-advanced-ui/responsive-grid-demo/js/main.js', language: 'javascript' },
     ],
-    repairsApplied: 'Built 3-stage digital agency app: asymmetric CSS Grid hero with Monthly/Annual (-20%) billing switcher, Deliverable Breakdown drawer + fullscreen keyboard Lightbox, and persistent Retainer Booking modal.',
   },
 ];
 
-export const REPAIRED_PROJECTS = PROJECTS.filter((p) => Boolean(p.repairsApplied));

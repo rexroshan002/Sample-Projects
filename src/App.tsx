@@ -1,8 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowUpRight, RotateCcw, Wrench } from 'lucide-react';
+import { ArrowUpRight, RotateCcw } from 'lucide-react';
 import {
   PROJECTS,
-  REPAIRED_PROJECTS,
   TRACKS,
   type FilterId,
   type ProjectEntry,
@@ -219,8 +218,6 @@ export function App() {
             <span>{TRACKS.length} progression tracks</span>
             <span aria-hidden="true">·</span>
             <span>{PROJECTS.filter((p) => p.featured).length} featured builds</span>
-            <span aria-hidden="true">·</span>
-            <span>{REPAIRED_PROJECTS.length} demos repaired</span>
           </div>
         </section>
 
@@ -349,55 +346,6 @@ export function App() {
           </div>
         </section>
 
-        {/* Demo Repairs Section */}
-        <section
-          id="repairs"
-          aria-labelledby="repairs-heading"
-          className="scroll-mt-20 border-t border-[var(--border-subtle)] py-14"
-        >
-          <div className="mb-7 max-w-[56ch]">
-            <h2
-              id="repairs-heading"
-              className="font-heading text-[22px] font-semibold tracking-tight text-[var(--text-primary)]"
-            >
-              Demo Repairs Applied
-            </h2>
-            <p className="mt-1.5 text-[13.5px] leading-relaxed text-[var(--text-secondary)]">
-              Targeted fixes made to preserve original layouts while eliminating broken Linux paths,
-              expired countdown timestamps, defunct image URLs, and markup typos.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
-            {REPAIRED_PROJECTS.map((project) => (
-              <button
-                key={project.id}
-                type="button"
-                onClick={() => handleOpenProject(project)}
-                className="flex items-start justify-between gap-4 rounded-[14px] border border-[var(--border-subtle)] bg-[var(--surface)] px-4 py-3.5 text-left cursor-pointer transition-colors duration-150 hover:border-[var(--border)]"
-              >
-                <div className="min-w-0">
-                  <div className="flex items-center gap-2">
-                    <Wrench className="h-3.5 w-3.5 shrink-0 text-[var(--accent)]" aria-hidden="true" />
-                    <span className="font-heading text-[13.5px] font-semibold text-[var(--text-primary)]">
-                      {project.title}
-                    </span>
-                    <span className="text-[11.5px] text-[var(--text-tertiary)]">
-                      · {project.trackLabel}
-                    </span>
-                  </div>
-                  <p className="mt-1 text-[12.5px] leading-relaxed text-[var(--text-secondary)]">
-                    {project.repairsApplied}
-                  </p>
-                </div>
-                <ArrowUpRight
-                  className="mt-0.5 h-4 w-4 shrink-0 text-[var(--text-tertiary)]"
-                  aria-hidden="true"
-                />
-              </button>
-            ))}
-          </div>
-        </section>
         {/* Architecture & FAQ Reference (AEO / Answer-Engine Ready) */}
         <section
           id="faq"

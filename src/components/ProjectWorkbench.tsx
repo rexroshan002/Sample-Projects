@@ -10,7 +10,6 @@ import {
   RotateCw,
   Smartphone,
   Tablet,
-  Wrench,
   X,
 } from 'lucide-react';
 import type { ProjectEntry } from '../data/projects';
@@ -295,16 +294,6 @@ export function ProjectWorkbench({
             </button>
           </div>
         </div>
-
-        {/* Optional concise repair banner when fixes were applied to this demo */}
-        {project.repairsApplied && (
-          <div className="flex items-center gap-2 border-b border-[var(--border-subtle)] bg-[var(--accent-soft)] px-4 py-2 text-[12px] text-[var(--text-primary)]">
-            <Wrench className="h-3.5 w-3.5 shrink-0 text-[var(--accent)]" aria-hidden="true" />
-            <span className="truncate">
-              <strong className="font-medium">Demo repaired:</strong> {project.repairsApplied}
-            </span>
-          </div>
-        )}
 
         {/* Main Workbench Content Area */}
         <div

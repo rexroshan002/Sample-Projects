@@ -9,7 +9,7 @@ const PUBLIC_DIR = path.resolve(ROOT, 'public');
 const ALLOWED_TRACKS = ['01-ui-layouts', '02-dom-projects', '03-logic-apps', '04-advanced-ui'];
 
 function normalizeSiteUrl(raw?: string): string {
-  const fallback = 'https://rexroshan002.github.io/frontend-practice-library/';
+  const fallback = 'https://rexroshan002.github.io/Sample-Projects/';
   const trimmed = (raw || fallback).trim();
   return trimmed.endsWith('/') ? trimmed : `${trimmed}/`;
 }
@@ -144,9 +144,6 @@ function generateLlmsFullTxt(siteUrl: string): string {
     lines.push(`- Workbench Deep Link: ${deepLink}`);
     lines.push(`- Summary: ${p.summary}`);
     lines.push(`- Key Capabilities: ${p.tags.join(', ')}`);
-    if (p.repairsApplied) {
-      lines.push(`- Engineering Notes: ${p.repairsApplied}`);
-    }
     lines.push(`- Source Files: ${p.sourceFiles.map((s) => s.path).join(', ')}`);
     lines.push('');
   }
@@ -224,7 +221,7 @@ async function run() {
       /(<meta name="twitter:image" id="twitter-image" content=")[^"]+(")/,
       `$1${absoluteOgImage}$2`
     )
-    .replace(/https:\/\/rexroshan002\.github\.io\/frontend-practice-library\//g, siteUrl);
+    .replace(/https:\/\/rexroshan002\.github\.io\/Sample-Projects\//g, siteUrl);
 
   await fs.writeFile(distIndexPath, distHtml, 'utf-8');
 

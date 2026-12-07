@@ -76,13 +76,6 @@ export function Header({
           >
             Tracks
           </button>
-          <button
-            type="button"
-            onClick={() => navigateToSection('repairs')}
-            className="whitespace-nowrap shrink-0 cursor-pointer text-[var(--text-secondary)] transition-colors duration-150 hover:text-[var(--text-primary)]"
-          >
-            Repairs
-          </button>
         </nav>
 
         {/* Zone 3: Single primary action (+ compact mobile menu trigger on small screens) */}
@@ -137,13 +130,6 @@ export function Header({
               className="flex h-10 items-center rounded-[10px] px-3 text-left text-[13px] font-medium text-[var(--text-primary)] hover:bg-[var(--surface-subtle)] cursor-pointer"
             >
               Tracks
-            </button>
-            <button
-              type="button"
-              onClick={() => navigateToSection('repairs')}
-              className="flex h-10 items-center rounded-[10px] px-3 text-left text-[13px] font-medium text-[var(--text-primary)] hover:bg-[var(--surface-subtle)] cursor-pointer"
-            >
-              Repairs
             </button>
           </div>
         </nav>

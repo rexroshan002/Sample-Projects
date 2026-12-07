@@ -2,10 +2,10 @@
 
 > Curated interactive showcase of 27 standalone HTML, CSS, and JavaScript web applications organized across 4 engineering tracks, featuring live desktop/tablet/mobile viewport testing, syntax-highlighted source code inspection, and automated CSS design-rules extraction.
 
-- Live Hub: https://rexroshan002.github.io/frontend-practice-library/
+- Live Hub: https://rexroshan002.github.io/Sample-Projects/
 - Author: Rex Roshan (https://github.com/rexroshan002)
-- Full Reference Index: https://rexroshan002.github.io/frontend-practice-library/llms-full.txt
-- XML Sitemap: https://rexroshan002.github.io/frontend-practice-library/sitemap.xml
+- Full Reference Index: https://rexroshan002.github.io/Sample-Projects/llms-full.txt
+- XML Sitemap: https://rexroshan002.github.io/Sample-Projects/sitemap.xml
 - Architecture: React + Vite Showcase Hub wrapping 27 zero-framework vanilla HTML/CSS/JS standalone apps with localStorage persistence, synthesized Web Audio feedback, keyboard shortcuts, and prefers-reduced-motion support.
 
 ## Learning Tracks
@@ -13,41 +13,41 @@
 ### Track 01: UI Layouts (12 projects)
 Responsive landing pages, flexbox/grid compositions, glassmorphism, and parallax layouts.
 
-- [Loruki Cloud Hosting](https://rexroshan002.github.io/frontend-practice-library/demos/01-ui-layouts/responsive-flex-layout/index.html): 4-stage cloud platform with streaming CLI simulator, vCPU/RAM resource calculator, runnable SDK sandbox, and Deploy Wizard.
-- [Acme Digital Studio](https://rexroshan002.github.io/frontend-practice-library/demos/01-ui-layouts/acme-agency-landing/index.html): 3-page digital agency workflow linking filterable case studies to an interactive Scope Estimator and live SOW Proposal Generator.
-- [myTunes Spatial Ecosystem](https://rexroshan002.github.io/frontend-practice-library/demos/01-ui-layouts/acme-product-landing/index.html): 3-stage spatial media hub with device tier comparison, Web Audio synth deck & queue manager, and Gift Card Redemption simulator.
-- [Curated Acrylic Gallery](https://rexroshan002.github.io/frontend-practice-library/demos/01-ui-layouts/acrylic-art-gallery/index.html): 3-stage gallery with style/size filters, Wall-Scale & Frame Preview Studio, and printable Digital Certificate of Authenticity.
-- [Rex Store India Flagship](https://rexroshan002.github.io/frontend-practice-library/demos/01-ui-layouts/apple-product-landing/index.html): 4-stage flagship hardware store with 3-device Spec Matrix, trade-in/EMI configurator, 18% IGST bag, and printable GST invoice.
-- [The River Coastal Retreat](https://rexroshan002.github.io/frontend-practice-library/demos/01-ui-layouts/beach-travel-landing/index.html): 3-stage coastal retreat with seasonal tide/weather guide, itemized Villa & Expedition Builder, and printable saved Itinerary.
-- [Roshan Media Optical Focus](https://rexroshan002.github.io/frontend-practice-library/demos/01-ui-layouts/blur-landing-page/index.html): 3-stage production studio with optical lens hero modes, filterable cinema reels & gear specs, and instant Shoot Booking Wizard.
-- [StreamVault 2026 Streaming](https://rexroshan002.github.io/frontend-practice-library/demos/01-ui-layouts/netflix-landing/index.html): 3-stage streaming platform with multi-currency 4K plans, genre-filterable Canvas trailer deck, My List, and 3-step onboarding.
-- [Streamline Depth Parallax](https://rexroshan002.github.io/frontend-practice-library/demos/01-ui-layouts/parallax-landing/index.html): 3-stage storytelling showcase with reduced-motion-safe parallax, Chapter Rail, Canvas Showreel scrubber, and Dossier export.
-- [Spatial Architecture Monograph](https://rexroshan002.github.io/frontend-practice-library/demos/01-ui-layouts/parallax-multi-section/index.html): 3-stage architectural reader with Chapter Progress Rail, 6-plate scrubber + Spec Drawer, Light/Dark paper, and Edition Manifest.
-- [Sluralpright Developer Portal](https://rexroshan002.github.io/frontend-practice-library/demos/01-ui-layouts/pluralsight-homepage/index.html): 2-stage developer portal transitioning from entropy-checked Auth & SSO into a live Skill IQ Quiz and Course Progress Dashboard.
-- [AERO-X 3D Sneaker Studio](https://rexroshan002.github.io/frontend-practice-library/demos/01-ui-layouts/shoe-store-landing/index.html): 3-stage sneaker studio with cursor-tracking 3D tilt, US/UK/EU fit & midsole telemetry customizer, and promo reservation bag.
+- [Loruki Cloud Hosting](https://rexroshan002.github.io/Sample-Projects/demos/01-ui-layouts/responsive-flex-layout/index.html): 4-stage cloud platform with streaming CLI simulator, vCPU/RAM resource calculator, runnable SDK sandbox, and Deploy Wizard.
+- [Acme Digital Studio](https://rexroshan002.github.io/Sample-Projects/demos/01-ui-layouts/acme-agency-landing/index.html): 3-page digital agency workflow linking filterable case studies to an interactive Scope Estimator and live SOW Proposal Generator.
+- [myTunes Spatial Ecosystem](https://rexroshan002.github.io/Sample-Projects/demos/01-ui-layouts/acme-product-landing/index.html): 3-stage spatial media hub with device tier comparison, Web Audio synth deck & queue manager, and Gift Card Redemption simulator.
+- [Curated Acrylic Gallery](https://rexroshan002.github.io/Sample-Projects/demos/01-ui-layouts/acrylic-art-gallery/index.html): 3-stage gallery with style/size filters, Wall-Scale & Frame Preview Studio, and printable Digital Certificate of Authenticity.
+- [Rex Store India Flagship](https://rexroshan002.github.io/Sample-Projects/demos/01-ui-layouts/apple-product-landing/index.html): 4-stage flagship hardware store with 3-device Spec Matrix, trade-in/EMI configurator, 18% IGST bag, and printable GST invoice.
+- [The River Coastal Retreat](https://rexroshan002.github.io/Sample-Projects/demos/01-ui-layouts/beach-travel-landing/index.html): 3-stage coastal retreat with seasonal tide/weather guide, itemized Villa & Expedition Builder, and printable saved Itinerary.
+- [Roshan Media Optical Focus](https://rexroshan002.github.io/Sample-Projects/demos/01-ui-layouts/blur-landing-page/index.html): 3-stage production studio with optical lens hero modes, filterable cinema reels & gear specs, and instant Shoot Booking Wizard.
+- [StreamVault 2026 Streaming](https://rexroshan002.github.io/Sample-Projects/demos/01-ui-layouts/netflix-landing/index.html): 3-stage streaming platform with multi-currency 4K plans, genre-filterable Canvas trailer deck, My List, and 3-step onboarding.
+- [Streamline Depth Parallax](https://rexroshan002.github.io/Sample-Projects/demos/01-ui-layouts/parallax-landing/index.html): 3-stage storytelling showcase with reduced-motion-safe parallax, Chapter Rail, Canvas Showreel scrubber, and Dossier export.
+- [Spatial Architecture Monograph](https://rexroshan002.github.io/Sample-Projects/demos/01-ui-layouts/parallax-multi-section/index.html): 3-stage architectural reader with Chapter Progress Rail, 6-plate scrubber + Spec Drawer, Light/Dark paper, and Edition Manifest.
+- [Sluralpright Developer Portal](https://rexroshan002.github.io/Sample-Projects/demos/01-ui-layouts/pluralsight-homepage/index.html): 2-stage developer portal transitioning from entropy-checked Auth & SSO into a live Skill IQ Quiz and Course Progress Dashboard.
+- [AERO-X 3D Sneaker Studio](https://rexroshan002.github.io/Sample-Projects/demos/01-ui-layouts/shoe-store-landing/index.html): 3-stage sneaker studio with cursor-tracking 3D tilt, US/UK/EU fit & midsole telemetry customizer, and promo reservation bag.
 
 ### Track 02: DOM Projects (6 projects)
 Event-driven sliders, live countdown timers, interactive games, and scroll animations.
 
-- [DevConnect Event Command Center](https://rexroshan002.github.io/frontend-practice-library/demos/02-dom-projects/event-countdown-timer/index.html): 3-stage countdown hub with multi-event radar, 5-timezone sync, 3D flip digits, Canvas particles, Focus Mode, and .ics calendar export.
-- [Global Travel 3D Coverflow Atlas](https://rexroshan002.github.io/frontend-practice-library/demos/02-dom-projects/image-carousel-slider/index.html): 3-stage 3D coverflow atlas with dynamic ambient color syncing, Destination Field Guide drawer, and Multi-Stop Trip Budget Planner.
-- [Multiverse Hero Dossier & Squad](https://rexroshan002.github.io/frontend-practice-library/demos/02-dom-projects/marvel-slider/index.html): 3-stage diagonal clip-path slider with per-hero ambient accents, Power-Grid Dossier drawer, and 3-Hero Strike Squad Synergy Builder.
-- [Tactical RPS Duel Arena](https://rexroshan002.github.io/frontend-practice-library/demos/02-dom-projects/rock-paper-scissors-game/index.html): 3-stage arcade duel arena with Best-of-3/5/Endless modes, Markov Pattern-Reader AI, 3-2-1 SVG hand shake, streaks, and Leaderboard.
-- [Expanding Creator Network Studio](https://rexroshan002.github.io/frontend-practice-library/demos/02-dom-projects/scroll-animation-effects/index.html): 3-stage spring-eased creator showcase with category filters, Media Kit & Rate Card drawer, and Campaign Roster Budget Calculator.
-- [Rex's Editography Darkroom](https://rexroshan002.github.io/frontend-practice-library/demos/02-dom-projects/scroll-image-gallery/index.html): 3-stage darkroom gallery with genre/focal filters, EXIF + Before/After Grade slider + Print Estimator drawer, and shutter-SFX Lightbox.
+- [DevConnect Event Command Center](https://rexroshan002.github.io/Sample-Projects/demos/02-dom-projects/event-countdown-timer/index.html): 3-stage countdown hub with multi-event radar, 5-timezone sync, 3D flip digits, Canvas particles, Focus Mode, and .ics calendar export.
+- [Global Travel 3D Coverflow Atlas](https://rexroshan002.github.io/Sample-Projects/demos/02-dom-projects/image-carousel-slider/index.html): 3-stage 3D coverflow atlas with dynamic ambient color syncing, Destination Field Guide drawer, and Multi-Stop Trip Budget Planner.
+- [Multiverse Hero Dossier & Squad](https://rexroshan002.github.io/Sample-Projects/demos/02-dom-projects/marvel-slider/index.html): 3-stage diagonal clip-path slider with per-hero ambient accents, Power-Grid Dossier drawer, and 3-Hero Strike Squad Synergy Builder.
+- [Tactical RPS Duel Arena](https://rexroshan002.github.io/Sample-Projects/demos/02-dom-projects/rock-paper-scissors-game/index.html): 3-stage arcade duel arena with Best-of-3/5/Endless modes, Markov Pattern-Reader AI, 3-2-1 SVG hand shake, streaks, and Leaderboard.
+- [Expanding Creator Network Studio](https://rexroshan002.github.io/Sample-Projects/demos/02-dom-projects/scroll-animation-effects/index.html): 3-stage spring-eased creator showcase with category filters, Media Kit & Rate Card drawer, and Campaign Roster Budget Calculator.
+- [Rex's Editography Darkroom](https://rexroshan002.github.io/Sample-Projects/demos/02-dom-projects/scroll-image-gallery/index.html): 3-stage darkroom gallery with genre/focal filters, EXIF + Before/After Grade slider + Print Estimator drawer, and shutter-SFX Lightbox.
 
 ### Track 03: Logic Apps (4 projects)
 State-heavy utilities and mini-games covering recursion, filtering, and localStorage persistence.
 
-- [Tactical Minesweeper Pro](https://rexroshan002.github.io/frontend-practice-library/demos/03-logic-apps/minesweeper-js-game/index.html): 3-stage tactical puzzle with Custom grid + Mulberry32 deterministic seeds, ripple reveal, Canvas blast particles, 3-hint Scanner, and 3BV stats.
-- [KeyForge Cryptographic Suite](https://rexroshan002.github.io/frontend-practice-library/demos/03-logic-apps/password-generator-app/index.html): 3-stage CSPRNG & Diceware passphrase generator with Shannon entropy + GPU crack-time analyzer and 15s auto-clearing Session Vault.
-- [Frost Pages Reading OS](https://rexroshan002.github.io/frontend-practice-library/demos/03-logic-apps/auth-ui-localstorage/index.html): 3-stage reading tracker with Grid/Table views, +15pp quick log, Page-Log & ETA Inspector drawer, Annual Goal modal, Undo toast, and JSON sync.
-- [Pulse CRM Contact OS](https://rexroshan002.github.io/frontend-practice-library/demos/03-logic-apps/contacts-manager-app/index.html): 3-stage CRM directory with A–Z rail, <mark> search highlighting, Activity Timeline + .vcf vCard export, bulk actions, and CSV/JSON backup.
+- [Tactical Minesweeper Pro](https://rexroshan002.github.io/Sample-Projects/demos/03-logic-apps/minesweeper-js-game/index.html): 3-stage tactical puzzle with Custom grid + Mulberry32 deterministic seeds, ripple reveal, Canvas blast particles, 3-hint Scanner, and 3BV stats.
+- [KeyForge Cryptographic Suite](https://rexroshan002.github.io/Sample-Projects/demos/03-logic-apps/password-generator-app/index.html): 3-stage CSPRNG & Diceware passphrase generator with Shannon entropy + GPU crack-time analyzer and 15s auto-clearing Session Vault.
+- [Frost Pages Reading OS](https://rexroshan002.github.io/Sample-Projects/demos/03-logic-apps/auth-ui-localstorage/index.html): 3-stage reading tracker with Grid/Table views, +15pp quick log, Page-Log & ETA Inspector drawer, Annual Goal modal, Undo toast, and JSON sync.
+- [Pulse CRM Contact OS](https://rexroshan002.github.io/Sample-Projects/demos/03-logic-apps/contacts-manager-app/index.html): 3-stage CRM directory with A–Z rail, <mark> search highlighting, Activity Timeline + .vcf vCard export, bulk actions, and CSV/JSON backup.
 
 ### Track 04: Advanced UI (4 projects)
 Multi-section corporate clones, responsive grid systems, and personal portfolio architecture.
 
-- [Microsoft Fluent 2 Flagship](https://rexroshan002.github.io/frontend-practice-library/demos/04-advanced-ui/microsoft-homepage-clone/index.html): 4-stage Fluent 2 storefront with Mica mega-menu, ⌘K Search + 3-Device Spec Compare, Surface Configurator, and Enterprise -8% Checkout.
-- [Rex Roshan Interactive Portfolio](https://rexroshan002.github.io/frontend-practice-library/demos/04-advanced-ui/personal-portfolio-v1/index.html): 3-stage developer portfolio with magnetic buttons, stack filter, Case-Study Dossier modal, and Scoped Project Inquiry receipt generator.
-- [AppTheme Product Studio](https://rexroshan002.github.io/frontend-practice-library/demos/04-advanced-ui/lume-modern-website/index.html): 4-page stateful product studio linking an interactive Product Tour to a Monthly/Annual Plan Configurator and Printable Kickoff Dossier.
-- [GridBizz Digital Agency](https://rexroshan002.github.io/frontend-practice-library/demos/04-advanced-ui/responsive-grid-demo/index.html): 3-stage asymmetric CSS Grid agency with Monthly/Annual billing switcher, Deliverable Drawer, keyboard Lightbox, and Booking Vault.
+- [Microsoft Fluent 2 Flagship](https://rexroshan002.github.io/Sample-Projects/demos/04-advanced-ui/microsoft-homepage-clone/index.html): 4-stage Fluent 2 storefront with Mica mega-menu, ⌘K Search + 3-Device Spec Compare, Surface Configurator, and Enterprise -8% Checkout.
+- [Rex Roshan Interactive Portfolio](https://rexroshan002.github.io/Sample-Projects/demos/04-advanced-ui/personal-portfolio-v1/index.html): 3-stage developer portfolio with magnetic buttons, stack filter, Case-Study Dossier modal, and Scoped Project Inquiry receipt generator.
+- [AppTheme Product Studio](https://rexroshan002.github.io/Sample-Projects/demos/04-advanced-ui/lume-modern-website/index.html): 4-page stateful product studio linking an interactive Product Tour to a Monthly/Annual Plan Configurator and Printable Kickoff Dossier.
+- [GridBizz Digital Agency](https://rexroshan002.github.io/Sample-Projects/demos/04-advanced-ui/responsive-grid-demo/index.html): 3-stage asymmetric CSS Grid agency with Monthly/Annual billing switcher, Deliverable Drawer, keyboard Lightbox, and Booking Vault.
