@@ -39,12 +39,28 @@ const LIBRARY_FAQ = [
     answer:
       'All 26 projects pass a 6-point automated craft audit verifying CSS custom property design tokens, responsive media queries, semantic HTML landmarks with ARIA attributes, zero blocking alert() calls, zero placeholder Lorem ipsum copy, and prefers-reduced-motion support alongside muted-by-toggle Web Audio feedback.',
   },
+  {
+    question: 'How can I inspect the source code and extracted CSS design tokens of any demo?',
+    answer:
+      'Click any project card to open the Interactive Workbench, then switch between Live Preview (Desktop 100%, Tablet 768px, Mobile 390px), Source Code Inspector (syntax-highlighted HTML/CSS/JS with one-click copy), and Design Rules (auto-extracted :root custom properties, WCAG contrast colors, font stacks, and 6-point craft checks).',
+  },
+  {
+    question: 'Can AI assistants and search engines index each standalone demo individually?',
+    answer:
+      'Yes. Each of the 26 demos and multi-page routes embeds tailored meta descriptions, OpenGraph/Twitter tags, and Schema.org JSON-LD (WebApplication, SoftwareApplication, VideoGame, or ProfilePage). All 34 canonical URLs are listed in sitemap.xml alongside curated AEO summaries in llms.txt and llms-full.txt.',
+  },
 ];
 
 export function App() {
   const { preference, setPreference } = useTheme();
   const [activeFilter, setActiveFilter] = useState<FilterId>('all');
-  const [searchQuery, setSearchQuery] = useState('');
+  const [searchQuery, setSearchQuery] = useState(() => {
+    try {
+      return new URLSearchParams(window.location.search).get('q') ?? '';
+    } catch {
+      return '';
+    }
+  });
   const [sortBy, setSortBy] = useState<SortOrder>('featured');
   const [selectedProjectId, setSelectedProjectId] = useState<string | null>(() => {
     const hash = window.location.hash;

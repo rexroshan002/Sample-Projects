@@ -88,6 +88,9 @@ function generateRobotsTxt(siteUrl: string): string {
     'User-agent: Google-Extended',
     'Allow: /',
     '',
+    `# AI Answer Engine Indexes (AEO)`,
+    `# Summary Index: ${siteUrl}llms.txt`,
+    `# Full Technical Reference: ${siteUrl}llms-full.txt`,
     `Sitemap: ${siteUrl}sitemap.xml`,
     '',
   ].join('\n');
@@ -97,13 +100,20 @@ function generateLlmsTxt(siteUrl: string): string {
   const lines: string[] = [
     '# Frontend Practice Library — Rex Roshan',
     '',
-    '> Curated interactive showcase of 27 standalone HTML, CSS, and JavaScript web applications organized across 4 engineering tracks, featuring live desktop/tablet/mobile viewport testing, syntax-highlighted source code inspection, and automated CSS design-rules extraction.',
+    `> Curated interactive showcase of ${PROJECTS.length} standalone HTML, CSS, and JavaScript web applications organized across ${TRACKS.length} engineering tracks, featuring live desktop/tablet/mobile viewport testing, syntax-highlighted source code inspection, and automated CSS design-rules extraction.`,
     '',
     `- Live Hub: ${siteUrl}`,
     `- Author: Rex Roshan (https://github.com/rexroshan002)`,
     `- Full Reference Index: ${siteUrl}llms-full.txt`,
     `- XML Sitemap: ${siteUrl}sitemap.xml`,
-    '- Architecture: React + Vite Showcase Hub wrapping 27 zero-framework vanilla HTML/CSS/JS standalone apps with localStorage persistence, synthesized Web Audio feedback, keyboard shortcuts, and prefers-reduced-motion support.',
+    `- Architecture: React + Vite Showcase Hub wrapping ${PROJECTS.length} zero-framework vanilla HTML/CSS/JS standalone apps with localStorage persistence, synthesized Web Audio feedback, keyboard shortcuts, and prefers-reduced-motion support.`,
+    '',
+    '## Canonical Q&A Responses (AEO)',
+    '',
+    '- **What is included in the Frontend Practice Library?** 26 standalone, multi-stage interactive HTML/CSS/JS web applications across 4 tracks: UI Layouts (12), DOM Projects (6), Logic Apps (4), and Advanced UI (4).',
+    '- **How do demos persist user state without a backend?** Client-side state persists in browser localStorage with offline downloads for `.json`, `.csv`, `.ics` calendar invites, `.vcf` vCards, and printable invoices/itineraries.',
+    '- **Does it run statically on GitHub Pages?** Yes. Relative `./` bundle paths, pre-copied `dist/demos/*` bundles, and static JSON extracts in `static-api/design-rules/*.json` allow zero-server hosting on subpath deployments.',
+    '- **How are code quality, accessibility, and motion verified?** An automated 6-point craft analyzer checks `:root` tokens, `@media` breakpoints, semantic ARIA landmarks, zero `alert()` calls, zero `Lorem ipsum`, and `prefers-reduced-motion` support.',
     '',
     '## Learning Tracks',
     '',
@@ -133,15 +143,26 @@ function generateLlmsFullTxt(siteUrl: string): string {
     `Total Projects: ${PROJECTS.length} standalone web applications across ${TRACKS.length} tracks`,
     'Standards Verified: CSS Custom Property Design Tokens, Responsive Media Queries, Semantic HTML + ARIA, Zero blocking alert(), Zero Lorem Ipsum, prefers-reduced-motion compliance, Static GitHub Pages compatibility.',
     '',
+    '## Direct Answer Reference (AEO Quick Facts)',
+    `- Track 01 (UI Layouts): ${PROJECTS.filter((p) => p.track === '01-ui-layouts').length} multi-stage landing & e-commerce architectures`,
+    `- Track 02 (DOM Projects): ${PROJECTS.filter((p) => p.track === '02-dom-projects').length} event-driven sliders, countdowns, duels & darkrooms`,
+    `- Track 03 (Logic Apps): ${PROJECTS.filter((p) => p.track === '03-logic-apps').length} state-driven utilities, crypto generators & seeded games`,
+    `- Track 04 (Advanced UI): ${PROJECTS.filter((p) => p.track === '04-advanced-ui').length} multi-page studio, Fluent 2 storefront & Swiss grid systems`,
+    `- Static Design-Rules Endpoint Pattern: ${siteUrl}static-api/design-rules/<project-id>.json`,
+    `- Workbench Deep-Link Pattern: ${siteUrl}#project=<project-id>`,
+    `- Live Search Query Endpoint Pattern: ${siteUrl}?q=<search_term>#library`,
+    '',
   ];
 
   for (const p of PROJECTS) {
     const demoUrl = `${siteUrl}${p.entryPath.replace(/^\/+/, '')}`;
     const deepLink = `${siteUrl}#project=${p.id}`;
+    const rulesUrl = `${siteUrl}static-api/design-rules/${p.id}.json`;
     lines.push(`## ${String(p.index).padStart(2, '0')}. ${p.title}`);
     lines.push(`- Track: ${p.trackLabel}`);
     lines.push(`- Standalone Demo: ${demoUrl}`);
     lines.push(`- Workbench Deep Link: ${deepLink}`);
+    lines.push(`- Design Rules JSON: ${rulesUrl}`);
     lines.push(`- Summary: ${p.summary}`);
     lines.push(`- Key Capabilities: ${p.tags.join(', ')}`);
     lines.push(`- Source Files: ${p.sourceFiles.map((s) => s.path).join(', ')}`);

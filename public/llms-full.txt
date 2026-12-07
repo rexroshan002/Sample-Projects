@@ -5,10 +5,20 @@ Author: Rex Roshan (https://github.com/rexroshan002)
 Total Projects: 26 standalone web applications across 4 tracks
 Standards Verified: CSS Custom Property Design Tokens, Responsive Media Queries, Semantic HTML + ARIA, Zero blocking alert(), Zero Lorem Ipsum, prefers-reduced-motion compliance, Static GitHub Pages compatibility.
 
+## Direct Answer Reference (AEO Quick Facts)
+- Track 01 (UI Layouts): 0 multi-stage landing & e-commerce architectures
+- Track 02 (DOM Projects): 0 event-driven sliders, countdowns, duels & darkrooms
+- Track 03 (Logic Apps): 0 state-driven utilities, crypto generators & seeded games
+- Track 04 (Advanced UI): 0 multi-page studio, Fluent 2 storefront & Swiss grid systems
+- Static Design-Rules Endpoint Pattern: https://rexroshan002.github.io/Sample-Projects/static-api/design-rules/<project-id>.json
+- Workbench Deep-Link Pattern: https://rexroshan002.github.io/Sample-Projects/#project=<project-id>
+- Live Search Query Endpoint Pattern: https://rexroshan002.github.io/Sample-Projects/?q=<search_term>#library
+
 ## 01. Loruki Cloud Hosting
 - Track: UI Layouts
 - Standalone Demo: https://rexroshan002.github.io/Sample-Projects/demos/01-ui-layouts/responsive-flex-layout/index.html
 - Workbench Deep Link: https://rexroshan002.github.io/Sample-Projects/#project=responsive-flex-layout
+- Design Rules JSON: https://rexroshan002.github.io/Sample-Projects/static-api/design-rules/responsive-flex-layout.json
 - Summary: 4-stage cloud platform with streaming CLI simulator, vCPU/RAM resource calculator, runnable SDK sandbox, and Deploy Wizard.
 - Key Capabilities: 4-Stage Cloud, CLI & SDK Sandbox, Deploy Wizard
 - Source Files: 01-ui-layouts/responsive-flex-layout/index.html, 01-ui-layouts/responsive-flex-layout/features.html, 01-ui-layouts/responsive-flex-layout/docs.html, 01-ui-layouts/responsive-flex-layout/css/style.css, 01-ui-layouts/responsive-flex-layout/js/main.js
@@ -17,6 +27,7 @@ Standards Verified: CSS Custom Property Design Tokens, Responsive Media Queries,
 - Track: UI Layouts
 - Standalone Demo: https://rexroshan002.github.io/Sample-Projects/demos/01-ui-layouts/acme-agency-landing/index.html
 - Workbench Deep Link: https://rexroshan002.github.io/Sample-Projects/#project=acme-agency-landing
+- Design Rules JSON: https://rexroshan002.github.io/Sample-Projects/static-api/design-rules/acme-agency-landing.json
 - Summary: 3-page digital agency workflow linking filterable case studies to an interactive Scope Estimator and live SOW Proposal Generator.
 - Key Capabilities: 3-Stage Agency, Scope Estimator, SOW Generator
 - Source Files: 01-ui-layouts/acme-agency-landing/index.html, 01-ui-layouts/acme-agency-landing/about.html, 01-ui-layouts/acme-agency-landing/services.html, 01-ui-layouts/acme-agency-landing/css/style.css, 01-ui-layouts/acme-agency-landing/js/main.js
@@ -25,6 +36,7 @@ Standards Verified: CSS Custom Property Design Tokens, Responsive Media Queries,
 - Track: UI Layouts
 - Standalone Demo: https://rexroshan002.github.io/Sample-Projects/demos/01-ui-layouts/acme-product-landing/index.html
 - Workbench Deep Link: https://rexroshan002.github.io/Sample-Projects/#project=acme-product-landing
+- Design Rules JSON: https://rexroshan002.github.io/Sample-Projects/static-api/design-rules/acme-product-landing.json
 - Summary: 3-stage spatial media hub with device tier comparison, Web Audio synth deck & queue manager, and Gift Card Redemption simulator.
 - Key Capabilities: Web Audio Deck, Queue & EQ, Gift Redeemer
 - Source Files: 01-ui-layouts/acme-product-landing/index.html, 01-ui-layouts/acme-product-landing/css/style.css, 01-ui-layouts/acme-product-landing/js/main.js
@@ -33,6 +45,7 @@ Standards Verified: CSS Custom Property Design Tokens, Responsive Media Queries,
 - Track: UI Layouts
 - Standalone Demo: https://rexroshan002.github.io/Sample-Projects/demos/01-ui-layouts/acrylic-art-gallery/index.html
 - Workbench Deep Link: https://rexroshan002.github.io/Sample-Projects/#project=acrylic-art-gallery
+- Design Rules JSON: https://rexroshan002.github.io/Sample-Projects/static-api/design-rules/acrylic-art-gallery.json
 - Summary: 3-stage gallery with style/size filters, Wall-Scale & Frame Preview Studio, and printable Digital Certificate of Authenticity.
 - Key Capabilities: Wall-Scale Studio, Float Frames, Digital COA
 - Source Files: 01-ui-layouts/acrylic-art-gallery/index.html, 01-ui-layouts/acrylic-art-gallery/css/style.css, 01-ui-layouts/acrylic-art-gallery/js/main.js
@@ -41,6 +54,7 @@ Standards Verified: CSS Custom Property Design Tokens, Responsive Media Queries,
 - Track: UI Layouts
 - Standalone Demo: https://rexroshan002.github.io/Sample-Projects/demos/01-ui-layouts/apple-product-landing/index.html
 - Workbench Deep Link: https://rexroshan002.github.io/Sample-Projects/#project=apple-product-landing
+- Design Rules JSON: https://rexroshan002.github.io/Sample-Projects/static-api/design-rules/apple-product-landing.json
 - Summary: 4-stage flagship hardware store with 3-device Spec Matrix, trade-in/EMI configurator, 18% IGST bag, and printable GST invoice.
 - Key Capabilities: 4-Stage Commerce, Spec Matrix, GST Invoice
 - Source Files: 01-ui-layouts/apple-product-landing/index.html, 01-ui-layouts/apple-product-landing/css/style.css, 01-ui-layouts/apple-product-landing/js/main.js
@@ -49,6 +63,7 @@ Standards Verified: CSS Custom Property Design Tokens, Responsive Media Queries,
 - Track: UI Layouts
 - Standalone Demo: https://rexroshan002.github.io/Sample-Projects/demos/01-ui-layouts/beach-travel-landing/index.html
 - Workbench Deep Link: https://rexroshan002.github.io/Sample-Projects/#project=beach-travel-landing
+- Design Rules JSON: https://rexroshan002.github.io/Sample-Projects/static-api/design-rules/beach-travel-landing.json
 - Summary: 3-stage coastal retreat with seasonal tide/weather guide, itemized Villa & Expedition Builder, and printable saved Itinerary.
 - Key Capabilities: Tide Guide, Villa Builder, Saved Itinerary
 - Source Files: 01-ui-layouts/beach-travel-landing/index.html, 01-ui-layouts/beach-travel-landing/css/style.css, 01-ui-layouts/beach-travel-landing/js/app.js
@@ -57,6 +72,7 @@ Standards Verified: CSS Custom Property Design Tokens, Responsive Media Queries,
 - Track: UI Layouts
 - Standalone Demo: https://rexroshan002.github.io/Sample-Projects/demos/01-ui-layouts/blur-landing-page/index.html
 - Workbench Deep Link: https://rexroshan002.github.io/Sample-Projects/#project=blur-landing-page
+- Design Rules JSON: https://rexroshan002.github.io/Sample-Projects/static-api/design-rules/blur-landing-page.json
 - Summary: 3-stage production studio with optical lens hero modes, filterable cinema reels & gear specs, and instant Shoot Booking Wizard.
 - Key Capabilities: Optical Modes, Cinema Gear, Quote Wizard
 - Source Files: 01-ui-layouts/blur-landing-page/index.html, 01-ui-layouts/blur-landing-page/style.css, 01-ui-layouts/blur-landing-page/main.js
@@ -65,6 +81,7 @@ Standards Verified: CSS Custom Property Design Tokens, Responsive Media Queries,
 - Track: UI Layouts
 - Standalone Demo: https://rexroshan002.github.io/Sample-Projects/demos/01-ui-layouts/netflix-landing/index.html
 - Workbench Deep Link: https://rexroshan002.github.io/Sample-Projects/#project=netflix-landing
+- Design Rules JSON: https://rexroshan002.github.io/Sample-Projects/static-api/design-rules/netflix-landing.json
 - Summary: 3-stage streaming platform with multi-currency 4K plans, genre-filterable Canvas trailer deck, My List, and 3-step onboarding.
 - Key Capabilities: Multi-Currency, Canvas Trailer, 3-Step Onboard
 - Source Files: 01-ui-layouts/netflix-landing/index.html, 01-ui-layouts/netflix-landing/CSS/style.css, 01-ui-layouts/netflix-landing/Js/main.js
@@ -73,6 +90,7 @@ Standards Verified: CSS Custom Property Design Tokens, Responsive Media Queries,
 - Track: UI Layouts
 - Standalone Demo: https://rexroshan002.github.io/Sample-Projects/demos/01-ui-layouts/parallax-landing/index.html
 - Workbench Deep Link: https://rexroshan002.github.io/Sample-Projects/#project=parallax-landing
+- Design Rules JSON: https://rexroshan002.github.io/Sample-Projects/static-api/design-rules/parallax-landing.json
 - Summary: 3-stage storytelling showcase with reduced-motion-safe parallax, Chapter Rail, Canvas Showreel scrubber, and Dossier export.
 - Key Capabilities: Chapter Rail, Showreel Scrubber, Paper Switch
 - Source Files: 01-ui-layouts/parallax-landing/index.html, 01-ui-layouts/parallax-landing/css/style.css, 01-ui-layouts/parallax-landing/js/main.js
@@ -81,6 +99,7 @@ Standards Verified: CSS Custom Property Design Tokens, Responsive Media Queries,
 - Track: UI Layouts
 - Standalone Demo: https://rexroshan002.github.io/Sample-Projects/demos/01-ui-layouts/parallax-multi-section/index.html
 - Workbench Deep Link: https://rexroshan002.github.io/Sample-Projects/#project=parallax-multi-section
+- Design Rules JSON: https://rexroshan002.github.io/Sample-Projects/static-api/design-rules/parallax-multi-section.json
 - Summary: 3-stage architectural reader with Chapter Progress Rail, 6-plate scrubber + Spec Drawer, Light/Dark paper, and Edition Manifest.
 - Key Capabilities: Plate Scrubber, Spec Drawer, Monograph Reader
 - Source Files: 01-ui-layouts/parallax-multi-section/index.html, 01-ui-layouts/parallax-multi-section/css/style.css, 01-ui-layouts/parallax-multi-section/js/main.js
@@ -89,6 +108,7 @@ Standards Verified: CSS Custom Property Design Tokens, Responsive Media Queries,
 - Track: UI Layouts
 - Standalone Demo: https://rexroshan002.github.io/Sample-Projects/demos/01-ui-layouts/pluralsight-homepage/index.html
 - Workbench Deep Link: https://rexroshan002.github.io/Sample-Projects/#project=pluralsight-homepage
+- Design Rules JSON: https://rexroshan002.github.io/Sample-Projects/static-api/design-rules/pluralsight-homepage.json
 - Summary: 2-stage developer portal transitioning from entropy-checked Auth & SSO into a live Skill IQ Quiz and Course Progress Dashboard.
 - Key Capabilities: Auth + SSO, Skill IQ Quiz, Course Tracker
 - Source Files: 01-ui-layouts/pluralsight-homepage/index.html, 01-ui-layouts/pluralsight-homepage/css/style.css, 01-ui-layouts/pluralsight-homepage/js/main.js
@@ -97,6 +117,7 @@ Standards Verified: CSS Custom Property Design Tokens, Responsive Media Queries,
 - Track: UI Layouts
 - Standalone Demo: https://rexroshan002.github.io/Sample-Projects/demos/01-ui-layouts/shoe-store-landing/index.html
 - Workbench Deep Link: https://rexroshan002.github.io/Sample-Projects/#project=shoe-store-landing
+- Design Rules JSON: https://rexroshan002.github.io/Sample-Projects/static-api/design-rules/shoe-store-landing.json
 - Summary: 3-stage sneaker studio with cursor-tracking 3D tilt, US/UK/EU fit & midsole telemetry customizer, and promo reservation bag.
 - Key Capabilities: 3D Tilt Studio, Fit & Cushion Lab, Promo Checkout
 - Source Files: 01-ui-layouts/shoe-store-landing/index.html, 01-ui-layouts/shoe-store-landing/css/style.css, 01-ui-layouts/shoe-store-landing/js/main.js
@@ -105,6 +126,7 @@ Standards Verified: CSS Custom Property Design Tokens, Responsive Media Queries,
 - Track: DOM Projects
 - Standalone Demo: https://rexroshan002.github.io/Sample-Projects/demos/02-dom-projects/event-countdown-timer/index.html
 - Workbench Deep Link: https://rexroshan002.github.io/Sample-Projects/#project=event-countdown-timer
+- Design Rules JSON: https://rexroshan002.github.io/Sample-Projects/static-api/design-rules/event-countdown-timer.json
 - Summary: 3-stage countdown hub with multi-event radar, 5-timezone sync, 3D flip digits, Canvas particles, Focus Mode, and .ics calendar export.
 - Key Capabilities: 3-Stage Radar, 3D Flip + .ics, 5 Timezones
 - Source Files: 02-dom-projects/event-countdown-timer/index.html, 02-dom-projects/event-countdown-timer/css/style.css, 02-dom-projects/event-countdown-timer/js/main.js
@@ -113,6 +135,7 @@ Standards Verified: CSS Custom Property Design Tokens, Responsive Media Queries,
 - Track: DOM Projects
 - Standalone Demo: https://rexroshan002.github.io/Sample-Projects/demos/02-dom-projects/image-carousel-slider/index.html
 - Workbench Deep Link: https://rexroshan002.github.io/Sample-Projects/#project=image-carousel-slider
+- Design Rules JSON: https://rexroshan002.github.io/Sample-Projects/static-api/design-rules/image-carousel-slider.json
 - Summary: 3-stage 3D coverflow atlas with dynamic ambient color syncing, Destination Field Guide drawer, and Multi-Stop Trip Budget Planner.
 - Key Capabilities: 3D Coverflow, Field Guide, Trip Planner
 - Source Files: 02-dom-projects/image-carousel-slider/index.html, 02-dom-projects/image-carousel-slider/css/style.css, 02-dom-projects/image-carousel-slider/js/main.js
@@ -121,6 +144,7 @@ Standards Verified: CSS Custom Property Design Tokens, Responsive Media Queries,
 - Track: DOM Projects
 - Standalone Demo: https://rexroshan002.github.io/Sample-Projects/demos/02-dom-projects/marvel-slider/index.html
 - Workbench Deep Link: https://rexroshan002.github.io/Sample-Projects/#project=marvel-slider
+- Design Rules JSON: https://rexroshan002.github.io/Sample-Projects/static-api/design-rules/marvel-slider.json
 - Summary: 3-stage diagonal clip-path slider with per-hero ambient accents, Power-Grid Dossier drawer, and 3-Hero Strike Squad Synergy Builder.
 - Key Capabilities: Clip-Path Mask, Power Dossier, Squad Synergy
 - Source Files: 02-dom-projects/marvel-slider/index.html, 02-dom-projects/marvel-slider/css/style.css, 02-dom-projects/marvel-slider/js/main.js
@@ -129,6 +153,7 @@ Standards Verified: CSS Custom Property Design Tokens, Responsive Media Queries,
 - Track: DOM Projects
 - Standalone Demo: https://rexroshan002.github.io/Sample-Projects/demos/02-dom-projects/rock-paper-scissors-game/index.html
 - Workbench Deep Link: https://rexroshan002.github.io/Sample-Projects/#project=rock-paper-scissors-game
+- Design Rules JSON: https://rexroshan002.github.io/Sample-Projects/static-api/design-rules/rock-paper-scissors-game.json
 - Summary: 3-stage arcade duel arena with Best-of-3/5/Endless modes, Markov Pattern-Reader AI, 3-2-1 SVG hand shake, streaks, and Leaderboard.
 - Key Capabilities: Markov AI, Streak ×5, Telemetry Vault
 - Source Files: 02-dom-projects/rock-paper-scissors-game/index.html, 02-dom-projects/rock-paper-scissors-game/css/style.css, 02-dom-projects/rock-paper-scissors-game/js/main.js
@@ -137,6 +162,7 @@ Standards Verified: CSS Custom Property Design Tokens, Responsive Media Queries,
 - Track: DOM Projects
 - Standalone Demo: https://rexroshan002.github.io/Sample-Projects/demos/02-dom-projects/scroll-animation-effects/index.html
 - Workbench Deep Link: https://rexroshan002.github.io/Sample-Projects/#project=scroll-animation-effects
+- Design Rules JSON: https://rexroshan002.github.io/Sample-Projects/static-api/design-rules/scroll-animation-effects.json
 - Summary: 3-stage spring-eased creator showcase with category filters, Media Kit & Rate Card drawer, and Campaign Roster Budget Calculator.
 - Key Capabilities: Spring Flex, Media Kit, Roster Builder
 - Source Files: 02-dom-projects/scroll-animation-effects/index.html, 02-dom-projects/scroll-animation-effects/css/style.css, 02-dom-projects/scroll-animation-effects/js/main.js
@@ -145,6 +171,7 @@ Standards Verified: CSS Custom Property Design Tokens, Responsive Media Queries,
 - Track: DOM Projects
 - Standalone Demo: https://rexroshan002.github.io/Sample-Projects/demos/02-dom-projects/scroll-image-gallery/index.html
 - Workbench Deep Link: https://rexroshan002.github.io/Sample-Projects/#project=scroll-image-gallery
+- Design Rules JSON: https://rexroshan002.github.io/Sample-Projects/static-api/design-rules/scroll-image-gallery.json
 - Summary: 3-stage darkroom gallery with genre/focal filters, EXIF + Before/After Grade slider + Print Estimator drawer, and shutter-SFX Lightbox.
 - Key Capabilities: Before/After LUT, Print Quote, Keyboard Lightbox
 - Source Files: 02-dom-projects/scroll-image-gallery/index.html, 02-dom-projects/scroll-image-gallery/css/style.css, 02-dom-projects/scroll-image-gallery/js/main.js
@@ -153,6 +180,7 @@ Standards Verified: CSS Custom Property Design Tokens, Responsive Media Queries,
 - Track: Logic Apps
 - Standalone Demo: https://rexroshan002.github.io/Sample-Projects/demos/03-logic-apps/minesweeper-js-game/index.html
 - Workbench Deep Link: https://rexroshan002.github.io/Sample-Projects/#project=minesweeper-js-game
+- Design Rules JSON: https://rexroshan002.github.io/Sample-Projects/static-api/design-rules/minesweeper-js-game.json
 - Summary: 3-stage tactical puzzle with Custom grid + Mulberry32 deterministic seeds, ripple reveal, Canvas blast particles, 3-hint Scanner, and 3BV stats.
 - Key Capabilities: Seeded Boards, 3-Hint Scanner, 3BV Telemetry
 - Source Files: 03-logic-apps/minesweeper-js-game/index.html, 03-logic-apps/minesweeper-js-game/css/style.css, 03-logic-apps/minesweeper-js-game/js/main.js
@@ -161,6 +189,7 @@ Standards Verified: CSS Custom Property Design Tokens, Responsive Media Queries,
 - Track: Logic Apps
 - Standalone Demo: https://rexroshan002.github.io/Sample-Projects/demos/03-logic-apps/password-generator-app/index.html
 - Workbench Deep Link: https://rexroshan002.github.io/Sample-Projects/#project=password-generator-app
+- Design Rules JSON: https://rexroshan002.github.io/Sample-Projects/static-api/design-rules/password-generator-app.json
 - Summary: 3-stage CSPRNG & Diceware passphrase generator with Shannon entropy + GPU crack-time analyzer and 15s auto-clearing Session Vault.
 - Key Capabilities: CSPRNG + Diceware, Entropy Audit, 15s Auto-Clear
 - Source Files: 03-logic-apps/password-generator-app/index.html, 03-logic-apps/password-generator-app/css/style.css, 03-logic-apps/password-generator-app/js/main.js
@@ -169,6 +198,7 @@ Standards Verified: CSS Custom Property Design Tokens, Responsive Media Queries,
 - Track: Logic Apps
 - Standalone Demo: https://rexroshan002.github.io/Sample-Projects/demos/03-logic-apps/auth-ui-localstorage/index.html
 - Workbench Deep Link: https://rexroshan002.github.io/Sample-Projects/#project=auth-ui-localstorage
+- Design Rules JSON: https://rexroshan002.github.io/Sample-Projects/static-api/design-rules/auth-ui-localstorage.json
 - Summary: 3-stage reading tracker with Grid/Table views, +15pp quick log, Page-Log & ETA Inspector drawer, Annual Goal modal, Undo toast, and JSON sync.
 - Key Capabilities: Grid / Table OS, Completion ETA, Undo + JSON
 - Source Files: 03-logic-apps/auth-ui-localstorage/index.html, 03-logic-apps/auth-ui-localstorage/css/style.css, 03-logic-apps/auth-ui-localstorage/js/main.js
@@ -177,6 +207,7 @@ Standards Verified: CSS Custom Property Design Tokens, Responsive Media Queries,
 - Track: Logic Apps
 - Standalone Demo: https://rexroshan002.github.io/Sample-Projects/demos/03-logic-apps/contacts-manager-app/index.html
 - Workbench Deep Link: https://rexroshan002.github.io/Sample-Projects/#project=contacts-manager-app
+- Design Rules JSON: https://rexroshan002.github.io/Sample-Projects/static-api/design-rules/contacts-manager-app.json
 - Summary: 3-stage CRM directory with A–Z rail, <mark> search highlighting, Activity Timeline + .vcf vCard export, bulk actions, and CSV/JSON backup.
 - Key Capabilities: Activity Timeline, vCard .vcf, Bulk + CSV
 - Source Files: 03-logic-apps/contacts-manager-app/index.html, 03-logic-apps/contacts-manager-app/css/style.css, 03-logic-apps/contacts-manager-app/js/main.js
@@ -185,6 +216,7 @@ Standards Verified: CSS Custom Property Design Tokens, Responsive Media Queries,
 - Track: Advanced UI
 - Standalone Demo: https://rexroshan002.github.io/Sample-Projects/demos/04-advanced-ui/microsoft-homepage-clone/index.html
 - Workbench Deep Link: https://rexroshan002.github.io/Sample-Projects/#project=microsoft-homepage-clone
+- Design Rules JSON: https://rexroshan002.github.io/Sample-Projects/static-api/design-rules/microsoft-homepage-clone.json
 - Summary: 4-stage Fluent 2 storefront with Mica mega-menu, ⌘K Search + 3-Device Spec Compare, Surface Configurator, and Enterprise -8% Checkout.
 - Key Capabilities: 4-Stage Fluent 2, Spec Compare, Enterprise Bag
 - Source Files: 04-advanced-ui/microsoft-homepage-clone/index.html, 04-advanced-ui/microsoft-homepage-clone/css/style.css, 04-advanced-ui/microsoft-homepage-clone/js/main.js
@@ -193,6 +225,7 @@ Standards Verified: CSS Custom Property Design Tokens, Responsive Media Queries,
 - Track: Advanced UI
 - Standalone Demo: https://rexroshan002.github.io/Sample-Projects/demos/04-advanced-ui/personal-portfolio-v1/index.html
 - Workbench Deep Link: https://rexroshan002.github.io/Sample-Projects/#project=personal-portfolio-v1
+- Design Rules JSON: https://rexroshan002.github.io/Sample-Projects/static-api/design-rules/personal-portfolio-v1.json
 - Summary: 3-stage developer portfolio with magnetic buttons, stack filter, Case-Study Dossier modal, and Scoped Project Inquiry receipt generator.
 - Key Capabilities: Magnetic UI, Case Dossiers, Scoped Inquiry
 - Source Files: 04-advanced-ui/personal-portfolio-v1/index.html, 04-advanced-ui/personal-portfolio-v1/css/style.css, 04-advanced-ui/personal-portfolio-v1/js/main.js
@@ -201,6 +234,7 @@ Standards Verified: CSS Custom Property Design Tokens, Responsive Media Queries,
 - Track: Advanced UI
 - Standalone Demo: https://rexroshan002.github.io/Sample-Projects/demos/04-advanced-ui/lume-modern-website/index.html
 - Workbench Deep Link: https://rexroshan002.github.io/Sample-Projects/#project=lume-modern-website
+- Design Rules JSON: https://rexroshan002.github.io/Sample-Projects/static-api/design-rules/lume-modern-website.json
 - Summary: 4-page stateful product studio linking an interactive Product Tour to a Monthly/Annual Plan Configurator and Printable Kickoff Dossier.
 - Key Capabilities: 4-Page Pipeline, Spec Drawer, Kickoff Receipt
 - Source Files: 04-advanced-ui/lume-modern-website/index.html, 04-advanced-ui/lume-modern-website/about.html, 04-advanced-ui/lume-modern-website/services.html, 04-advanced-ui/lume-modern-website/contact.html, 04-advanced-ui/lume-modern-website/css/style.css, 04-advanced-ui/lume-modern-website/js/main.js
@@ -209,6 +243,7 @@ Standards Verified: CSS Custom Property Design Tokens, Responsive Media Queries,
 - Track: Advanced UI
 - Standalone Demo: https://rexroshan002.github.io/Sample-Projects/demos/04-advanced-ui/responsive-grid-demo/index.html
 - Workbench Deep Link: https://rexroshan002.github.io/Sample-Projects/#project=responsive-grid-demo
+- Design Rules JSON: https://rexroshan002.github.io/Sample-Projects/static-api/design-rules/responsive-grid-demo.json
 - Summary: 3-stage asymmetric CSS Grid agency with Monthly/Annual billing switcher, Deliverable Drawer, keyboard Lightbox, and Booking Vault.
 - Key Capabilities: Asymmetric Grid, Deliverables, Booking Vault
 - Source Files: 04-advanced-ui/responsive-grid-demo/index.html, 04-advanced-ui/responsive-grid-demo/css/style.css, 04-advanced-ui/responsive-grid-demo/js/main.js

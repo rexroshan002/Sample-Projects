@@ -68,10 +68,20 @@
           {
             "@type": "WebSite",
             "@id": "https://rexroshan002.github.io/Sample-Projects/#website",
+            "url": "https://rexroshan002.github.io/Sample-Projects/",
             "name": "Frontend Practice Library",
             "description": "Interactive showcase hub for 26 standalone HTML, CSS, and JavaScript web applications organized across four engineering tracks.",
             "author": { "@id": "https://github.com/rexroshan002#person" },
-            "inLanguage": "en-US"
+            "inLanguage": "en-US",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": "https://rexroshan002.github.io/Sample-Projects/?q={search_term_string}#library",
+              "query-input": "required name=search_term_string"
+            },
+            "speakable": {
+              "@type": "SpeakableSpecification",
+              "cssSelector": ["h1", "#faq", "#tracks-heading"]
+            }
           },
           {
             "@type": "WebApplication",
@@ -167,6 +177,22 @@
                   "@type": "Answer",
                   "text": "All 26 projects pass a 6-point automated craft audit verifying CSS custom property design tokens, responsive media queries, semantic HTML landmarks with ARIA attributes, zero blocking alert() calls, zero placeholder Lorem ipsum copy, and prefers-reduced-motion support alongside muted-by-toggle Web Audio feedback."
                 }
+              },
+              {
+                "@type": "Question",
+                "name": "How can I inspect the source code and extracted CSS design tokens of any demo?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Click any project card to open the Interactive Workbench, then switch between Live Preview (Desktop 100%, Tablet 768px, Mobile 390px), Source Code Inspector (syntax-highlighted HTML/CSS/JS with one-click copy), and Design Rules (auto-extracted :root custom properties, WCAG contrast colors, font stacks, and 6-point craft checks)."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can AI assistants and search engines index each standalone demo individually?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. Each of the 26 demos and multi-page routes embeds tailored meta descriptions, OpenGraph/Twitter tags, and Schema.org JSON-LD (WebApplication, SoftwareApplication, VideoGame, or ProfilePage). All 34 canonical URLs are listed in sitemap.xml alongside curated AEO summaries in llms.txt and llms-full.txt."
+                }
               }
             ]
           }
@@ -203,12 +229,18 @@
     <div id="root"></div>
     <noscript>
       <main style="max-width: 780px; margin: 48px auto; padding: 0 20px; font-family: system-ui, sans-serif; line-height: 1.6;">
-        <h1>Frontend Practice Library — 27 Interactive Web Demos</h1>
+        <h1>Frontend Practice Library — 26 Interactive Web Demos</h1>
         <p>
-          A curated showcase of 27 standalone HTML, CSS, and JavaScript web applications by Rex Roshan across four tracks:
-          UI Layouts (13), DOM Projects (6), Logic Apps (4), and Advanced UI (4). Enable JavaScript to launch the interactive viewport workbench, source code viewer, and design-rules inspector.
+          A curated showcase of 26 standalone HTML, CSS, and JavaScript web applications by Rex Roshan across four tracks:
+          UI Layouts (12), DOM Projects (6), Logic Apps (4), and Advanced UI (4). Enable JavaScript to launch the interactive viewport workbench, source code viewer, and design-rules inspector.
         </p>
-        <p>Machine-readable index: <a href="./llms.txt">llms.txt</a> · <a href="./sitemap.xml">sitemap.xml</a></p>
+        <p>
+          Machine-readable SEO &amp; AEO endpoints:
+          <a href="./llms.txt">llms.txt</a> ·
+          <a href="./llms-full.txt">llms-full.txt</a> ·
+          <a href="./sitemap.xml">sitemap.xml</a> ·
+          <a href="./robots.txt">robots.txt</a>
+        </p>
       </main>
     </noscript>
     <script type="module" src="/src/main.tsx"></script>

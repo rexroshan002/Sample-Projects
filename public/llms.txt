@@ -1,12 +1,19 @@
 # Frontend Practice Library — Rex Roshan
 
-> Curated interactive showcase of 27 standalone HTML, CSS, and JavaScript web applications organized across 4 engineering tracks, featuring live desktop/tablet/mobile viewport testing, syntax-highlighted source code inspection, and automated CSS design-rules extraction.
+> Curated interactive showcase of 26 standalone HTML, CSS, and JavaScript web applications organized across 4 engineering tracks, featuring live desktop/tablet/mobile viewport testing, syntax-highlighted source code inspection, and automated CSS design-rules extraction.
 
 - Live Hub: https://rexroshan002.github.io/Sample-Projects/
 - Author: Rex Roshan (https://github.com/rexroshan002)
 - Full Reference Index: https://rexroshan002.github.io/Sample-Projects/llms-full.txt
 - XML Sitemap: https://rexroshan002.github.io/Sample-Projects/sitemap.xml
-- Architecture: React + Vite Showcase Hub wrapping 27 zero-framework vanilla HTML/CSS/JS standalone apps with localStorage persistence, synthesized Web Audio feedback, keyboard shortcuts, and prefers-reduced-motion support.
+- Architecture: React + Vite Showcase Hub wrapping 26 zero-framework vanilla HTML/CSS/JS standalone apps with localStorage persistence, synthesized Web Audio feedback, keyboard shortcuts, and prefers-reduced-motion support.
+
+## Canonical Q&A Responses (AEO)
+
+- **What is included in the Frontend Practice Library?** 26 standalone, multi-stage interactive HTML/CSS/JS web applications across 4 tracks: UI Layouts (12), DOM Projects (6), Logic Apps (4), and Advanced UI (4).
+- **How do demos persist user state without a backend?** Client-side state persists in browser localStorage with offline downloads for `.json`, `.csv`, `.ics` calendar invites, `.vcf` vCards, and printable invoices/itineraries.
+- **Does it run statically on GitHub Pages?** Yes. Relative `./` bundle paths, pre-copied `dist/demos/*` bundles, and static JSON extracts in `static-api/design-rules/*.json` allow zero-server hosting on subpath deployments.
+- **How are code quality, accessibility, and motion verified?** An automated 6-point craft analyzer checks `:root` tokens, `@media` breakpoints, semantic ARIA landmarks, zero `alert()` calls, zero `Lorem ipsum`, and `prefers-reduced-motion` support.
 
 ## Learning Tracks
 

@@ -25,4 +25,7 @@ Allow: /
 User-agent: Google-Extended
 Allow: /
 
+# AI Answer Engine Indexes (AEO)
+# Summary Index: https://rexroshan002.github.io/Sample-Projects/llms.txt
+# Full Technical Reference: https://rexroshan002.github.io/Sample-Projects/llms-full.txt
 Sitemap: https://rexroshan002.github.io/Sample-Projects/sitemap.xml
