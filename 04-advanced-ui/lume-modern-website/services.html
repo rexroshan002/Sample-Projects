@@ -1,78 +1,172 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AppTheme | Our Services</title>
-    <link rel="stylesheet" href="css/flexboxgrid.css">
-    <link rel="stylesheet" href="css/font-awesome.css">
-    <link rel="stylesheet" href="css/style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Plans &amp; Technical Specs — AppTheme Product Studio</title>
+  <!-- SEO:START -->
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="Rex Roshan" />
+  <meta name="description" content="4-page stateful product studio linking an interactive Product Tour to a Monthly/Annual Plan Configurator and Printable Kickoff Dossier. Built with semantic HTML" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23111111'/%3E%3Crect x='14' y='16' width='16' height='14' rx='3' fill='%23FDFDFD'/%3E%3Crect x='34' y='16' width='16' height='14' rx='3' fill='%232563EB'/%3E%3Crect x='14' y='34' width='36' height='14' rx='3' fill='%23FDFDFD' opacity='0.88'/%3E%3C/svg%3E" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Frontend Practice Library" />
+  <meta property="og:title" content="Plans &amp;amp; Technical Specs — AppTheme Product Studio" />
+  <meta property="og:description" content="4-page stateful product studio linking an interactive Product Tour to a Monthly/Annual Plan Configurator and Printable Kickoff Dossier. Built with semantic HTML" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Plans &amp;amp; Technical Specs — AppTheme Product Studio" />
+  <meta name="twitter:description" content="4-page stateful product studio linking an interactive Product Tour to a Monthly/Annual Plan Configurator and Printable Kickoff Dossier. Built with semantic HTML" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Plans &amp; Technical Specs — AppTheme Product Studio",
+    "description": "4-page stateful product studio linking an interactive Product Tour to a Monthly/Annual Plan Configurator and Printable Kickoff Dossier. Built with semantic HTML",
+    "author": {
+      "@type": "Person",
+      "name": "Rex Roshan",
+      "url": "https://github.com/rexroshan002"
+    },
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "Frontend Practice Library"
+    },
+    "applicationCategory": "DesignApplication",
+    "operatingSystem": "All",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+  <!-- SEO:END -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
 </head>
-<body>
+<body data-page="services">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="AppTheme Studio Home">
+        <span class="brand-mark" aria-hidden="true">AT</span>
+        <span class="brand-text">AppTheme<span>Studio</span></span>
+      </a>
 
-    <header class="main-header">
-        <div class="container">
-            <div class="row middle-xs">
-                <div class="col-xs-12 col-sm-4 center-xs start-sm">
-                    <h1 class="logo"><i class="fa fa-rocket"></i> App<span>Theme</span></h1>
-                </div>
-                <div class="col-xs-12 col-sm-8">
-                    <nav>
-                        <ul class="nav-links row end-sm center-xs">
-                            <li><a href="index.html">Home</a></li>
-                            <li><a href="about.html">About</a></li>
-                            <li><a href="services.html" class="active">Services</a></li>
-                            <li><a href="contact.html">Contact</a></li>
-                        </ul>
-                    </nav>
-                </div>
-            </div>
-        </div>
-    </header>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="index.html" class="nav-link">Overview</a>
+        <a href="about.html" class="nav-link">Studio</a>
+        <a href="services.html" class="nav-link is-active" aria-current="page">Plans &amp; Specs</a>
+        <a href="contact.html" class="nav-link">Kickoff</a>
+      </nav>
 
-    <section id="services-hero">
-        <div class="container">
-            <div class="row center-xs middle-xs showcase-inner">
-                <div class="col-xs-12">
-                    <h1 class="service-title">Premium Web Services</h1>
-                </div>
-            </div>
+      <div class="header-actions">
+        <a href="contact.html" class="plan-status-pill" id="headerPlanPill" aria-label="Active configured plan">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span id="headerPlanLabel">Growth Studio · Annual</span>
+        </a>
+        <button type="button" class="icon-btn" id="audioToggle" aria-label="Toggle UI sound effects" aria-pressed="false" title="Toggle UI audio (M)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="section services-hero" aria-labelledby="services-heading">
+      <div class="container">
+        <div class="services-head">
+          <div>
+            <p class="eyebrow">Stage 02 · Engagement Configurator</p>
+            <h1 id="services-heading">Transparent retainers built for shipping speed.</h1>
+            <p class="lead">Select a tier, compare technical specs in the slide-over drawer, and attach optional sprints. Your configuration automatically pre-fills the Stage 3 Kickoff brief.</p>
+          </div>
+
+          <div class="billing-toggle" role="group" aria-label="Billing cadence">
+            <button type="button" class="billing-btn" data-billing="monthly" aria-pressed="false">Monthly</button>
+            <button type="button" class="billing-btn is-active" data-billing="annual" aria-pressed="true">
+              Annual <span class="save-badge">Save 20%</span>
+            </button>
+          </div>
         </div>
+
+        <div class="plans-grid" id="plansGrid"></div>
+
+        <section class="addons-panel" aria-labelledby="addons-heading">
+          <div class="addons-head">
+            <div>
+              <p class="eyebrow">Optional Sprint Modules</p>
+              <h2 id="addons-heading">Attach focused engineering accelerators</h2>
+            </div>
+            <div class="live-summary-bar" aria-live="polite">
+              <div>
+                <span class="mono summary-label">ESTIMATED INVESTMENT</span>
+                <strong class="mono summary-total" id="configuratorTotal">$0/mo</strong>
+              </div>
+              <a href="contact.html" class="btn btn-primary" id="proceedKickoffBtn">Configure &amp; Start Kickoff →</a>
+            </div>
+          </div>
+
+          <div class="addons-grid" id="addonsGrid"></div>
+        </section>
+      </div>
     </section>
+  </main>
 
-    <section id="services-detail">
-        <div class="container">
-            <div class="row middle-xs service-row">
-                <div class="col-xs-12 col-sm-4 center-xs">
-                    <i class="fa fa-desktop fa-5x"></i>
-                </div>
-                <div class="col-xs-12 col-sm-8">
-                    <h3>Web Application Development</h3>
-                    <p>We build highly scalable, fast, and secure web applications using the latest technologies. Whether you need a simple portal or a complex SaaS platform, we have the architecture to support your vision.</p>
-                </div>
-            </div>
-            <div class="row middle-xs service-row">
-                <div class="col-xs-12 col-sm-4 center-xs last-sm">
-                    <i class="fa fa-mobile fa-5x"></i>
-                </div>
-                <div class="col-xs-12 col-sm-8">
-                    <h3>Mobile Optimization</h3>
-                    <p>Over 60% of web traffic comes from mobile devices. We ensure every pixel looks flawless on smartphones and tablets, guaranteeing a seamless experience for your users on the go.</p>
-                </div>
-            </div>
-        </div>
-    </section>
+  <div class="drawer-backdrop" id="specDrawerBackdrop" hidden></div>
+  <aside class="spec-drawer" id="specDrawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" hidden>
+    <div class="drawer-header">
+      <div>
+        <span class="mono drawer-tag" id="drawerTag">TECHNICAL SPECIFICATION</span>
+        <h2 id="drawerTitle">Growth Studio</h2>
+      </div>
+      <button type="button" class="icon-btn" id="closeDrawerBtn" aria-label="Close technical specifications">✕</button>
+    </div>
+    <div class="drawer-body" id="drawerBody"></div>
+    <div class="drawer-footer">
+      <div class="drawer-price">
+        <span class="mono">ACTIVE RATE</span>
+        <strong class="mono" id="drawerPrice">$5,200/mo</strong>
+      </div>
+      <button type="button" class="btn btn-primary" id="drawerSelectBtn">Select Tier &amp; Continue →</button>
+    </div>
+  </aside>
 
-    <footer class="main-footer">
-        <div class="container">
-            <div class="row center-xs">
-                <div class="col-xs-12">
-                    <p>Copyright &copy; <span id="year"></span> | AppTheme Web Solutions</p>
-                </div>
-            </div>
-        </div>
-    </footer>
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <a href="index.html" class="brand">
+          <span class="brand-mark" aria-hidden="true">AT</span>
+          <span class="brand-text">AppTheme<span>Studio</span></span>
+        </a>
+        <p class="footer-note">Independent product design &amp; frontend architecture studio.</p>
+      </div>
+      <div>
+        <h4>Navigation</h4>
+        <ul class="footer-links">
+          <li><a href="index.html">Overview</a></li>
+          <li><a href="about.html">Studio &amp; Process</a></li>
+          <li><a href="services.html">Plans &amp; Technical Specs</a></li>
+          <li><a href="contact.html">Project Kickoff</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Direct Desk</h4>
+        <ul class="footer-links mono">
+          <li>studio@apptheme.dev</li>
+          <li>+1 (415) 555-0194</li>
+          <li>San Francisco · Zurich · Remote</li>
+        </ul>
+      </div>
+    </div>
+  </footer>
 
-    <script src="js/main.js"></script>
+  <div class="toast-region" id="toastRegion" aria-live="polite"></div>
+  <script src="js/main.js"></script>
 </body>
 </html>

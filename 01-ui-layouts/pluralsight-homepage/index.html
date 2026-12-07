@@ -1,58 +1,285 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-	<meta charset="utf-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<title>Sign In - Sluralpright</title>
-	<link rel="stylesheet" type="text/css" href="css/style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sluralpright — Developer Auth Portal & Skill IQ Dashboard</title>
+  <!-- SEO:START -->
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="Rex Roshan" />
+  <meta name="description" content="2-stage developer portal transitioning from entropy-checked Auth &amp; SSO into a live Skill IQ Quiz and Course Progress Dashboard. Built with semantic HTML, CSS, a" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23111111'/%3E%3Crect x='14' y='16' width='16' height='14' rx='3' fill='%23FDFDFD'/%3E%3Crect x='34' y='16' width='16' height='14' rx='3' fill='%232563EB'/%3E%3Crect x='14' y='34' width='36' height='14' rx='3' fill='%23FDFDFD' opacity='0.88'/%3E%3C/svg%3E" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Frontend Practice Library" />
+  <meta property="og:title" content="Sluralpright — Developer Auth Portal &amp; Skill IQ Dashboard" />
+  <meta property="og:description" content="2-stage developer portal transitioning from entropy-checked Auth &amp; SSO into a live Skill IQ Quiz and Course Progress Dashboard. Built with semantic HTML, CSS, a" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Sluralpright — Developer Auth Portal &amp; Skill IQ Dashboard" />
+  <meta name="twitter:description" content="2-stage developer portal transitioning from entropy-checked Auth &amp; SSO into a live Skill IQ Quiz and Course Progress Dashboard. Built with semantic HTML, CSS, a" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Sluralpright — Developer Auth Portal & Skill IQ Dashboard",
+    "description": "2-stage developer portal transitioning from entropy-checked Auth & SSO into a live Skill IQ Quiz and Course Progress Dashboard. Built with semantic HTML, CSS, a",
+    "author": {
+      "@type": "Person",
+      "name": "Rex Roshan",
+      "url": "https://github.com/rexroshan002"
+    },
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "Frontend Practice Library"
+    },
+    "applicationCategory": "DesignApplication",
+    "operatingSystem": "All",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+  <!-- SEO:END -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-	<div id="wrapper">
-		<div id="left">
-			<div id="signin">
-				<div class="logo">
-					<img src="img/login-logo.png" alt="Sluralpright">
-				</div>
-				<form>
-					<div>
-						<label>Email or username</label>
-						<input type="text" class="text-input">
-					</div>
-					<div>
-						<label>Password</label>
-						<input type="password" class="text-input">
-					</div>
-					<button type="submit" class="primary-btn">Sign in</button>
-				</form>
-				<div class="links">
-					<a href="#">Forgot Password</a>
-					<a href="#">Sign in with company or school</a>
-				</div>
-				<div class="or">
-					<hr class="bar">
-					<span>OR</span>
-					<hr class="bar">
-				</div>
-				<a href="#" class="secondary-btn">Create an account</a>
-			</div>
-			<footer id="main-footer">
-				<p>Copyright &copy; 2018,Sluralpright All Rights Reserved</p>
-				<div>
-					<a href="#" >terms of use</a>    |    <a href="#">Privacy Policy</a>
-				</div>
-				
-			</footer>
-		</div>
-		<div id="right">
-			<div class="showcase-content">
-				<h1 class="showcase-text">
-				Let's create the future <strong>Together</strong>
-			</h1>
-			<a href="#" class="secondary-btn"> Start a FREE 10-day Trial</a>
-			</div>
-			
-		</div>
-	</div>
+  <!-- STAGE 1: INTERACTIVE AUTH PORTAL -->
+  <div id="authStage" class="auth-layout">
+    <section class="auth-panel" aria-label="Developer Authentication">
+      <div class="auth-top">
+        <div class="brand-lockup">
+          <img src="img/login-logo.png" alt="Sluralpright" class="brand-logo">
+        </div>
+        <button type="button" class="chip-btn" id="authSoundBtn" aria-pressed="false" title="Toggle Web Audio (M)">SFX On</button>
+      </div>
 
+      <div class="auth-card">
+        <div class="auth-tabs" role="tablist" aria-label="Authentication Mode">
+          <button type="button" class="auth-tab is-active" role="tab" aria-selected="true" data-mode="signin">Sign In</button>
+          <button type="button" class="auth-tab" role="tab" aria-selected="false" data-mode="signup">Create Account</button>
+          <button type="button" class="auth-tab" role="tab" aria-selected="false" data-mode="sso">Enterprise SSO</button>
+        </div>
+
+        <div class="auth-heading">
+          <h1 id="authHeading">Welcome back, engineer.</h1>
+          <p id="authSub">Sign in to resume your Skill IQ paths and interactive lab checklists.</p>
+        </div>
+
+        <form id="authForm" novalidate>
+          <div class="input-group" id="nameGroup" hidden>
+            <label for="fullNameInput">Developer Name</label>
+            <input type="text" id="fullNameInput" placeholder="Alex Rivera" autocomplete="name">
+          </div>
+
+          <div class="input-group" id="emailGroup">
+            <label for="emailInput" id="emailLabel">Email or Username</label>
+            <input type="email" id="emailInput" placeholder="alex.rivera@sluralpright.dev" autocomplete="username" required>
+          </div>
+
+          <div class="input-group" id="orgGroup" hidden>
+            <label for="orgInput">Company SSO Domain</label>
+            <input type="text" id="orgInput" placeholder="acme-engineering.okta.com">
+          </div>
+
+          <div class="input-group" id="passwordGroup">
+            <div class="label-row">
+              <label for="passwordInput">Password</label>
+              <button type="button" class="text-action" id="togglePwdBtn" aria-label="Show or hide password">Show</button>
+            </div>
+            <input type="password" id="passwordInput" placeholder="Enter password" autocomplete="current-password" required>
+
+            <div class="entropy-meter" aria-live="polite">
+              <div class="meter-bars">
+                <span class="meter-seg" data-seg="1"></span>
+                <span class="meter-seg" data-seg="2"></span>
+                <span class="meter-seg" data-seg="3"></span>
+                <span class="meter-seg" data-seg="4"></span>
+              </div>
+              <div class="meter-meta mono">
+                <span id="strengthLabel">Strength: Idle</span>
+                <span id="entropyBits">0 bits</span>
+              </div>
+            </div>
+          </div>
+
+          <p class="auth-error" id="authError" role="alert" aria-live="polite"></p>
+
+          <button type="submit" class="btn-brand full" id="authSubmitBtn">Sign In to Workspace</button>
+
+          <div class="divider"><span>or quick access</span></div>
+
+          <button type="button" class="btn-outline full" id="demoAutofillBtn">
+            1-Click Demo Autofill &amp; Preview
+          </button>
+        </form>
+      </div>
+
+      <footer class="auth-footer">
+        <span>Sluralpright Engineering Learning · 2026</span>
+        <span class="mono">Session persisted in localStorage</span>
+      </footer>
+    </section>
+
+    <aside class="showcase-pane" aria-label="Platform Overview">
+      <div class="showcase-scrim"></div>
+      <div class="showcase-inner">
+        <span class="mono showcase-badge">SKILL IQ · 2026 BENCHMARK</span>
+        <h2>Measure engineering mastery, then close the exact gap.</h2>
+        <p>
+          Complete a 5-question interactive Skill IQ diagnostic after sign-in, track real module completion across 4 core architecture tracks, and keep your verified percentile saved across sessions.
+        </p>
+
+        <div class="showcase-metrics mono">
+          <div class="metric-tile">
+            <strong>4 Tracks</strong>
+            <span>16 Interactive Labs</span>
+          </div>
+          <div class="metric-tile">
+            <strong>0–300 IQ</strong>
+            <span>Calibrated Rubric</span>
+          </div>
+          <div class="metric-tile">
+            <strong>Live Sync</strong>
+            <span>Instant Progress</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- STAGE 2: POST-LOGIN SKILL PATH & SKILL IQ DASHBOARD -->
+  <div id="dashboardStage" class="dash-layout" hidden>
+    <header class="dash-header">
+      <div class="dash-container dash-header-inner">
+        <div class="dash-brand">
+          <img src="img/login-logo.png" alt="Sluralpright" class="dash-logo">
+          <span class="mono env-tag">WORKSPACE</span>
+        </div>
+
+        <nav class="dash-nav" role="tablist" aria-label="Dashboard Sections">
+          <button type="button" class="dash-tab is-active" role="tab" aria-selected="true" data-dash-view="paths">Skill Paths</button>
+          <button type="button" class="dash-tab" role="tab" aria-selected="false" data-dash-view="assessment">Skill IQ Quiz</button>
+        </nav>
+
+        <div class="dash-user">
+          <button type="button" class="chip-btn" id="dashSoundBtn" aria-pressed="false">SFX On</button>
+          <div class="user-pill">
+            <img src="img/logo.jpg" alt="" class="user-avatar" width="28" height="28">
+            <div class="user-meta">
+              <strong id="dashUserName">Alex Rivera</strong>
+              <small class="mono" id="dashUserRole">Frontend Architect</small>
+            </div>
+          </div>
+          <button type="button" class="btn-outline sm" id="signOutBtn">Sign Out</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="dash-container dash-main">
+      <!-- KPI Summary Strip -->
+      <section class="kpi-grid" aria-label="Developer Progress Metrics">
+        <article class="kpi-card">
+          <span class="mono kpi-label">SKILL IQ SCORE</span>
+          <div class="kpi-val-row">
+            <strong id="kpiSkillScore">—</strong>
+            <span class="tier-badge" id="kpiTierBadge">Not Taken</span>
+          </div>
+          <p class="kpi-sub" id="kpiPercentile">Take the 5-question Skill IQ diagnostic</p>
+        </article>
+
+        <article class="kpi-card">
+          <span class="mono kpi-label">MODULES COMPLETED</span>
+          <div class="kpi-val-row">
+            <strong id="kpiModulesDone">0 / 16</strong>
+            <span class="mono kpi-pct" id="kpiOverallPct">0%</span>
+          </div>
+          <div class="mini-bar"><div class="mini-bar-fill" id="kpiOverallBar"></div></div>
+        </article>
+
+        <article class="kpi-card">
+          <span class="mono kpi-label">EARNED XP</span>
+          <div class="kpi-val-row">
+            <strong id="kpiXp" class="mono">0 XP</strong>
+            <span class="mono kpi-streak" id="kpiLevel">Level 1</span>
+          </div>
+          <p class="kpi-sub">+120 XP per module · +250 XP per Skill IQ</p>
+        </article>
+
+        <article class="kpi-card">
+          <span class="mono kpi-label">AUTH SESSION</span>
+          <div class="kpi-val-row">
+            <strong id="kpiAuthMode">Standard</strong>
+          </div>
+          <p class="kpi-sub mono" id="kpiEmailDisplay">alex.rivera@sluralpright.dev</p>
+        </article>
+      </section>
+
+      <!-- View A: Active Course Progress Tracker -->
+      <section id="viewPaths" class="dash-section">
+        <div class="section-bar">
+          <div>
+            <h2>Active Engineering Skill Paths</h2>
+            <p class="muted">Check off completed hands-on labs to recalculate track completion and XP in real time.</p>
+          </div>
+          <div class="filter-pills" role="group" aria-label="Filter Tracks">
+            <button type="button" class="filter-pill is-active" data-track-filter="all">All Tracks</button>
+            <button type="button" class="filter-pill" data-track-filter="in-progress">In Progress</button>
+            <button type="button" class="filter-pill" data-track-filter="completed">Completed</button>
+          </div>
+        </div>
+
+        <div class="courses-grid" id="coursesGrid"></div>
+      </section>
+
+      <!-- View B: Interactive Skill IQ Assessment Quiz -->
+      <section id="viewAssessment" class="dash-section" hidden>
+        <div class="quiz-shell">
+          <div class="quiz-header">
+            <div>
+              <span class="mono quiz-kicker">FRONTEND &amp; SYSTEMS ARCHITECTURE · 5 QUESTIONS</span>
+              <h2>Calibrated Skill IQ Assessment</h2>
+            </div>
+            <div class="quiz-status mono">
+              <span id="quizStepLabel">Question 1 / 5</span>
+            </div>
+          </div>
+
+          <div class="quiz-progress-track">
+            <div class="quiz-progress-fill" id="quizProgressFill"></div>
+          </div>
+
+          <div id="quizBody" class="quiz-body">
+            <h3 id="quizQuestionText"></h3>
+            <div class="quiz-options" id="quizOptions"></div>
+            <p class="quiz-feedback" id="quizFeedback" aria-live="polite"></p>
+            <div class="quiz-actions">
+              <button type="button" class="btn-brand" id="quizNextBtn" disabled>Next Question</button>
+            </div>
+          </div>
+
+          <div id="quizResult" class="quiz-result" hidden>
+            <span class="mono result-eyebrow">VERIFIED SKILL IQ RATING</span>
+            <div class="result-score-row">
+              <strong id="resultScoreNum" class="mono">248</strong>
+              <span class="tier-badge lg" id="resultTierLabel">Expert</span>
+            </div>
+            <p id="resultSummary"></p>
+            <div class="result-actions">
+              <button type="button" class="btn-brand" id="retakeQuizBtn">Retake Assessment</button>
+              <button type="button" class="btn-outline" id="backToPathsBtn">Return to Skill Paths</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="portal-toast" id="portalToast" role="status" aria-live="polite"></div>
+
+  <script src="js/main.js"></script>
 </body>
 </html>

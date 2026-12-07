@@ -1,106 +1,308 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="css/utilities.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
-    <title>Loruki | Cloud Hosting for Everyone</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Architecture &amp; Resource Calculator — Loruki Cloud</title>
+  <!-- SEO:START -->
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="Rex Roshan" />
+  <meta name="description" content="4-stage cloud platform with streaming CLI simulator, vCPU/RAM resource calculator, runnable SDK sandbox, and Deploy Wizard. Built with semantic HTML, CSS, and J" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23111111'/%3E%3Crect x='14' y='16' width='16' height='14' rx='3' fill='%23FDFDFD'/%3E%3Crect x='34' y='16' width='16' height='14' rx='3' fill='%232563EB'/%3E%3Crect x='14' y='34' width='36' height='14' rx='3' fill='%23FDFDFD' opacity='0.88'/%3E%3C/svg%3E" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Frontend Practice Library" />
+  <meta property="og:title" content="Architecture &amp;amp; Resource Calculator — Loruki Cloud" />
+  <meta property="og:description" content="4-stage cloud platform with streaming CLI simulator, vCPU/RAM resource calculator, runnable SDK sandbox, and Deploy Wizard. Built with semantic HTML, CSS, and J" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Architecture &amp;amp; Resource Calculator — Loruki Cloud" />
+  <meta name="twitter:description" content="4-stage cloud platform with streaming CLI simulator, vCPU/RAM resource calculator, runnable SDK sandbox, and Deploy Wizard. Built with semantic HTML, CSS, and J" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Architecture &amp; Resource Calculator — Loruki Cloud",
+    "description": "4-stage cloud platform with streaming CLI simulator, vCPU/RAM resource calculator, runnable SDK sandbox, and Deploy Wizard. Built with semantic HTML, CSS, and J",
+    "author": {
+      "@type": "Person",
+      "name": "Rex Roshan",
+      "url": "https://github.com/rexroshan002"
+    },
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "Frontend Practice Library"
+    },
+    "applicationCategory": "DesignApplication",
+    "operatingSystem": "All",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+  <!-- SEO:END -->
+  <link rel="icon" href="img/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
-
-    <!-- Navbar -->
-    <div class="navbar">
-        <div class="container flex">
-             <h1 class="logo"><a href="index.html">Loruki.</a></h1>
-            <nav>
-                <ul>
-                    <li><a href="index.html">Home</a></li>
-                    <li><a href="features.html">Features</a></li>
-                    <li><a href="docs.html">Docs</a></li>
-                </ul>
-            </nav>
-        </div>
+<body data-page="features">
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">Loruki<strong>Cloud</strong></a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="index.html">Platform</a>
+        <a href="features.html" class="active">Calculator</a>
+        <a href="docs.html">API Sandbox</a>
+        <a href="#tiers">Cluster Tiers</a>
+      </nav>
+      <div class="nav-actions">
+        <button type="button" class="btn btn-primary btn-sm" data-open-deploy>Deploy Service</button>
+      </div>
     </div>
+  </header>
 
-    <!-- Head -->
-    <section class="features-head bg-primary py-3">
+  <section class="deploy-bar" aria-label="Active deployments">
+    <div class="container deploy-bar-inner">
+      <div class="deploy-bar-meta">
+        <span class="deploy-bar-title">Active Services</span>
+        <span class="sep" aria-hidden="true">/</span>
+        <span id="activeServicesSummary" class="mono-num">Loading workspace…</span>
+      </div>
+      <div class="deploy-bar-controls">
+        <div id="activeServicesList" class="deploy-list"></div>
+        <button type="button" id="sfxToggleBtn" class="btn-subtle" aria-pressed="true" title="Toggle interface sound (M)">Sound: On</button>
+      </div>
+    </div>
+  </section>
 
-        <div class="container grid">
-            <div>
-                <h1 class="xl">Features</h1>
-                <p class="lead">
-                    Check out the features of Loruki that separate us from the
-						competition
-                </p>
-            </div>
-            <img src="img/server.png" alt="">
+  <main>
+    <section class="page-head">
+      <div class="container head-split">
+        <div>
+          <p class="kicker">Stage 2 of 4 · Architecture &amp; Resource Calculator</p>
+          <h1>Size your microVM cluster in real time.</h1>
+          <p>Tune vCPU, memory, and global edge bandwidth below. Your selections persist automatically into the API Sandbox and Deploy Wizard.</p>
         </div>
+        <img src="img/server.png" alt="Loruki microVM server architecture" class="head-art">
+      </div>
     </section>
-    <!-- Sub-head -->
-    <section class="features-sub-head bg-light py-3">
-        <div class="container grid">
-            <div>
-                <h1 class="md">The Laruki Platform</h1>
-                <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Atque corrupti a non reiciendis aliquam odit! Fugit nam deserunt, suscipit veniam id sint. Quidem, illo sit earum, vel dicta eos itaque eius quasi, blanditiis laboriosam id rem minus ipsum porro eligendi.</p>
+
+    <!-- Interactive Resource & Pricing Calculator -->
+    <section class="section">
+      <div class="container calc-grid">
+        <div class="calc-controls">
+          <div class="calc-head">
+            <h2>Cluster Capacity Sliders</h2>
+            <div class="billing-switch" role="group" aria-label="Billing interval">
+              <button type="button" class="bill-btn active" data-bill="monthly">Monthly</button>
+              <button type="button" class="bill-btn" data-bill="annual">Annual (-20%)</button>
             </div>
-            <img src="img/server2.png" alt="">
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-label">
+              <label for="calcCpu">Dedicated vCPU Cores</label>
+              <strong id="calcCpuVal" class="mono-num">8 vCPU</strong>
+            </div>
+            <input type="range" id="calcCpu" min="2" max="64" step="2" value="8">
+            <div class="slider-scale mono-num"><span>2 vCPU</span><span>32 vCPU</span><span>64 vCPU</span></div>
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-label">
+              <label for="calcRam">Isolated Memory (RAM)</label>
+              <strong id="calcRamVal" class="mono-num">16 GB</strong>
+            </div>
+            <input type="range" id="calcRam" min="4" max="256" step="4" value="16">
+            <div class="slider-scale mono-num"><span>4 GB</span><span>128 GB</span><span>256 GB</span></div>
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-label">
+              <label for="calcBw">Global Edge Bandwidth</label>
+              <strong id="calcBwVal" class="mono-num">2 TB</strong>
+            </div>
+            <input type="range" id="calcBw" min="1" max="20" step="1" value="2">
+            <div class="slider-scale mono-num"><span>1 TB</span><span>10 TB</span><span>20 TB</span></div>
+          </div>
+
+          <div class="calc-presets">
+            <span class="preset-label">Quick Workloads:</span>
+            <button type="button" class="btn-mini" data-preset="hobby">Starter API</button>
+            <button type="button" class="btn-mini" data-preset="pro">SaaS Production</button>
+            <button type="button" class="btn-mini" data-preset="enterprise">High-Throughput AI</button>
+          </div>
         </div>
+
+        <aside class="calc-summary">
+          <p class="kicker dark">Recommended Architecture</p>
+          <h3 id="calcTierName">Pro Cluster</h3>
+          <p id="calcTierDesc" class="calc-desc">Multi-region microVM cluster with blue/green zero-downtime deploys and DDoS mitigation.</p>
+
+          <div class="price-readout">
+            <span id="calcTotalPrice" class="price-big mono-num">$76</span>
+            <span id="calcCadence" class="price-unit">/ month · billed monthly</span>
+          </div>
+
+          <div class="breakdown-list">
+            <div class="b-row"><span>Compute (<span id="bCpuText">8 vCPU</span>)</span><strong id="bCpuCost" class="mono-num">$32</strong></div>
+            <div class="b-row"><span>Memory (<span id="bRamText">16 GB</span>)</span><strong id="bRamCost" class="mono-num">$24</strong></div>
+            <div class="b-row"><span>Edge Egress (<span id="bBwText">2 TB</span>)</span><strong id="bBwCost" class="mono-num">$20</strong></div>
+            <div class="b-row"><span>Primary Edge Region</span><strong id="calcRegionReadout" class="mono-num">us-east-iad</strong></div>
+          </div>
+
+          <div class="summary-actions">
+            <button type="button" class="btn btn-primary full" data-open-deploy>Deploy This Configuration</button>
+            <a href="docs.html" class="btn btn-outline full">Stage 3: Test in API Sandbox →</a>
+          </div>
+        </aside>
+      </div>
     </section>
-    <section class="features-main my-2">
-        <div class="container grid grid-3">
-            <div class="card flex">
-                <i class="fa-solid fa-server fa-3x"></i>
-                <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Dolorem atque facilis provident dolor quis aperiam quidem laudantium unde qui, eum non culpa exercitationem deleniti natus omnis expedita ipsam eius voluptatem assumenda commodi pariatur nihil dolorum? Hic explicabo est error odio.</p>
-            </div>
-            <div class="card flex">
-                <i class="fas fa-network-wired fa-3x"></i>
-                <p>Lorem, ipsum dolor sit amet consectetur adipisicing elit. Ducimusrecusandae perferendis culpa,reiciendis a itaque debitis qui veldignissimos ipsum!</p>
-            </div>
-            <div class="card flex">
-                <i class="fas fa-laptop-code fa-3x"></i>
-                <p>Lorem ipsum dolor sit amet consectetur, adipisicing elit. Debitis,magnam.
-                </p>
-            </div>
-            <div class="card flex">
-                <i class="fas fa-database fa-3x"></i>
-                <p>Lorem ipsum dolor sit ametconsectetur adipisicing elit. Vero, a!
-                </p>
-            </div>
-            <div class="card flex">
-                <i class="fas fa-power-off fa-3x"></i>
-                <p>Lorem ipsum dolor sit amet consectetur, adipisicing elit. Debitis,magna</p>
-            </div>
-            <div class="card flex">
-                <i class="fas fa-upload fa-3x"></i>
-                <p>Lorem ipsum dolor sit amet consectetur, adipisicing elit. Debitis,magnam.</p>
-            </div>
+
+    <!-- Architecture Story -->
+    <section class="section section-alt">
+      <div class="container split-2">
+        <div>
+          <p class="kicker dark">Core Engine</p>
+          <h2>Sub-second rollouts with atomic rollback guarantees.</h2>
+          <p>Every push builds an immutable microVM snapshot verified against automated edge health checks before traffic shifts. Revert globally in under 400 ms without dropping active WebSockets.</p>
         </div>
+        <img src="img/server2.png" alt="Loruki distributed cluster diagram" class="feature-art">
+      </div>
     </section>
-    
-    <!-- Footer -->
-    <footer class="footer bg-dark py-5">
-        <div class="container grid grid-3">
-            <div>
-                <h1>Loruki
-                </h1>
-                <p>Copyright &copy; 2020</p>
-            </div>
-            <nav>
-                <ul>
-                    <li><a href="index.html">Home</a></li>
-                    <li><a href="features.html">Features</a></li>
-                    <li><a href="docs.html">Docs</a></li>
-                </ul>
-            </nav>
-            <div class="social">
-                <a href="#"><i class="fab fa-github fa-2x"></i></a>
-                <a href="#"><i class="fab fa-facebook fa-2x"></i></a>
-                <a href="#"><i class="fab fa-instagram fa-2x"></i></a>
-                <a href="#"><i class="fab fa-twitter fa-2x"></i></a>
-            </div>
+
+    <!-- Dynamic Tier Comparison -->
+    <section class="section" id="tiers">
+      <div class="container">
+        <div class="center-head">
+          <p class="kicker dark">Cluster Tiers</p>
+          <h2>Compare Baseline Plans</h2>
         </div>
-    </footer>
+
+        <div class="plans-grid">
+          <article class="plan-card" data-tier-card="Hobby Edge">
+            <h3>Hobby Edge</h3>
+            <p class="plan-desc">For early prototypes, open-source APIs, and staging workloads.</p>
+            <div class="plan-price"><span class="p-val mono-num" data-monthly="$0" data-annual="$0">$0</span><span>/mo</span></div>
+            <ul>
+              <li>Up to 2 vCPU &amp; 4 GB isolated RAM</li>
+              <li>1 TB included edge egress</li>
+              <li>Automatic Let's Encrypt TLS</li>
+              <li>GitHub PR preview environments</li>
+            </ul>
+            <button type="button" class="btn btn-outline full" data-select-tier="hobby">Apply Hobby Preset</button>
+          </article>
+
+          <article class="plan-card featured" data-tier-card="Pro Cluster">
+            <h3>Pro Cluster</h3>
+            <p class="plan-desc">Recommended for production teams running multi-region services.</p>
+            <div class="plan-price"><span class="p-val mono-num" data-monthly="$49" data-annual="$39">$49</span><span>/mo</span></div>
+            <ul>
+              <li>4–16 vCPU &amp; up to 64 GB RAM</li>
+              <li>Up to 6 TB edge egress + DDoS shield</li>
+              <li>Zero-downtime blue/green rollouts</li>
+              <li>30-day live log &amp; metrics retention</li>
+            </ul>
+            <button type="button" class="btn btn-primary full" data-select-tier="pro">Apply Pro Preset</button>
+          </article>
+
+          <article class="plan-card" data-tier-card="Enterprise VPC">
+            <h3>Enterprise VPC</h3>
+            <p class="plan-desc">Dedicated bare-metal clusters with WireGuard VPC peering.</p>
+            <div class="plan-price"><span class="p-val mono-num" data-monthly="$249" data-annual="$199">$249</span><span>/mo</span></div>
+            <ul>
+              <li>Up to 64 vCPU &amp; 256 GB RAM per cluster</li>
+              <li>Up to 20 TB dedicated edge egress</li>
+              <li>Custom RBAC, SAML SSO &amp; SOC2 logs</li>
+              <li>99.99% uptime SLA + engineer on call</li>
+            </ul>
+            <button type="button" class="btn btn-outline full" data-select-tier="enterprise">Apply Enterprise Preset</button>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <a href="index.html" class="brand light">Loruki<strong>Cloud</strong></a>
+        <p>Global edge deployment infrastructure &copy; <span id="year">2026</span></p>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Platform</a>
+        <a href="features.html">Calculator</a>
+        <a href="docs.html">API Sandbox</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Stage 4: Deploy Wizard Modal -->
+  <div class="modal-backdrop" id="deployModal" role="dialog" aria-modal="true" aria-labelledby="deployModalTitle" hidden>
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <p class="kicker dark">Stage 4 · Production Rollout</p>
+          <h2 id="deployModalTitle">Deploy New Edge Service</h2>
+        </div>
+        <button type="button" class="icon-close" data-close-deploy aria-label="Close deploy wizard">&times;</button>
+      </div>
+      <div class="wizard-steps">
+        <span class="w-step active" data-step-ind="1">1. Repository</span>
+        <span class="w-step" data-step-ind="2">2. Region &amp; Sizing</span>
+        <span class="w-step" data-step-ind="3">3. Live Rollout</span>
+      </div>
+      <form id="deployWizardForm" novalidate>
+        <div class="w-panel active" data-step-panel="1">
+          <div class="field"><label for="wizServiceName">Service Name</label><input type="text" id="wizServiceName" placeholder="analytics-worker" required></div>
+          <div class="field"><label for="wizRepoUrl">Git Repository</label><input type="text" id="wizRepoUrl" value="github.com/loruki-demo/edge-api" required></div>
+          <div class="field"><label for="wizRuntime">Runtime Buildpack</label>
+            <select id="wizRuntime">
+              <option value="Node.js 22">Node.js 22</option>
+              <option value="Python 3.13">Python 3.13</option>
+              <option value="Go 1.24">Go 1.24</option>
+              <option value="Rust 1.84">Rust 1.84</option>
+              <option value=".NET 9">.NET 9</option>
+            </select>
+          </div>
+          <div class="modal-foot">
+            <button type="button" class="btn btn-outline" data-close-deploy>Cancel</button>
+            <button type="button" class="btn btn-primary" data-wiz-next="2">Next: Region &amp; Sizing →</button>
+          </div>
+        </div>
+        <div class="w-panel" data-step-panel="2">
+          <div class="field"><label for="wizRegion">Primary Edge Region</label>
+            <select id="wizRegion">
+              <option value="us-east-iad">us-east-iad · Virginia</option>
+              <option value="eu-central-fra">eu-central-fra · Frankfurt</option>
+              <option value="ap-south-bom">ap-south-bom · Mumbai</option>
+              <option value="ap-northeast-nrt">ap-northeast-nrt · Tokyo</option>
+              <option value="sa-east-gru">sa-east-gru · Sao Paulo</option>
+            </select>
+          </div>
+          <div class="wiz-spec-box">
+            <div class="wiz-spec-row"><span>Allocated Compute</span><strong id="wizSpecCompute" class="mono-num">8 vCPU · 16 GB RAM</strong></div>
+            <div class="wiz-spec-row"><span>Included Bandwidth</span><strong id="wizSpecBw" class="mono-num">2 TB / mo</strong></div>
+            <div class="wiz-spec-row"><span>Recommended Tier</span><strong id="wizSpecTier" class="mono-num">Pro Cluster</strong></div>
+          </div>
+          <div class="modal-foot">
+            <button type="button" class="btn btn-outline" data-wiz-prev="1">← Back</button>
+            <button type="submit" class="btn btn-primary">Start Production Rollout</button>
+          </div>
+        </div>
+        <div class="w-panel" data-step-panel="3">
+          <pre class="terminal-output mono-num wiz-log" id="wizDeployLog"></pre>
+          <div class="modal-foot">
+            <button type="button" class="btn btn-primary full" id="wizDoneBtn" disabled>Finalizing Cutover…</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="js/main.js"></script>
 </body>
 </html>

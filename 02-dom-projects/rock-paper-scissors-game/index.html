@@ -1,33 +1,212 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="css/modal.css">
-    <script src="https://kit.fontawesome.com/90f3297921.js" crossorigin="anonymous"></script>
-    <title>Document</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RPS Tactical Arcade — 3-Stage Duel Arena &amp; Markov AI</title>
+  <!-- SEO:START -->
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="Rex Roshan" />
+  <meta name="description" content="3-stage arcade duel arena with Best-of-3/5/Endless modes, Markov Pattern-Reader AI, 3-2-1 SVG hand shake, streaks, and Leaderboard. Built with semantic HTML, CS" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23111111'/%3E%3Crect x='14' y='16' width='16' height='14' rx='3' fill='%23FDFDFD'/%3E%3Crect x='34' y='16' width='16' height='14' rx='3' fill='%232563EB'/%3E%3Crect x='14' y='34' width='36' height='14' rx='3' fill='%23FDFDFD' opacity='0.88'/%3E%3C/svg%3E" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Frontend Practice Library" />
+  <meta property="og:title" content="RPS Tactical Arcade — 3-Stage Duel Arena &amp;amp; Markov AI" />
+  <meta property="og:description" content="3-stage arcade duel arena with Best-of-3/5/Endless modes, Markov Pattern-Reader AI, 3-2-1 SVG hand shake, streaks, and Leaderboard. Built with semantic HTML, CS" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="RPS Tactical Arcade — 3-Stage Duel Arena &amp;amp; Markov AI" />
+  <meta name="twitter:description" content="3-stage arcade duel arena with Best-of-3/5/Endless modes, Markov Pattern-Reader AI, 3-2-1 SVG hand shake, streaks, and Leaderboard. Built with semantic HTML, CS" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "VideoGame",
+    "name": "RPS Tactical Arcade — 3-Stage Duel Arena &amp; Markov AI",
+    "description": "3-stage arcade duel arena with Best-of-3/5/Endless modes, Markov Pattern-Reader AI, 3-2-1 SVG hand shake, streaks, and Leaderboard. Built with semantic HTML, CS",
+    "author": {
+      "@type": "Person",
+      "name": "Rex Roshan",
+      "url": "https://github.com/rexroshan002"
+    },
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "Frontend Practice Library"
+    },
+    "genre": "Puzzle / Arcade",
+    "playMode": "SinglePlayer",
+    "applicationCategory": "Game"
+  }
+  </script>
+  <!-- SEO:END -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    <div class="container">
-        <header class="header">
-            <h1>Rock Paper Scissors</h1>
-            <button id="restart" class="restart-btn">Restart Game</button>
-            <div class="score" id="score">
-                <p>Player : 0</p>
-                <p>Computer : 0</p>
-            </div>
-        </header>
-        <h2>Make your Selections</h2>
-        <div class="choices">
-            <i id="rock" class="choice fa-solid fa-hand-back-fist fa-10x"></i>
-            <i id="paper" class="choice fa-solid fa-hand fa-10x"></i>
-            <i id="scissors" class="choice fa-solid fa-hand-scissors fa-10x"></i>
+  <header class="top-bar">
+    <div class="container top-bar-inner">
+      <div class="brand">
+        <span class="brand-pip" aria-hidden="true"></span>
+        <span>Tactical RPS Arena</span>
+      </div>
+
+      <div class="hud-pills mono" aria-label="Live Match Status">
+        <span id="hudMode">Best of 5</span>
+        <span id="hudAi">Markov AI</span>
+        <span id="hudMultiplier" class="mult-badge">×1 STREAK</span>
+      </div>
+
+      <div class="top-actions">
+        <button type="button" class="btn-ghost" id="telemetryBtn" title="Open Telemetry & Leaderboard (L)">Telemetry &amp; Ranks</button>
+        <button type="button" class="btn-ghost" id="soundBtn" aria-pressed="false" title="Toggle Web Audio SFX (M)">SFX On</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container arena-shell">
+    <!-- STAGE 1: ARENA MODE & LOADOUT SELECTOR -->
+    <section class="loadout-bar" aria-label="Stage 1: Match Loadout Configuration">
+      <div class="loadout-group">
+        <span class="mono group-label">STAGE 01 · MATCH FORMAT</span>
+        <div class="segmented" role="tablist" aria-label="Match Format">
+          <button type="button" class="seg-btn" role="tab" aria-selected="false" data-mode="bo3">Best of 3</button>
+          <button type="button" class="seg-btn is-active" role="tab" aria-selected="true" data-mode="bo5">Best of 5</button>
+          <button type="button" class="seg-btn" role="tab" aria-selected="false" data-mode="endless">Endless Streak</button>
         </div>
+      </div>
+
+      <div class="loadout-group">
+        <span class="mono group-label">OPPONENT ENGINE</span>
+        <div class="segmented" role="tablist" aria-label="AI Difficulty">
+          <button type="button" class="seg-btn" role="tab" aria-selected="false" data-ai="random">Random</button>
+          <button type="button" class="seg-btn is-active" role="tab" aria-selected="true" data-ai="markov">Markov Reader</button>
+          <button type="button" class="seg-btn" role="tab" aria-selected="false" data-ai="counter">Counter-Bot</button>
+        </div>
+      </div>
+
+      <button type="button" class="btn-outline" id="resetMatchBtn">New Match</button>
+    </section>
+
+    <!-- STAGE 2: LIVE DUEL STAGE -->
+    <section class="duel-stage" aria-label="Stage 2: Live Duel Arena">
+      <div class="scoreboard mono">
+        <div class="score-cell">
+          <span class="score-tag">PLAYER</span>
+          <strong id="playerScore">0</strong>
+        </div>
+        <div class="score-center">
+          <span class="round-tag" id="roundBanner">ROUND 1 · READY</span>
+          <strong class="points-readout" id="pointsDisplay">0 PTS</strong>
+        </div>
+        <div class="score-cell">
+          <span class="score-tag" id="aiTag">MARKOV AI</span>
+          <strong id="cpuScore">0</strong>
+        </div>
+      </div>
+
+      <div class="battle-ring">
+        <div class="fighter-card" id="playerCard">
+          <span class="mono fighter-label">YOU</span>
+          <div class="hand-stage" id="playerHand" aria-live="polite"></div>
+          <span class="mono move-readout" id="playerMoveName">Awaiting Input</span>
+        </div>
+
+        <div class="versus-core">
+          <div class="countdown-orb mono" id="countdownOrb">VS</div>
+          <p class="verdict-banner" id="verdictBanner" aria-live="polite">Select Rock, Paper, or Scissors — or press R / P / S</p>
+          <p class="ai-insight mono" id="aiInsight">Markov matrix calibrated — observing transition patterns.</p>
+        </div>
+
+        <div class="fighter-card" id="cpuCard">
+          <span class="mono fighter-label">AI ENGINE</span>
+          <div class="hand-stage cpu-flip" id="cpuHand" aria-live="polite"></div>
+          <span class="mono move-readout" id="cpuMoveName">Locked</span>
+        </div>
+      </div>
+
+      <div class="move-deck" role="group" aria-label="Choose your tactical move">
+        <button type="button" class="move-btn" data-move="rock">
+          <span class="move-svg" id="iconRock"></span>
+          <span class="move-meta">
+            <strong>Rock</strong>
+            <small class="mono">Key [R] · Crushes Scissors</small>
+          </span>
+        </button>
+        <button type="button" class="move-btn" data-move="paper">
+          <span class="move-svg" id="iconPaper"></span>
+          <span class="move-meta">
+            <strong>Paper</strong>
+            <small class="mono">Key [P] · Wraps Rock</small>
+          </span>
+        </button>
+        <button type="button" class="move-btn" data-move="scissors">
+          <span class="move-svg" id="iconScissors"></span>
+          <span class="move-meta">
+            <strong>Scissors</strong>
+            <small class="mono">Key [S] · Cuts Paper</small>
+          </span>
+        </button>
+      </div>
+
+      <div class="history-strip">
+        <div class="history-head mono">
+          <span>RECENT EXCHANGE LOG</span>
+          <span id="streakDetail">Current Streak: 0 · Best: 0</span>
+        </div>
+        <div class="history-chips mono" id="historyLog">
+          <span class="empty-log">No rounds played yet.</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- STAGE 3: TELEMETRY & LEADERBOARD DRAWER -->
+  <div class="drawer-backdrop" id="telemetryDrawer" role="dialog" aria-modal="true" aria-labelledby="drawerHeading" hidden>
+    <div class="drawer-panel">
+      <div class="drawer-head">
+        <div>
+          <span class="mono eyebrow">STAGE 03 · COMBAT TELEMETRY</span>
+          <h2 id="drawerHeading">Analytics &amp; Hall of Records</h2>
+        </div>
+        <button type="button" class="btn-ghost" id="closeDrawerBtn" aria-label="Close telemetry drawer">Close</button>
+      </div>
+
+      <div class="stat-grid mono">
+        <div class="stat-box">
+          <span>WIN RATE</span>
+          <strong id="statWinRate">0%</strong>
+        </div>
+        <div class="stat-box">
+          <span>AI READ ACCURACY</span>
+          <strong id="statAiAcc">0%</strong>
+        </div>
+        <div class="stat-box">
+          <span>TOTAL DUELS</span>
+          <strong id="statTotalDuels">0</strong>
+        </div>
+        <div class="stat-box">
+          <span>PEAK STREAK</span>
+          <strong id="statPeakStreak">0</strong>
+        </div>
+      </div>
+
+      <section class="drawer-block">
+        <h3 class="mono">WIN RATE BY MOVE</h3>
+        <div class="move-bars" id="moveBars"></div>
+      </section>
+
+      <section class="drawer-block">
+        <div class="block-row">
+          <h3 class="mono">LOCAL LEADERBOARD</h3>
+          <button type="button" class="text-btn mono" id="clearRecordsBtn">Clear History</button>
+        </div>
+        <div class="leaderboard-list mono" id="leaderboardList"></div>
+      </section>
     </div>
-    <div class="modal">
-        <div id="result" class="modal-content"></div>
-    </div>
-    <script src="js/main.js"></script>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/main.js"></script>
 </body>
 </html>

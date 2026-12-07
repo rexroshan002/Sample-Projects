@@ -1,89 +1,324 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-	<meta charset="UTF-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.13.0/css/all.min.css" integrity="sha512-L7MWcK7FNPcwNqnLdZq86lTHYLdQqZaz5YcAgE+5cnGmlw8JT03QB2+oxL100UeB6RlzZLUxCGSS4/++mNZdxw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
-	<link rel="stylesheet" href="css/style.css">
-	<title>Parallax Landing Page</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Streamline Depth — Multi-Layer Parallax & Interactive Showreel</title>
+  <!-- SEO:START -->
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="Rex Roshan" />
+  <meta name="description" content="3-stage storytelling showcase with reduced-motion-safe parallax, Chapter Rail, Canvas Showreel scrubber, and Dossier export. Built with semantic HTML, CSS, and " />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23111111'/%3E%3Crect x='14' y='16' width='16' height='14' rx='3' fill='%23FDFDFD'/%3E%3Crect x='34' y='16' width='16' height='14' rx='3' fill='%232563EB'/%3E%3Crect x='14' y='34' width='36' height='14' rx='3' fill='%23FDFDFD' opacity='0.88'/%3E%3C/svg%3E" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Frontend Practice Library" />
+  <meta property="og:title" content="Streamline Depth — Multi-Layer Parallax &amp; Interactive Showreel" />
+  <meta property="og:description" content="3-stage storytelling showcase with reduced-motion-safe parallax, Chapter Rail, Canvas Showreel scrubber, and Dossier export. Built with semantic HTML, CSS, and " />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Streamline Depth — Multi-Layer Parallax &amp; Interactive Showreel" />
+  <meta name="twitter:description" content="3-stage storytelling showcase with reduced-motion-safe parallax, Chapter Rail, Canvas Showreel scrubber, and Dossier export. Built with semantic HTML, CSS, and " />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Streamline Depth — Multi-Layer Parallax & Interactive Showreel",
+    "description": "3-stage storytelling showcase with reduced-motion-safe parallax, Chapter Rail, Canvas Showreel scrubber, and Dossier export. Built with semantic HTML, CSS, and ",
+    "author": {
+      "@type": "Person",
+      "name": "Rex Roshan",
+      "url": "https://github.com/rexroshan002"
+    },
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "Frontend Practice Library"
+    },
+    "applicationCategory": "DesignApplication",
+    "operatingSystem": "All",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+  <!-- SEO:END -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-	<section class="section section-top">
-			<div class="content rellax" data-rellax-speed="5">
-				<h1>Community Based Driven Video</h1>
-				<a href="#" class="btn btn-primary">Learn More</a>
-			</div>
-		</section>
+  <div class="read-progress-track" aria-hidden="true">
+    <div class="read-progress-bar" id="readProgressBar"></div>
+  </div>
 
-		<section class="section section-stream">
-			<img
-				class="play rellax"
-				src="img/play-button.png"
-				alt=""
-				data-rellax-speed="-1" data-rellax-xs-speed="-5"
-			/>
-			<div class="content rellax" data-rellax-speed="10">
-				<div>
-					<h2 class="secondary-text">Stream Everything</h2>
-					<p>
-						Lorem ipsum dolor sit amet consectetur adipisicing elit. Labore et
-						dicta consectetur incidunt omnis nam quis quidem nisi ipsa deserunt.
-					</p>
-				</div>
-				<div>
-					<h2 class="secondary-text">Short is the New Long</h2 class="secondary-text">
-					<p>
-						Lorem ipsum dolor sit amet consectetur adipisicing elit. Labore et
-						dicta consectetur incidunt omnis nam quis quidem nisi ipsa deserunt.
-					</p>
-				</div>
-			</div>
-		</section>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#chapter-1" class="brand" aria-label="Streamline Depth Home">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>Streamline Depth</span>
+      </a>
 
-		<section class="section section-grid">
-			<div class="rellax" data-rellax-speed="1" data-rellax-xs-speed="7">
-				<i class="fas fa-video fa-3x secondary-text"></i>
-				<h2>Watch<span class="secondary-text dot">.</span></h2>
-				<p>
-					Lorem ipsum dolor sit amet consectetur adipisicing elit. Labore et
-						dicta consectetur incidunt omnis nam quis quidem nisi ipsa deserunt.
-				</p>
-			</div>
-			<div class="rellax" data-rellax-speed="4" data-rellax-xs-speed="5">
-				<i class="fas fa-users fa-3x secondary-text"></i>
-				<h2>Share<span class="secondary-text dot">.</span></h2>
-				<p>
-					Lorem ipsum dolor sit amet consectetur adipisicing elit. Labore et
-						dicta consectetur incidunt omnis nam quis quidem nisi ipsa deserunt.
-				</p>
-			</div>
-			<div class="rellax" data-rellax-speed="7" data-rellax-xs-speed="3">
-				<i class="fas fa-book fa-3x secondary-text"></i>
-				<h2>Learn<span class="secondary-text dot">.</span></h2>
-				<p>
-					Lorem ipsum dolor sit amet consectetur adipisicing elit. Labore et
-						dicta consectetur incidunt omnis nam quis quidem nisi ipsa deserunt.
-				</p>
-			</div>
+      <nav class="chapter-rail" aria-label="Chapter Navigation">
+        <button type="button" class="rail-link is-active" data-jump="chapter-1" aria-current="true">01 Depth</button>
+        <button type="button" class="rail-link" data-jump="chapter-2">02 Motion</button>
+        <button type="button" class="rail-link" data-jump="chapter-3">03 Showreel</button>
+        <button type="button" class="rail-link" data-jump="chapter-4">04 Dossier</button>
+      </nav>
+
+      <div class="header-actions">
+        <span class="read-pct mono" id="readPct" aria-live="polite">0%</span>
+        <button type="button" class="icon-btn" id="themeToggle" aria-label="Switch reading paper theme" title="Toggle Light / Dark Paper (T)">
+          <span id="themeIcon">Light</span>
+        </button>
+        <button type="button" class="icon-btn" id="soundToggle" aria-pressed="false" aria-label="Toggle sound effects" title="Toggle Web Audio (M)">
+          <span id="soundLabel">SFX On</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Stage 1: Multi-Layer Parallax Hero -->
+    <section id="chapter-1" class="hero-stage chapter-section" data-chapter-index="1">
+      <div class="parallax-backdrop" aria-hidden="true">
+        <img src="img/bg1.png" alt="" class="parallax-layer layer-far" data-depth="0.18">
+        <img src="img/bg2.png" alt="" class="parallax-layer layer-mid" data-depth="0.34">
+        <div class="hero-scrim"></div>
+      </div>
+
+      <div class="container hero-content">
+        <div class="hero-meta mono">
+          <span>CHAPTER 01 / 04</span>
+          <span>REDUCED-MOTION SAFE PARALLAX</span>
+        </div>
+        <h1 class="hero-title">Choreographed depth for calm, spatial storytelling.</h1>
+        <p class="hero-lead">
+          Layered planes translate at calibrated depth ratios while preserving legibility, keyboard navigation, and instant fallback under reduced-motion preferences.
+        </p>
+
+        <div class="hero-controls">
+          <button type="button" class="play-trigger" id="heroPlayBtn" aria-label="Launch interactive showreel scrubber">
+            <img src="img/play-button.png" alt="" class="play-icon" width="44" height="44">
+            <span class="play-copy">
+              <strong>Play Depth Showreel</strong>
+              <small class="mono">3 Chapters · 00:18 Interactive Scrubber</small>
+            </span>
+          </button>
+          <button type="button" class="btn-secondary" data-jump="chapter-4">Reserve Monograph</button>
+        </div>
+
+        <div class="telemetry-strip mono">
+          <div class="telemetry-item">
+            <span class="t-label">SCROLL DEPTH</span>
+            <strong id="heroDepthVal">0.00 px</strong>
+          </div>
+          <div class="telemetry-item">
+            <span class="t-label">LAYER RATIO</span>
+            <strong>0.18× / 0.34×</strong>
+          </div>
+          <div class="telemetry-item">
+            <span class="t-label">WATCHED REELS</span>
+            <strong id="watchedCount">0 / 3</strong>
+          </div>
+          <div class="telemetry-item">
+            <span class="t-label">MOTION ENGINE</span>
+            <strong id="motionModeVal">GPU Transform</strong>
+          </div>
+        </div>
+      </div>
     </section>
-    
-    <footer class="footer">
-      <ul>
-        <li><a href="#">Faq</a></li>
-        <li><a href="#">Terms of Use</a></li>
-        <li><a href="#">Privacy Notice</a></li>
-        <li><a href="#">Contact Us</a></li>
-        <li><a href="#">About Us</a></li>
-      </ul>
-	</footer>
 
+    <!-- Chapter 2: Depth Calibration & Motion Principles -->
+    <section id="chapter-2" class="section-band chapter-section" data-chapter-index="2">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow mono">CHAPTER 02 · KINETIC CALIBRATION</span>
+          <h2>Three optical planes, zero layout shift.</h2>
+          <p class="section-sub">
+            Adjust the live parallax intensity below to inspect how foreground typography, mid-ground frames, and distant horizon geometry separate along the Z-axis.
+          </p>
+        </div>
 
+        <div class="calibration-panel">
+          <div class="cal-controls">
+            <div class="cal-field">
+              <div class="cal-row">
+                <label for="parallaxGain">Parallax Multiplier</label>
+                <span class="mono" id="parallaxGainOut">1.0×</span>
+              </div>
+              <input type="range" id="parallaxGain" min="0" max="1.6" step="0.1" value="1.0">
+            </div>
 
+            <div class="cal-presets" role="group" aria-label="Motion Curve Presets">
+              <button type="button" class="preset-btn is-active" data-gain="1.0" data-label="Cinematic (1.0×)">Cinematic</button>
+              <button type="button" class="preset-btn" data-gain="0.5" data-label="Subtle Editorial (0.5×)">Editorial</button>
+              <button type="button" class="preset-btn" data-gain="1.5" data-label="Deep Spatial (1.5×)">Deep Spatial</button>
+              <button type="button" class="preset-btn" data-gain="0" data-label="Static Accessible (0.0×)">Static</button>
+            </div>
+          </div>
 
-	<script src="https://cdnjs.cloudflare.com/ajax/libs/rellax/1.12.1/rellax.min.js" integrity="sha512-f5HTYZYTDZelxS7LEQYv8ppMHTZ6JJWglzeQmr0CVTS70vJgaJiIO15ALqI7bhsracojbXkezUIL+35UXwwGrQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-	<script>
-		//Init Rellax
-		let rellax = new Rellax('.rellax');
-	</script>
+          <div class="principles-grid">
+            <article class="principle-card">
+              <span class="card-num mono">01</span>
+              <h3>Compositor-Only Motion</h3>
+              <p>Every plane translates exclusively via <code>translate3d()</code> so the main thread never triggers repaint storms during high-refresh scrolling.</p>
+            </article>
+            <article class="principle-card">
+              <span class="card-num mono">02</span>
+              <h3>Intersection Chapter Rail</h3>
+              <p>An IntersectionObserver tracks active narrative chapters, updating the sticky header rail and persisting your reading bookmark automatically.</p>
+            </article>
+            <article class="principle-card">
+              <span class="card-num mono">03</span>
+              <h3>Accessible Light &amp; Dark Paper</h3>
+              <p>Switch effortlessly between nocturnal obsidian cinema and warm daylight reading paper while maintaining WCAG AA contrast across every caption.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stage 2: Interactive Showreel Scrubber -->
+    <section id="chapter-3" class="section-band chapter-section" data-chapter-index="3">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow mono">CHAPTER 03 · INTERACTIVE SHOWREEL</span>
+          <h2>Scrub through live kinetic studies.</h2>
+          <p class="section-sub">
+            Select a reel chapter, drag the timeline scrubber, or press <kbd>Space</kbd> to play real-time Canvas motion studies paired with synthesized Web Audio harmonics.
+          </p>
+        </div>
+
+        <div class="showreel-shell">
+          <div class="reel-tabs" role="tablist" aria-label="Showreel Chapters">
+            <button type="button" class="reel-tab is-active" role="tab" aria-selected="true" data-reel="0">
+              <span class="mono">REEL 01</span>
+              <strong>Spatial Depth Planes</strong>
+            </button>
+            <button type="button" class="reel-tab" role="tab" aria-selected="false" data-reel="1">
+              <span class="mono">REEL 02</span>
+              <strong>Spring Harmonic Grid</strong>
+            </button>
+            <button type="button" class="reel-tab" role="tab" aria-selected="false" data-reel="2">
+              <span class="mono">REEL 03</span>
+              <strong>Horizon Light Sweep</strong>
+            </button>
+          </div>
+
+          <div class="canvas-stage">
+            <canvas id="showreelCanvas" width="960" height="440" aria-label="Interactive motion study canvas"></canvas>
+            <div class="canvas-hud mono">
+              <span id="reelHudTitle">REEL 01 · SPATIAL DEPTH PLANES</span>
+              <span id="reelHudFps">60 FPS · 1.0×</span>
+            </div>
+          </div>
+
+          <div class="scrubber-bar">
+            <button type="button" class="btn-primary" id="reelPlayPause" aria-label="Play or pause showreel">Play Reel</button>
+
+            <div class="scrubber-track-wrap">
+              <label for="reelScrubber" class="sr-only">Showreel timeline scrubber</label>
+              <input type="range" id="reelScrubber" min="0" max="1800" step="1" value="0">
+            </div>
+
+            <span class="timecode mono" id="reelTimecode">00:00 / 00:18</span>
+
+            <div class="speed-group" role="group" aria-label="Playback Speed">
+              <button type="button" class="speed-btn" data-speed="0.5">0.5×</button>
+              <button type="button" class="speed-btn is-active" data-speed="1">1×</button>
+              <button type="button" class="speed-btn" data-speed="1.5">1.5×</button>
+            </div>
+          </div>
+
+          <p class="reel-caption" id="reelCaption">
+            Demonstrates counter-phased depth rings and horizon framing synced to scroll-velocity easing curves.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stage 3: Waitlist & Monograph Dossier Download -->
+    <section id="chapter-4" class="section-band chapter-section" data-chapter-index="4">
+      <div class="container">
+        <div class="dossier-grid">
+          <div class="dossier-intro">
+            <span class="eyebrow mono">CHAPTER 04 · MONOGRAPH &amp; ACCESS</span>
+            <h2>Download the 2026 Motion Dossier.</h2>
+            <p class="section-sub">
+              Your preferred motion gain, paper theme, and watched showreel chapters are bundled into a custom production specification pass stored locally for your next visit.
+            </p>
+
+            <div class="session-summary mono" id="sessionSummary">
+              <div><span>Paper Mode</span><strong id="sumTheme">Dark Cinema</strong></div>
+              <div><span>Motion Gain</span><strong id="sumGain">1.0×</strong></div>
+              <div><span>Reels Inspected</span><strong id="sumReels">0 / 3</strong></div>
+            </div>
+          </div>
+
+          <div class="dossier-card">
+            <form id="dossierForm" novalidate>
+              <div class="form-field">
+                <label for="editionSelect">Edition Package</label>
+                <select id="editionSelect" name="edition">
+                  <option value="Digital Motion Spec (Free)">Digital Motion Spec (Free PDF)</option>
+                  <option value="Studio Kit + CSS Tokens ($49)">Studio Kit + CSS Tokens ($49)</option>
+                  <option value="Founders Print Monograph ($95)">Founders Print Monograph ($95)</option>
+                </select>
+              </div>
+
+              <div class="form-field">
+                <label for="readerName">Full Name</label>
+                <input type="text" id="readerName" name="name" placeholder="Maya Chen" required>
+              </div>
+
+              <div class="form-field">
+                <label for="readerEmail">Work Email</label>
+                <input type="email" id="readerEmail" name="email" placeholder="maya@studio.design" required>
+              </div>
+
+              <div class="form-field">
+                <label for="readerRole">Primary Discipline</label>
+                <select id="readerRole" name="role">
+                  <option value="Design Engineer">Design Engineer</option>
+                  <option value="Creative Director">Creative Director</option>
+                  <option value="Frontend Architect">Frontend Architect</option>
+                  <option value="Product Designer">Product Designer</option>
+                </select>
+              </div>
+
+              <p class="form-error" id="formError" role="alert" aria-live="polite"></p>
+
+              <button type="submit" class="btn-primary full-width">Generate Access Pass &amp; Dossier</button>
+            </form>
+
+            <div class="pass-receipt" id="passReceipt" hidden>
+              <div class="pass-head">
+                <span class="mono pass-code" id="passCode">STR-2026-0000</span>
+                <span class="pass-badge">SAVED TO SESSION</span>
+              </div>
+              <h3 id="passEdition">Digital Motion Spec</h3>
+              <p class="pass-meta" id="passMeta"></p>
+              <div class="pass-actions">
+                <button type="button" class="btn-primary" id="downloadSpecBtn">Download Spec (.txt)</button>
+                <button type="button" class="btn-secondary" id="printPassBtn">Print Pass</button>
+                <button type="button" class="btn-ghost" id="editPassBtn">Update</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Streamline Depth · Interactive Parallax System (2026)</span>
+      <span class="mono">Shortcuts: 1–4 Jump · Space Reel · T Paper · M SFX</span>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/main.js"></script>
 </body>
 </html>

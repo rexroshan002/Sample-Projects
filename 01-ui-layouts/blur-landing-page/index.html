@@ -1,66 +1,178 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-	<meta charset="utf-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.3.1/css/all.min.css" integrity="sha512-KulI0psuJQK8UMpOeiMLDXJtGOZEBm8RZNTyBBHIWqoXoPMFcw+L5AEo0YMpsW8BfiuWrdD1rH6GWGgQBF59Lg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
-	<title>Roshan Media</title>
-	<link rel="stylesheet" type="text/css" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Roshan Media — Optical Focus, Cinema Reels &amp; Studio Booking</title>
+  <!-- SEO:START -->
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="Rex Roshan" />
+  <meta name="description" content="3-stage production studio with optical lens hero modes, filterable cinema reels &amp; gear specs, and instant Shoot Booking Wizard. Built with semantic HTML, CSS, a" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23111111'/%3E%3Crect x='14' y='16' width='16' height='14' rx='3' fill='%23FDFDFD'/%3E%3Crect x='34' y='16' width='16' height='14' rx='3' fill='%232563EB'/%3E%3Crect x='14' y='34' width='36' height='14' rx='3' fill='%23FDFDFD' opacity='0.88'/%3E%3C/svg%3E" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Frontend Practice Library" />
+  <meta property="og:title" content="Roshan Media — Optical Focus, Cinema Reels &amp;amp; Studio Booking" />
+  <meta property="og:description" content="3-stage production studio with optical lens hero modes, filterable cinema reels &amp; gear specs, and instant Shoot Booking Wizard. Built with semantic HTML, CSS, a" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Roshan Media — Optical Focus, Cinema Reels &amp;amp; Studio Booking" />
+  <meta name="twitter:description" content="3-stage production studio with optical lens hero modes, filterable cinema reels &amp; gear specs, and instant Shoot Booking Wizard. Built with semantic HTML, CSS, a" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Roshan Media — Optical Focus, Cinema Reels &amp; Studio Booking",
+    "description": "3-stage production studio with optical lens hero modes, filterable cinema reels & gear specs, and instant Shoot Booking Wizard. Built with semantic HTML, CSS, a",
+    "author": {
+      "@type": "Person",
+      "name": "Rex Roshan",
+      "url": "https://github.com/rexroshan002"
+    },
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "Frontend Practice Library"
+    },
+    "applicationCategory": "DesignApplication",
+    "operatingSystem": "All",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+  <!-- SEO:END -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-	<header class="showcase">
-    <div class="content">
-
-       <img src="logo.png" class="logo" alt="Roshan Media">
-       <div class="title">
-        Welcome To Roshan Media
-        </div>
-        <div class="text">
-        Lorem ipsum dolor sit amet consectetur adipisicing elit. Vitae, vel.
-       </div>
-       </div>
- 	</header>
-
-    <!-- Services -->
-    <section class="services">
-    <div class="container grid-3 center">
-        <div>
-        <i class="fab fa-youtube fa-3x"></i>
-        <h3>YouTube</h3>
-        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Nihil, reiciendis!</p>
-        </div>
-        <div>
-        <i class="fas fa-chalkboard-teacher fa-3x"></i>
-        <h3>Courses</h3>
-        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Nihil, reiciendis!</p>
-      </div>
-      <div>
-        <i class="fas fa-briefcase fa-3x"></i>
-        <h3>Freelancing Projects</h3>
-        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Nihil, reiciendis!</p>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#optical" class="brand">Roshan <span>Media</span></a>
+      <nav class="nav-links" aria-label="Studio stages">
+        <a href="#optical">Optical Hero</a>
+        <a href="#reels">Reels &amp; Gear</a>
+        <a href="#booking">Studio Booking (<span id="bookingCount" class="mono-num">0</span>)</a>
+      </nav>
+      <div class="topbar-cta">
+        <a href="#booking" class="btn btn-primary btn-sm">Book Shoot</a>
       </div>
     </div>
-  </section>
+  </header>
 
-  <!-- About -->
-  <section class="about bg-light">
-    <div class="container">
-      <div class="grid-2">
-        <div class="center">
-          <i class="fas fa-laptop-code fa-10x"></i>
+  <main>
+    <!-- Stage 1: Optical Depth Hero -->
+    <section class="optical-hero mode-hover" id="optical">
+      <div class="optical-backdrop" id="opticalBackdrop" aria-hidden="true"></div>
+      <div class="container optical-content">
+        <img src="logo.png" alt="Roshan Media emblem" class="hero-logo">
+        <p class="kicker">Stage 1 of 3 · Optical Depth Studio</p>
+        <h1>Cinema crafted at shallow depth of field.</h1>
+        <p class="hero-sub">Toggle real-time optical focus modes below, inspect our cinema camera &amp; anamorphic lens breakdowns in Stage 2, and assemble an instant shoot quote in Stage 3.</p>
+
+        <div class="lens-bar" role="radiogroup" aria-label="Optical lens mode">
+          <button type="button" class="lens-btn active" role="radio" aria-checked="true" data-lens="hover">Hover Reveal</button>
+          <button type="button" class="lens-btn" role="radio" aria-checked="false" data-lens="sharp">Sharp Lock</button>
+          <button type="button" class="lens-btn" role="radio" aria-checked="false" data-lens="bokeh">Soft Bokeh</button>
+          <button type="button" id="sfxToggleBtn" class="lens-btn" aria-pressed="true">Shutter: On</button>
         </div>
-        <div>
-          <h3>About Us</h3>
-          <p>Lorem ipsum dolor sit amet consectetur, adipisicing elit. Non eos aperiam labore consectetur maiores ea magni exercitationem
-            similique laborum sed, unde, autem vel iure doloribus aliquid. Aspernatur explicabo consectetur consequatur non
-            nesciunt debitis quos alias soluta, ratione, ipsa officia reiciendis.</p>
+
+        <div class="telemetry-strip mono-num" id="lensTelemetry">
+          <span>Aperture: <strong>f/1.4</strong></span>
+          <span>·</span>
+          <span>Focal Length: <strong>50mm Prime</strong></span>
+          <span>·</span>
+          <span>Focus Plane: <strong>Interactive Hover</strong></span>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <footer class="center bg-dark">
-    <p>Roshan Media &copy; 2018</p>
+    <!-- Stage 2: Portfolio Reels & Gear Breakdown -->
+    <section class="section" id="reels">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="kicker">Stage 2 of 3 · Portfolio Reels &amp; Camera Rig</p>
+            <h2>Production Showcase &amp; Optical Specs</h2>
+          </div>
+          <div class="seg-bar" role="tablist" aria-label="Filter production reels">
+            <button type="button" class="seg-btn active" data-reel-cat="all">All Reels</button>
+            <button type="button" class="seg-btn" data-reel-cat="Commercial">Commercial</button>
+            <button type="button" class="seg-btn" data-reel-cat="Documentary">Documentary</button>
+            <button type="button" class="seg-btn" data-reel-cat="Music Video">Music Video</button>
+          </div>
+        </div>
+        <div class="reel-grid" id="reelGrid"></div>
+      </div>
+    </section>
+
+    <!-- Stage 3: Shoot & Studio Booking Wizard -->
+    <section class="section section-elev" id="booking">
+      <div class="container booking-grid">
+        <div class="booking-panel">
+          <p class="kicker">Stage 3 of 3 · Shoot &amp; Studio Booking Wizard</p>
+          <h2>Configure Your Production Call Sheet</h2>
+
+          <form id="shootForm" novalidate>
+            <div class="field-row">
+              <div class="field"><label for="shootDate">Target Shoot Date</label><input type="date" id="shootDate" class="mono-num" required></div>
+              <div class="field"><label for="shootType">Production Type</label>
+                <select id="shootType">
+                  <option value="commercial" data-rate="2800">Commercial Campaign ($2,800/day)</option>
+                  <option value="doc" data-rate="2200">Brand Documentary ($2,200/day)</option>
+                  <option value="music" data-rate="2500">Anamorphic Music Video ($2,500/day)</option>
+                  <option value="studio" data-rate="1400">Cyclorama Studio Rental ($1,400/day)</option>
+                </select>
+              </div>
+              <div class="field"><label for="shootDays">Shoot Days</label>
+                <select id="shootDays">
+                  <option value="1">1 Day</option>
+                  <option value="2" selected>2 Days</option>
+                  <option value="3">3 Days</option>
+                  <option value="5">5 Days</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field">
+              <span class="field-label">Post-Production Deliverables</span>
+              <div class="deliv-grid" id="delivGrid">
+                <label class="deliv-card"><input type="checkbox" value="master4k" data-cost="650" checked><div><strong>4K ProRes 4444 Master</strong><span class="mono-num">+$650</span></div></label>
+                <label class="deliv-card"><input type="checkbox" value="grade" data-cost="900" checked><div><strong>DaVinci Cinema Color Grade</strong><span class="mono-num">+$900</span></div></label>
+                <label class="deliv-card"><input type="checkbox" value="social" data-cost="450"><div><strong>9:16 Social Cutdowns (×4)</strong><span class="mono-num">+$450</span></div></label>
+                <label class="deliv-card"><input type="checkbox" value="atmos" data-cost="750"><div><strong>Spatial Sound Design &amp; Mix</strong><span class="mono-num">+$750</span></div></label>
+              </div>
+            </div>
+
+            <div class="field-row two">
+              <div class="field"><label for="prodName">Producer Name</label><input type="text" id="prodName" required placeholder="Tara Krishnan"></div>
+              <div class="field"><label for="prodEmail">Email</label><input type="email" id="prodEmail" required placeholder="tara@framehouse.co"></div>
+            </div>
+            <p id="shootErr" class="form-err"></p>
+            <button type="submit" class="btn btn-primary full">Lock Studio Quote &amp; Save Call Sheet</button>
+          </form>
+        </div>
+
+        <aside class="quote-panel">
+          <p class="kicker">Instant Production Quote</p>
+          <div id="quoteTotal" class="price-big mono-num">$7,150</div>
+          <p id="quoteMeta" class="mono-num meta-sub">Commercial Campaign · 2 days · Lens: Hover Reveal</p>
+          <div id="quoteBreakdown" class="quote-lines mono-num"></div>
+          <div id="savedBookingsList" class="saved-list"></div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Roshan Media Cinema &amp; Optics &copy; 2026</span>
+      <span>ARRI Alexa 35 · RED V-Raptor · Cooke Anamorphic</span>
+    </div>
   </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="main.js"></script>
 </body>
 </html>

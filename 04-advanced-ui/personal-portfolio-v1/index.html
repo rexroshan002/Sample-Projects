@@ -1,262 +1,251 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.css" />
-    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
-    <link rel="stylesheet" href="css/style.css">
-    <title>Rex Roshan</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rex Roshan — Principal Frontend Architect &amp; Interactive Portfolio</title>
+  <!-- SEO:START -->
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="Rex Roshan" />
+  <meta name="description" content="3-stage developer portfolio with magnetic buttons, stack filter, Case-Study Dossier modal, and Scoped Project Inquiry receipt generator. Built with semantic HTM" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23111111'/%3E%3Crect x='14' y='16' width='16' height='14' rx='3' fill='%23FDFDFD'/%3E%3Crect x='34' y='16' width='16' height='14' rx='3' fill='%232563EB'/%3E%3Crect x='14' y='34' width='36' height='14' rx='3' fill='%23FDFDFD' opacity='0.88'/%3E%3C/svg%3E" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Frontend Practice Library" />
+  <meta property="og:title" content="Rex Roshan — Principal Frontend Architect &amp;amp; Interactive Portfolio" />
+  <meta property="og:description" content="3-stage developer portfolio with magnetic buttons, stack filter, Case-Study Dossier modal, and Scoped Project Inquiry receipt generator. Built with semantic HTM" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Rex Roshan — Principal Frontend Architect &amp;amp; Interactive Portfolio" />
+  <meta name="twitter:description" content="3-stage developer portfolio with magnetic buttons, stack filter, Case-Study Dossier modal, and Scoped Project Inquiry receipt generator. Built with semantic HTM" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfilePage",
+    "name": "Rex Roshan — Principal Frontend Architect &amp; Interactive Portfolio",
+    "description": "3-stage developer portfolio with magnetic buttons, stack filter, Case-Study Dossier modal, and Scoped Project Inquiry receipt generator. Built with semantic HTM",
+    "author": {
+      "@type": "Person",
+      "name": "Rex Roshan",
+      "url": "https://github.com/rexroshan002"
+    },
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "Frontend Practice Library"
+    }
+  }
+  </script>
+  <!-- SEO:END -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    <header class="header">
-        <a href="#" class="logo">MyPortfolio</a>
+  <header class="port-header">
+    <div class="container header-inner">
+      <a href="#hero" class="brand">
+        <span class="mono monogram">RR</span>
+        <span>Rex Roshan</span>
+      </a>
 
-        <!-- Navbar -->
-        <nav class="navbar">
-            <a href="#home" class="active">Home</a>
-            <a href="#about">About</a>
-            <a href="#services">Services</a>
-            <a href="#portfolio">Portfolio</a>
-            <a href="#contact">Contact</a>
-        </nav>
-        <div class="bx bx-moon" id="darkMode-icon"></div>
-        <div class="bx bx-menu" id="menu-icon"></div>
-    </header>
-    <!-- Section-1 Starts -->
-    <section class="home" id="home">
-        <div class="home-content">
-            <h3>Hello, I'm</h3>
-            <h2>Kriti Sanon</h2>
-            <p>Kriti Sanon is an Indian actress and model who works in Hindi and Telugu-language films. She was born on July 27, 1990 in New Delhi to parents Rahul and Geeta Sanon. She has an engineering degree from the Jaypee Institute of Information Technology.</p>
-            <p>Sanon's awards include the 2023 National Film Award for Best Actress for Mimi and the 2022 Filmfare Award for Best Actress for Mimi. She has also appeared in Forbes India's Celebrity 100 list of 2019</p>
-            <div class="social-media">
-                <a href="#"><i class="bx bxl-facebook"></i></a>
-                <a href="#"><i class="bx bxl-twitter"></i></a>
-                <a href="#"><i class="bx bxl-instagram"></i></a>
-                <a href="#"><i class="bx bxl-linkedin"></i></a>
-            </div>
-            <a href="#" class="btn">Download CV</a>
-        </div>
+      <nav class="port-nav" aria-label="Primary Portfolio Navigation">
+        <a href="#work">Selected Work</a>
+        <a href="#capabilities">Architecture</a>
+        <button type="button" class="nav-cta magnetic" id="openInquiryBtn">Start a Project</button>
+      </nav>
 
-        <div class="profession-container">
-            <div class="profession-box">
-                <div class="profession" style="--i:0;">
-                    <i class="bx bx-code-alt"></i>
-                <h3>Web Developer</h3>
-                </div>
-                <div class="profession" style="--i:1;">
-                    <i class="bx bx-camera"></i>
-                <h3>PhotoGrapher</h3>
-                </div>
-                <div class="profession" style="--i:2;">
-                    <i class="bx bx-palette"></i>
-                <h3>Web Designer</h3>
-                </div>
-                <div class="profession" style="--i:3;">
-                    <i class="bx bx-video-recording"></i>
-                <h3>VideoEditor</h3>
-                </div>
-                <div class="circle"></div>
-            </div>
-            <div class="overlay"></div>
-        </div>
-        <div class="home-img">
-            <img src="img/PngItem_4753998.png">
-        </div>
-    </section>
-    <!-- Section-1 Ends -->
-
-
-    <!-- Section-2 Starts -->
-    <section class="about" id="about">
-        <div class="about-img">
-            <img src="img/rex.jpg" alt="">
-        </div>
-        <div class="about-content">
-            <h2 class="heading">About <span>Me</span></h2>
-            <h3>Heyy!! I'm Rex Roshan,
-                A young sparkling character who is trying to become a unique Web Developer,Designer 
-            </h3>
-            <p>This website is my Personal Blog where I write my Codes and Projects that inspire me to move forward</p>
-            <p>I'm an Weeb(who watches anime)I would like to say a quote...</p>
-            <q>However gifted you are you alone can't change the world. 
-            </q>
-            <p>Thank You for visiting my website and getting to know me better, I'm very delighted and hope you love my website
-                If you have any type of questions I will try my best to give a suitable answer.
-            </p>
-            <a href="#" class="btn">Read More</a>
-        </div>
-    </section>
-    <!-- Section-2 Ends -->
-
-
-    <!-- Section-3 Starts -->
-    <section class="services" id="services">
-        <h2 class="heading">My <span>Services</span></h2>
-        <div class="services-container">
-            <div class="services-box">
-                <i class="bx bx-code-alt"></i>
-                <h3>Web Development</h3>
-                <p> Web Developers create and maintain websites. They will typically spend time creating coding languages like HTML5, which powers many modern mobile devices and managing the site's technical...</p>
-                <a href="#" class="btn">Read More</a>
-            </div>
-            <div class="services-box">
-                <i class="bx bx-paint"></i>
-                <h3>Graphic Design</h3>
-                <p> coding languages like HTML5, which powers many modern mobile devices and managing the site's tecaffic without crashing....</p>
-                <a href="#" class="btn">Read More</a>
-            </div>
-            <div class="services-box">
-                <i class="bx bx-bar-chart-alt"></i>
-                <h3>Web Development</h3>
-                <p> time creating coding languages like HTML5, which powers many modern mobile devices and managing t Web Developers create and maintain websites. They will typically spend...</p>
-                <a href="#" class="btn">Read More</a>
-            </div>
-            
-        </div>
-    </section>
-    <!-- Section-3 Ends -->
-
-
-    <!-- Section-4 Starts -->
-    <section class="portfolio" id="portfolio">
-        <h2 class="heading">Latest <span>Project</span></h2>
-
-        <div class="portfolio-container">
-            <div class="portfolio-box">
-                <img src="img/Screenshot (98).png" alt="">
-                <div class="portfolio-layer">
-                    <h4>Glowing Text</h4>
-                    <p>“Friends are nothing more than the people whom you spend the fun, yet meaningless times with. When those times get rough, they aren't there to support you.”</p>
-                    <a href="#"><i class="bx bx-link-external"></i></a>
-                </div>
-            </div>
-            <div class="portfolio-box">
-                <img src="img/Screenshot (97).png" alt="">
-                <div class="portfolio-layer">
-                    <h4>Phono- company</h4>
-                    <p>“War will never cease to exist. Reasons can be thought up after the fact. Human nature pursues strife. Religion, ideology, resources, land, spite, love, or just because. No matter how pathetic the reason, it’s enough to start a war.”</p>
-                    <a href="#"><i class="bx bx-link-external"></i></a>
-                </div>
-            </div>
-            <div class="portfolio-box">
-                <img src="img/Screenshot (83).png" alt="">
-                <div class="portfolio-layer">
-                    <h4>Acme Web Services</h4>
-                    <p>“Love is like a mirror that reflects your bad side. Especially when it’s unrequited, you get envious, jealous, prejudiced, and resentful. You have to face all sorts of emotions, but there’s no reason to find that shameful.”</p>
-                    <a href="#"><i class="bx bx-link-external"></i></a>
-                </div>
-            </div>
-            <div class="portfolio-box">
-                <img src="img/Screenshot (63).png" alt="">
-                <div class="portfolio-layer">
-                    <h4>Corosal Website</h4>
-                    <p>“Never turn your back on family, even when they hurt you. And if you remember nothing else, remember to find time to eat together as a family. Even when times are rough; especially when times are rough.”</p>
-                    <a href="#"><i class="bx bx-link-external"></i></a>
-                </div>
-            </div>
-            <div class="portfolio-box">
-                <img src="img/Screenshot (62).png" alt="">
-                <div class="portfolio-layer">
-                    <h4>Tech-Scroll Google Eche</h4>
-                    <p>“I'm not sure if I'm searching for a person or a place, or if I'm just searching for a job.”</p>
-                    <a href="#"><i class="bx bx-link-external"></i></a>
-                </div>
-            </div>
-            <div class="portfolio-box">
-                <img src="img/Screenshot (100).png" alt="">
-                <div class="portfolio-layer">
-                    <h4>Apple Web Store</h4>
-                    <p>“To rise above monsters, we have to abandon our humanity. What we fight, we become.”</p>
-                    <a href="#"><i class="bx bx-link-external"></i></a>
-                </div>
-            </div>
-        </div>
-    </section>
-    <!-- Section-4 Ends -->
-
-
-    <!-- Section-5 Starts -->
-    <div class="testimonial-container">
-        <h2 class="heading">Valuable <span>Testimonial</span></h2>
-        <div class="testimonial-wrapper">
-            <div class="testimonial-box mySwiper">
-                <div class="testimonial-slide swiper-slide">
-                    <img src="img/2451623.jpg" alt="">
-                    <h3>IU</h3>
-                    <p>IU is a South Korean singer-songwriter, composer, and actress whose real name is Lee Ji-eun. She was born on May 16, 1993, and is known for her singing and acting. IU signed with LOEN Entertainment (now Kakao Entertainment)born 
-                        <br> in 2007 and debuted in 2008 with her first EP, Lost and Found. She has also starred in several Korean dramas, including Dream High (2011)
-                        <br>,Although her follow-up albums, Growing Up and IU...IM, brought mainstream success, it was only after the release of "Good Day", the lead single from her 2010 album Real, that she achieved national stardom. You Are the Best, The Producers, Moon Lovers: Scarlet Heart Ryeo, My Mister, and Hotel Del Luna</p>
-                </div>
-
-                
-                <div class="testimonial-slide swiper-slide">
-                    <img src="img/419913332_933628777644022_3883300073282858725_n.heic" alt="">
-                    <h3>Kriti Sanon</h3>
-                    <p>IKriti Sanon is an Indian actress, model, and producer. She was born on July 27, 1990 in New Delhi to Rahul and Geeta Sanon. She has a degree in engineering from the Jaypee Institute of Information Technology
-                        <br> Sanon has won a National Film Award and two Filmfare Awards, including Best Actress for Mimi in 2022 and 2023. In 2019, she was included in Forbes India's Celebrity 100 list.
-                        <br>Net Worth and Income
-                        Kriti Sanon's net worth is currently approximately Rs. 38 Crores, equivalent to $5 Million. She commands a fee of around Rs. 3 crores per movie for her acting roles and earns an estimated Rs</p>
-                </div>
-
-                <div class="testimonial-slide swiper-slide">
-                    <img src="img/412541389_297492859916540_9131985071217454244_n.jpg" alt="">
-                    <h3>Rex Roshan | Eren Yeager</h3>
-                    <p>My head's... Gotten all messed up... The Founder's power has made it so that there's no past or future... It all exists at once. So... I had to do it..
-                        <br> Eren Jaeger is a character in Attack on Titan who is defined by his pursuit of freedom and his hatred of those who obstruct it. He believes that people are born free and will kill anyone who takes away his freedom
-                        <br>Net Worth and Income
-                        Eren's plan is to eradicate all life beyond the Walls, leading to a mass genocide and leaving Paradis as the only survivors. It remains uncertain whether Eren intends to sacrifice himself or continue to move forward until all threats are eliminated.</p>
-                </div>
-            </div>
-        </div>
+      <div class="header-tools">
+        <button type="button" class="tool-btn" id="themeBtn" title="Toggle Dark / Light Theme (T)">Light</button>
+        <button type="button" class="tool-btn" id="sfxBtn" aria-pressed="false" title="Toggle Web Audio (M)">SFX On</button>
+      </div>
     </div>
-    <!-- Section-5 Ends -->
+  </header>
 
+  <main>
+    <!-- STAGE 1: HERO + MAGNETIC BUTTONS -->
+    <section id="hero" class="hero-section">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="mono eyebrow">FRONTEND ARCHITECT · CREATIVE TECHNOLOGIST · 2026</span>
+          <h1>Designing calm, high-throughput web interfaces that feel physically engineered.</h1>
+          <p class="hero-lead">
+            I partner with engineering teams and founders to architect flagship design systems, interactive 3D/WebGL showcases, and sub-50ms browser applications.
+          </p>
+          <div class="hero-actions">
+            <a href="#work" class="btn-primary magnetic">Inspect Case Studies</a>
+            <button type="button" class="btn-outline magnetic" id="heroInquiryBtn">Scope a Build →</button>
+          </div>
+          <div class="metrics-bar mono">
+            <div><strong>27+</strong><span>Shipped Systems</span></div>
+            <div><strong>99.4</strong><span>Avg Lighthouse</span></div>
+            <div><strong>&lt;32ms</strong><span>Median INP</span></div>
+          </div>
+        </div>
 
-    <!-- Section-6 Starts -->
-    <section class="contact" id="contact">
-        <h2 class="heading">Contact <span>Me!!!</span></h2>
-        <form action="#">
-            <div class="input-box">
-                <input type="text" placeholder="Full Name">
-                <input type="email" placeholder="Email Address">
-            </div>
-            <div class="input-box">
-                <input type="number" placeholder="Mobile Number">
-                <input type="text" placeholder="Enter text">
-            </div>
-            <textarea  cols="30" rows="10" placeholder="Your Message"></textarea>
-            <input type="submit" value="Send Message" class="btn">
-        </form>
+        <div class="portrait-card">
+          <img src="img/rex.jpg" alt="Rex Roshan Portrait">
+          <div class="portrait-caption mono">
+            <span>BENGALURU · REMOTE GLOBAL</span>
+            <span>OPEN FOR Q2–Q3 ENGAGEMENTS</span>
+          </div>
+        </div>
+      </div>
     </section>
-    <!-- Section-6 Ends -->
 
+    <!-- Tech-Stack Filter Matrix -->
+    <section id="work" class="work-section">
+      <div class="container">
+        <div class="work-head">
+          <div>
+            <span class="mono eyebrow">STAGE 01 · TECH-STACK FILTER MATRIX</span>
+            <h2>Selected Engineering Case Studies</h2>
+          </div>
 
-    <!-- Section-7 Starts -->
-    <footer class="footer">
-        <div class="footer-text">
-            <center><p>Copyright &copy; 2024 by | All Rights Reserved By Rex Roshan</p></center>
+          <div class="stack-tabs" role="tablist" aria-label="Filter by Tech Stack">
+            <button type="button" class="stack-btn is-active" role="tab" aria-selected="true" data-stack="all">All</button>
+            <button type="button" class="stack-btn" role="tab" aria-selected="false" data-stack="React">React</button>
+            <button type="button" class="stack-btn" role="tab" aria-selected="false" data-stack="TypeScript">TypeScript</button>
+            <button type="button" class="stack-btn" role="tab" aria-selected="false" data-stack="WebGL">WebGL</button>
+            <button type="button" class="stack-btn" role="tab" aria-selected="false" data-stack="Automation">Automation</button>
+          </div>
         </div>
-        <div class="footer-iconTop">
-            <a href="#home"><i class="bx bx-up-arrow-alt"></i></a>
+
+        <div class="projects-grid" id="projectsGrid"></div>
+      </div>
+    </section>
+
+    <section id="capabilities" class="cap-section">
+      <div class="container cap-grid">
+        <article class="cap-card">
+          <span class="mono cap-num">01</span>
+          <h3>Design System Architecture</h3>
+          <p>Tokenized CSS architectures, WCAG AA contrast audits, and zero-runtime component primitives.</p>
+        </article>
+        <article class="cap-card">
+          <span class="mono cap-num">02</span>
+          <h3>Interactive Motion &amp; Audio</h3>
+          <p>GPU-composited choreography, Canvas/WebGL visualizers, and synthesized Web Audio micro-feedback.</p>
+        </article>
+        <article class="cap-card">
+          <span class="mono cap-num">03</span>
+          <h3>Performance &amp; Automation</h3>
+          <p>Core Web Vitals profiling, deterministic CI testing, and local-first browser data sync.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="port-footer">
+    <div class="container footer-row">
+      <span>Rex Roshan · 2026 Interactive Portfolio</span>
+      <span class="mono">Keys: T Theme · M Audio · Esc Close Modals</span>
+    </div>
+  </footer>
+
+  <!-- STAGE 2: CASE-STUDY DOSSIER MODAL -->
+  <div class="modal-backdrop" id="caseModal" role="dialog" aria-modal="true" aria-labelledby="caseTitle" hidden>
+    <div class="modal-panel">
+      <div class="modal-head">
+        <div>
+          <span class="mono eyebrow" id="caseMeta">CASE STUDY</span>
+          <h2 id="caseTitle">Project Title</h2>
         </div>
-        <canvas id="canvasbg"></canvas>
-        <canvas id="canvas"></canvas>
+        <button type="button" class="tool-btn" id="closeCaseBtn">Close</button>
+      </div>
 
-        <svg xmlns="https://www.w3.org/2000/svg" version="1.1">
-            <defs><filter id="goo">
-                <feGaussianBlur in="SourceGraphic" stdDeviation="10" result="blur"/>
-                <feColorMatrix in="blur" mode="matrix" value=" 1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 19 -9" result="goo"/>
-                <feBlend in="SourceGraphic" in2="goo"/>
-                </filter></defs>
+      <img id="caseImg" src="img/Screenshot%20(97).png" alt="" class="case-hero">
 
-        </svg>
-    </footer>
-    
-    
-   <script src="https://unpkg.com/scrollreveal"></script>
-    <script src="js/main.js"></script>
-    
+      <div class="case-kpis mono" id="caseKpis"></div>
+
+      <div class="case-cols">
+        <div>
+          <h3 class="mono">CHALLENGE</h3>
+          <p id="caseChallenge"></p>
+        </div>
+        <div>
+          <h3 class="mono">ARCHITECTURE SOLUTION</h3>
+          <p id="caseSolution"></p>
+        </div>
+      </div>
+
+      <div class="modal-foot">
+        <button type="button" class="btn-primary" id="caseScopeBtn">Request Similar Build</button>
+        <button type="button" class="btn-outline" id="closeCaseFootBtn">Back to Work</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- STAGE 3: SCOPED PROJECT INQUIRY DRAWER -->
+  <div class="drawer-backdrop" id="inquiryDrawer" role="dialog" aria-modal="true" aria-labelledby="inquiryTitle" hidden>
+    <div class="drawer-panel">
+      <div class="drawer-head">
+        <div>
+          <span class="mono eyebrow">STAGE 03 · PROJECT BRIEF &amp; RECEIPT</span>
+          <h2 id="inquiryTitle">Scope Your Engagement</h2>
+        </div>
+        <button type="button" class="tool-btn" id="closeInquiryBtn">Close</button>
+      </div>
+
+      <form id="inquiryForm" class="inq-form" novalidate>
+        <div class="field">
+          <label for="inqType">Engagement Type</label>
+          <select id="inqType">
+            <option value="Design System + Component Library">Design System + Component Library</option>
+            <option value="Flagship Interactive Product Launch">Flagship Interactive Product Launch</option>
+            <option value="WebGL / Motion Experience">WebGL / Motion Experience</option>
+            <option value="Performance & Automation Audit">Performance &amp; Automation Audit</option>
+          </select>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="inqTimeline">Target Timeline</label>
+            <select id="inqTimeline">
+              <option value="2–4 Weeks (Sprint)">2–4 Weeks (Sprint)</option>
+              <option value="6–8 Weeks (Standard)">6–8 Weeks (Standard)</option>
+              <option value="Quarterly Retainer">Quarterly Retainer</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="inqBudget">Budget Band</label>
+            <select id="inqBudget">
+              <option value="$8k – $15k">$8k – $15k</option>
+              <option value="$15k – $30k">$15k – $30k</option>
+              <option value="$30k+ Flagship">$30k+ Flagship</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="inqName">Your Name</label>
+          <input type="text" id="inqName" required placeholder="Priya Nair">
+        </div>
+        <div class="field">
+          <label for="inqEmail">Work Email</label>
+          <input type="email" id="inqEmail" required placeholder="priya@company.com">
+        </div>
+        <div class="field">
+          <label for="inqBrief">Project Context</label>
+          <textarea id="inqBrief" rows="3" placeholder="Share goals, stack, or launch date..."></textarea>
+        </div>
+        <p class="form-err" id="inqErr" role="alert"></p>
+        <button type="submit" class="btn-primary full">Submit Brief &amp; Generate Receipt</button>
+      </form>
+
+      <div class="inq-receipt" id="inqReceipt" hidden>
+        <div class="rec-head mono">
+          <span id="recCode">BRIEF-2026-0000</span>
+          <span>SAVED</span>
+        </div>
+        <h3 id="recType"></h3>
+        <p id="recBody"></p>
+        <div class="rec-actions">
+          <button type="button" class="btn-primary" id="printRecBtn">Print Receipt</button>
+          <button type="button" class="btn-outline" id="newRecBtn">Send Another</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/main.js"></script>
 </body>
 </html>

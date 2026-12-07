@@ -1,55 +1,175 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Google Contacts Protocol</title>
-    <link rel="stylesheet" href="./css/style.css" class="src">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pulse CRM Contact OS — A–Z Directory, Activity Timeline &amp; vCard Sync</title>
+  <!-- SEO:START -->
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="Rex Roshan" />
+  <meta name="description" content="3-stage CRM directory with A–Z rail, &lt;mark&gt; search highlighting, Activity Timeline + .vcf vCard export, bulk actions, and CSV/JSON backup. Built with semantic H" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23111111'/%3E%3Crect x='14' y='16' width='16' height='14' rx='3' fill='%23FDFDFD'/%3E%3Crect x='34' y='16' width='16' height='14' rx='3' fill='%232563EB'/%3E%3Crect x='14' y='34' width='36' height='14' rx='3' fill='%23FDFDFD' opacity='0.88'/%3E%3C/svg%3E" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Frontend Practice Library" />
+  <meta property="og:title" content="Pulse CRM Contact OS — A–Z Directory, Activity Timeline &amp;amp; vCard Sync" />
+  <meta property="og:description" content="3-stage CRM directory with A–Z rail, &lt;mark&gt; search highlighting, Activity Timeline + .vcf vCard export, bulk actions, and CSV/JSON backup. Built with semantic H" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Pulse CRM Contact OS — A–Z Directory, Activity Timeline &amp;amp; vCard Sync" />
+  <meta name="twitter:description" content="3-stage CRM directory with A–Z rail, &lt;mark&gt; search highlighting, Activity Timeline + .vcf vCard export, bulk actions, and CSV/JSON backup. Built with semantic H" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Pulse CRM Contact OS — A–Z Directory, Activity Timeline &amp; vCard Sync",
+    "description": "3-stage CRM directory with A–Z rail, <mark> search highlighting, Activity Timeline + .vcf vCard export, bulk actions, and CSV/JSON backup. Built with semantic H",
+    "author": {
+      "@type": "Person",
+      "name": "Rex Roshan",
+      "url": "https://github.com/rexroshan002"
+    },
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "Frontend Practice Library"
+    },
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "All",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+  <!-- SEO:END -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+  <header class="crm-header">
+    <div class="container header-row">
+      <div class="brand">
+        <span class="pulse-pip" aria-hidden="true"></span>
+        <span>Pulse CRM OS</span>
+      </div>
 
-<div class="app-container">
-    <nav class="navbar">
-        <div class="logo"><strong>Contacts</strong></div>
-        <div class="search-container">
-            <input type="text" id="filterInput" placeholder="Search contacts" aria-label="Search">
+      <div class="search-wrap">
+        <label for="filterInput" class="sr-only">Search contacts</label>
+        <input type="search" id="filterInput" placeholder="Search name, company, email, or tag... (/)">
+      </div>
+
+      <div class="header-tools">
+        <button type="button" class="btn-primary sm" id="newContactBtn">+ Contact</button>
+        <button type="button" class="chip-btn" id="exportCsvBtn">CSV</button>
+        <button type="button" class="chip-btn" id="exportJsonBtn">JSON</button>
+        <button type="button" class="chip-btn" id="sfxBtn" aria-pressed="false">SFX On</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container crm-layout">
+    <div class="crm-main">
+      <!-- Tag Filters + Stage 3 Bulk Action Bar -->
+      <section class="filter-bar" aria-label="Tag Filters and Bulk Actions">
+        <div class="tag-pills" role="tablist" aria-label="Filter by Tag">
+          <button type="button" class="tag-pill is-active" role="tab" aria-selected="true" data-tag="all">All</button>
+          <button type="button" class="tag-pill" role="tab" aria-selected="false" data-tag="favorites">★ Favorites</button>
+          <button type="button" class="tag-pill" role="tab" aria-selected="false" data-tag="Engineering">Engineering</button>
+          <button type="button" class="tag-pill" role="tab" aria-selected="false" data-tag="Design">Design</button>
+          <button type="button" class="tag-pill" role="tab" aria-selected="false" data-tag="Client">Client</button>
+          <button type="button" class="tag-pill" role="tab" aria-selected="false" data-tag="VIP">VIP</button>
         </div>
-    </nav>
 
-    <main class="contact-list-wrapper">
-        <table class="contact-table" id="names">
-            <tbody class="contact-group" data-letter="A">
-                <tr><td colspan="2" class="section-header">A</td></tr>
-                <tr class="contact-row"><td class="contact-cell name-cell"><div class="avatar">A</div>Abe</td></tr>
-                <tr class="contact-row"><td class="contact-cell name-cell"><div class="avatar">A</div>Alex</td></tr>
-                <tr class="contact-row"><td class="contact-cell name-cell"><div class="avatar">A</div>Ananya</td></tr>
-                <tr class="contact-row"><td class="contact-cell name-cell"><div class="avatar">A</div>Aishwarya</td></tr>
-            </tbody>
-
-            <tbody class="contact-group" data-letter="B">
-                <tr><td colspan="2" class="section-header">B</td></tr>
-                <tr class="contact-row"><td class="contact-cell name-cell"><div class="avatar">B</div>Betty</td></tr>
-                <tr class="contact-row"><td class="contact-cell name-cell"><div class="avatar">B</div>Bhumi</td></tr>
-                <tr class="contact-row"><td class="contact-cell name-cell"><div class="avatar">B</div>Bhuvaneshwari</td></tr>
-            </tbody>
-
-            <tbody class="contact-group" data-letter="C">
-                <tr><td colspan="2" class="section-header">C</td></tr>
-                <tr class="contact-row"><td class="contact-cell name-cell"><div class="avatar">C</div>Chetana</td></tr>
-                <tr class="contact-row"><td class="contact-cell name-cell"><div class="avatar">C</div>Chirag</td></tr>
-                <tr class="contact-row"><td class="contact-cell name-cell"><div class="avatar">C</div>Caroline</td></tr>
-                <tr class="contact-row"><td class="contact-cell name-cell"><div class="avatar">C</div>Camel</td></tr>
-            </tbody>
-        </table>
-        
-        <div id="emptyState" class="empty-state hidden">
-            <p>No results found for your search.</p>
+        <div class="bulk-bar" id="bulkBar" hidden>
+          <span class="mono" id="bulkCount">0 selected</span>
+          <select id="bulkTagSelect" aria-label="Apply bulk tag">
+            <option value="VIP">+ Tag: VIP</option>
+            <option value="Client">+ Tag: Client</option>
+            <option value="Engineering">+ Tag: Engineering</option>
+            <option value="Design">+ Tag: Design</option>
+          </select>
+          <button type="button" class="chip-btn" id="bulkApplyTagBtn">Apply Tag</button>
+          <button type="button" class="chip-btn danger" id="bulkDeleteBtn">Delete</button>
         </div>
-    </main>
-</div>
+      </section>
 
-<script src="./js/main.js">
-</script>
+      <!-- STAGE 1: GROUPED DIRECTORY -->
+      <section class="directory-list" id="directoryList" aria-label="Stage 1: Alphabetical Contact Directory"></section>
+    </div>
 
+    <!-- A-Z Quick Jump Rail -->
+    <aside class="az-rail mono" id="azRail" aria-label="A to Z Quick Jump"></aside>
+  </main>
+
+  <!-- STAGE 2: CONTACT PROFILE & ACTIVITY TIMELINE DRAWER -->
+  <div class="drawer-backdrop" id="contactDrawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" hidden>
+    <div class="drawer-panel">
+      <div class="drawer-head">
+        <div>
+          <span class="mono eyebrow">STAGE 02 · CONTACT PROFILE &amp; TIMELINE</span>
+          <h2 id="drawerTitle">Edit Contact</h2>
+        </div>
+        <button type="button" class="chip-btn" id="closeDrawerBtn">Close</button>
+      </div>
+
+      <form id="contactForm" class="crm-form" novalidate>
+        <input type="hidden" id="cId">
+        <div class="field">
+          <label for="cName">Full Name</label>
+          <input type="text" id="cName" required placeholder="Ananya Verma">
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="cRole">Role / Title</label>
+            <input type="text" id="cRole" placeholder="VP Engineering">
+          </div>
+          <div class="field">
+            <label for="cCompany">Company</label>
+            <input type="text" id="cCompany" placeholder="Helios Labs">
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="cEmail">Email</label>
+            <input type="email" id="cEmail" placeholder="ananya@helios.dev">
+          </div>
+          <div class="field">
+            <label for="cPhone">Phone</label>
+            <input type="tel" id="cPhone" placeholder="+91 98450 11223">
+          </div>
+        </div>
+        <div class="field">
+          <label for="cTags">Tags (comma-separated)</label>
+          <input type="text" id="cTags" placeholder="Engineering, VIP">
+        </div>
+
+        <p class="form-err" id="cFormErr" role="alert"></p>
+
+        <div class="drawer-actions">
+          <button type="submit" class="btn-primary full">Save Contact</button>
+          <button type="button" class="chip-btn" id="vcardBtn" hidden>Download .VCF</button>
+          <button type="button" class="chip-btn danger" id="deleteContactBtn" hidden>Delete</button>
+        </div>
+      </form>
+
+      <section class="timeline-section" id="timelineSection" hidden>
+        <h3 class="mono">ACTIVITY TIMELINE NOTES</h3>
+        <form id="noteForm" class="note-form">
+          <input type="text" id="noteInput" placeholder="Log call, follow-up, or demo note...">
+          <button type="submit" class="chip-btn">Log</button>
+        </form>
+        <div class="timeline-list" id="timelineList"></div>
+      </section>
+    </div>
+  </div>
+
+  <!-- Undo Toast -->
+  <div class="undo-toast" id="undoToast" role="status" aria-live="polite" hidden>
+    <span id="undoMsg">Action complete</span>
+    <button type="button" class="undo-btn mono" id="undoBtn">Undo</button>
+  </div>
+
+  <script src="js/main.js"></script>
 </body>
 </html>

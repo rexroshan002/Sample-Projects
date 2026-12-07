@@ -1,21 +1,181 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="apple-icon-57x57.png">
-    <title>CountDown</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DevConnect Event Command Center — 3D Flip Clock &amp; ICS Export</title>
+  <!-- SEO:START -->
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="Rex Roshan" />
+  <meta name="description" content="3-stage countdown hub with multi-event radar, 5-timezone sync, 3D flip digits, Canvas particles, Focus Mode, and .ics calendar export. Built with semantic HTML," />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23111111'/%3E%3Crect x='14' y='16' width='16' height='14' rx='3' fill='%23FDFDFD'/%3E%3Crect x='34' y='16' width='16' height='14' rx='3' fill='%232563EB'/%3E%3Crect x='14' y='34' width='36' height='14' rx='3' fill='%23FDFDFD' opacity='0.88'/%3E%3C/svg%3E" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Frontend Practice Library" />
+  <meta property="og:title" content="DevConnect Event Command Center — 3D Flip Clock &amp;amp; ICS Export" />
+  <meta property="og:description" content="3-stage countdown hub with multi-event radar, 5-timezone sync, 3D flip digits, Canvas particles, Focus Mode, and .ics calendar export. Built with semantic HTML," />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="DevConnect Event Command Center — 3D Flip Clock &amp;amp; ICS Export" />
+  <meta name="twitter:description" content="3-stage countdown hub with multi-event radar, 5-timezone sync, 3D flip digits, Canvas particles, Focus Mode, and .ics calendar export. Built with semantic HTML," />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "DevConnect Event Command Center — 3D Flip Clock &amp; ICS Export",
+    "description": "3-stage countdown hub with multi-event radar, 5-timezone sync, 3D flip digits, Canvas particles, Focus Mode, and .ics calendar export. Built with semantic HTML,",
+    "author": {
+      "@type": "Person",
+      "name": "Rex Roshan",
+      "url": "https://github.com/rexroshan002"
+    },
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "Frontend Practice Library"
+    },
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "All",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+  <!-- SEO:END -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    <section class="landing">
-        <div class="landing-inner">
-            <img src="img/Untitled design (1).png" >
-            <h1 class="comingsoon">Coming Soon</h1>
-            <p>A social network for Developers</p>
-            <h1 class="countdown"></h1>
-        </div>
+  <canvas id="particleField" class="particle-canvas" aria-hidden="true"></canvas>
+  <div class="backdrop-scrim" aria-hidden="true"></div>
+
+  <header class="cmd-header">
+    <div class="container header-row">
+      <div class="brand">
+        <span class="pulse-dot" aria-hidden="true"></span>
+        <span>DevConnect Command</span>
+      </div>
+
+      <div class="tz-wrap">
+        <label for="tzSelect" class="sr-only">Timezone</label>
+        <select id="tzSelect" class="mono tz-select" aria-label="Select Timezone">
+          <option value="Asia/Kolkata">IST · Asia/Kolkata</option>
+          <option value="UTC">UTC · Coordinated</option>
+          <option value="America/New_York">EST · New York</option>
+          <option value="America/Los_Angeles">PST · San Francisco</option>
+          <option value="Asia/Tokyo">JST · Tokyo</option>
+        </select>
+      </div>
+
+      <div class="header-tools">
+        <button type="button" class="tool-btn" id="builderBtn" title="Create or Edit Events (E)">+ Event</button>
+        <button type="button" class="tool-btn" id="icsExportBtn" title="Download .ics Calendar Invite">Export .ICS</button>
+        <button type="button" class="tool-btn" id="focusBtn" aria-pressed="false" title="Toggle Focus Mode (F)">Focus</button>
+        <button type="button" class="tool-btn" id="tickSoundBtn" aria-pressed="true" title="Toggle Web Audio Ticks (M)">Tick Off</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container stage-main">
+    <!-- STAGE 1: MULTI-EVENT RADAR & PRESETS -->
+    <section class="radar-strip" aria-label="Stage 1: Saved Event Milestones">
+      <div class="radar-tabs" id="eventTabs" role="tablist" aria-label="Countdown Events"></div>
     </section>
-    <script src="js/main.js"></script>
+
+    <!-- STAGE 2: 3D FLIP CLOCK & AMBIENT STAGE -->
+    <section class="clock-stage" aria-label="Stage 2: Live 3D Flip Countdown">
+      <span class="mono event-category" id="activeCategory">PRODUCT LAUNCH · LIVE RADAR</span>
+      <h1 class="event-title" id="activeTitle">DevConnect 2026 Global Launch</h1>
+      <p class="event-meta mono" id="activeTargetMeta">Loading synchronized target timestamp...</p>
+
+      <div class="flip-grid" role="timer" aria-live="off">
+        <div class="flip-unit">
+          <div class="flip-card" id="cardDays">
+            <span class="digit mono" id="valDays">00</span>
+          </div>
+          <span class="unit-label mono">DAYS</span>
+        </div>
+        <div class="flip-unit">
+          <div class="flip-card" id="cardHours">
+            <span class="digit mono" id="valHours">00</span>
+          </div>
+          <span class="unit-label mono">HOURS</span>
+        </div>
+        <div class="flip-unit">
+          <div class="flip-card" id="cardMinutes">
+            <span class="digit mono" id="valMinutes">00</span>
+          </div>
+          <span class="unit-label mono">MINUTES</span>
+        </div>
+        <div class="flip-unit">
+          <div class="flip-card" id="cardSeconds">
+            <span class="digit mono" id="valSeconds">00</span>
+          </div>
+          <span class="unit-label mono">SECONDS</span>
+        </div>
+      </div>
+
+      <div class="clock-telemetry mono">
+        <div class="tel-pill">
+          <span>LOCAL CLOCK</span>
+          <strong id="tzClockNow">--:--:--</strong>
+        </div>
+        <div class="tel-pill">
+          <span>REMAINING HOURS</span>
+          <strong id="totalHoursLeft">0 hrs</strong>
+        </div>
+        <div class="tel-pill">
+          <span>LOCATION / STREAM</span>
+          <strong id="activeVenue">Bengaluru + Live Stream</strong>
+        </div>
+      </div>
+
+      <p class="focus-hint mono" id="focusHint">Keys: [1–4] Switch Event · [F] Focus Mode · [E] Builder · [M] Tick Audio</p>
+    </section>
+  </main>
+
+  <!-- STAGE 3: EVENT BUILDER & ICS EXPORT DRAWER -->
+  <div class="drawer-backdrop" id="builderDrawer" role="dialog" aria-modal="true" aria-labelledby="builderTitle" hidden>
+    <div class="drawer-panel">
+      <div class="drawer-head">
+        <div>
+          <span class="mono eyebrow">STAGE 03 · MILESTONE BUILDER</span>
+          <h2 id="builderTitle">Custom Countdown &amp; ICS</h2>
+        </div>
+        <button type="button" class="tool-btn" id="closeBuilderBtn">Close</button>
+      </div>
+
+      <form id="eventForm" class="builder-form" novalidate>
+        <div class="field">
+          <label for="evName">Milestone Title</label>
+          <input type="text" id="evName" placeholder="v4.0 Production Cutover" required>
+        </div>
+        <div class="field">
+          <label for="evCategory">Category Tag</label>
+          <input type="text" id="evCategory" placeholder="RELEASE WINDOW" required>
+        </div>
+        <div class="field">
+          <label for="evDate">Target Date &amp; Time</label>
+          <input type="datetime-local" id="evDate" required>
+        </div>
+        <div class="field">
+          <label for="evVenue">Location / Stream URL</label>
+          <input type="text" id="evVenue" placeholder="Global Edge · devconnect.live">
+        </div>
+        <p class="form-err" id="formErr" role="alert"></p>
+        <button type="submit" class="btn-primary full">Save Milestone to Radar</button>
+      </form>
+
+      <div class="saved-section">
+        <h3 class="mono">SAVED CUSTOM MILESTONES</h3>
+        <div id="customList" class="custom-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/main.js"></script>
 </body>
 </html>

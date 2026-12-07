@@ -1,56 +1,205 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Premium Booklist</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="css/style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Frost Pages Reading OS — Library, Page-Log Drawer &amp; Annual Goals</title>
+  <!-- SEO:START -->
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="Rex Roshan" />
+  <meta name="description" content="3-stage reading tracker with Grid/Table views, +15pp quick log, Page-Log &amp; ETA Inspector drawer, Annual Goal modal, Undo toast, and JSON sync. Built with semant" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23111111'/%3E%3Crect x='14' y='16' width='16' height='14' rx='3' fill='%23FDFDFD'/%3E%3Crect x='34' y='16' width='16' height='14' rx='3' fill='%232563EB'/%3E%3Crect x='14' y='34' width='36' height='14' rx='3' fill='%23FDFDFD' opacity='0.88'/%3E%3C/svg%3E" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Frontend Practice Library" />
+  <meta property="og:title" content="Frost Pages Reading OS — Library, Page-Log Drawer &amp;amp; Annual Goals" />
+  <meta property="og:description" content="3-stage reading tracker with Grid/Table views, +15pp quick log, Page-Log &amp; ETA Inspector drawer, Annual Goal modal, Undo toast, and JSON sync. Built with semant" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Frost Pages Reading OS — Library, Page-Log Drawer &amp;amp; Annual Goals" />
+  <meta name="twitter:description" content="3-stage reading tracker with Grid/Table views, +15pp quick log, Page-Log &amp; ETA Inspector drawer, Annual Goal modal, Undo toast, and JSON sync. Built with semant" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Frost Pages Reading OS — Library, Page-Log Drawer &amp; Annual Goals",
+    "description": "3-stage reading tracker with Grid/Table views, +15pp quick log, Page-Log & ETA Inspector drawer, Annual Goal modal, Undo toast, and JSON sync. Built with semant",
+    "author": {
+      "@type": "Person",
+      "name": "Rex Roshan",
+      "url": "https://github.com/rexroshan002"
+    },
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "Frontend Practice Library"
+    },
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "All",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+  <!-- SEO:END -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
 </head>
-<body class="mesh-background">
-    <div id="alert-container" class="position-fixed top-0 end-0 p-3" style="z-index: 1050;"></div>
+<body>
+  <header class="frost-header">
+    <div class="container header-row">
+      <div class="brand">
+        <span class="book-pip" aria-hidden="true"></span>
+        <span>Frost Pages OS</span>
+      </div>
 
-    <div class="container mt-5">
-        <div class="glass-panel p-4 p-md-5 mx-auto">
-            <h1 class="display-5 text-center fw-bold mb-4 text-white d-flex align-items-center justify-content-center gap-2">
-                <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-accent">
-                    <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>
-                </svg>
-                My<span class="text-accent">Frost </span>Pages
-            </h1>
-            
-            <form id="book-form" class="mb-5">
-                <div class="form-group mb-3">
-                    <label for="title" class="form-label text-white-50 small text-uppercase tracking-wide">Title</label>
-                    <input type="text" id="title" class="form-control glass-input" autocomplete="off">
-                </div>
-                <div class="form-group mb-3">
-                    <label for="author" class="form-label text-white-50 small text-uppercase tracking-wide">Author</label>
-                    <input type="text" id="author" class="form-control glass-input" autocomplete="off">
-                </div>
-                <div class="form-group mb-4">
-                    <label for="isbn" class="form-label text-white-50 small text-uppercase tracking-wide">ISBN#</label>
-                    <input type="text" id="isbn" class="form-control glass-input" autocomplete="off">
-                </div>
-                <button type="submit" class="btn w-100 glass-btn-primary fw-bold tracking-wide">Add Book</button>
-            </form>
+      <div class="goal-strip mono">
+        <span id="goalSummary">2026 Goal: 0 / 12 Books</span>
+        <div class="goal-track"><div class="goal-fill" id="goalFill"></div></div>
+        <button type="button" class="chip-btn" id="editGoalBtn" title="Update Annual Goal">Set Goal</button>
+      </div>
 
-            <div class="table-responsive">
-                <table class="table glass-table align-middle mb-0">
-                    <thead>
-                        <tr>
-                            <th class="text-uppercase text-white-50 small">Title</th>
-                            <th class="text-uppercase text-white-50 small">Author</th>
-                            <th class="text-uppercase text-white-50 small">ISBN#</th>
-                            <th class="text-end"></th>
-                        </tr>
-                    </thead>
-                    <tbody id="book-list"></tbody>
-                </table>
-            </div>
-        </div>
+      <div class="header-tools">
+        <button type="button" class="btn-primary sm" id="addBookBtn">+ Add Book</button>
+        <button type="button" class="chip-btn" id="exportJsonBtn">Export JSON</button>
+        <label class="chip-btn file-label">
+          Import JSON
+          <input type="file" id="importJsonInput" accept=".json" hidden>
+        </label>
+        <button type="button" class="chip-btn" id="sfxBtn" aria-pressed="false">SFX On</button>
+      </div>
     </div>
+  </header>
 
-    <script src="js/main.js"></script>
+  <main class="container os-main">
+    <!-- STAGE 1: LIBRARY & STATUS VIEWS -->
+    <section class="toolbar" aria-label="Stage 1: Filter, Sort, and View Controls">
+      <div class="status-tabs" role="tablist" aria-label="Reading Status Filter">
+        <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" data-status="all">All</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-status="reading">Reading</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-status="completed">Completed</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-status="wishlist">Wishlist</button>
+      </div>
+
+      <div class="toolbar-right">
+        <input type="search" id="bookSearch" placeholder="Search title, author, or ISBN...">
+        <select id="sortSelect" aria-label="Sort books">
+          <option value="updated">Sort: Recently Updated</option>
+          <option value="progress">Sort: Highest Progress</option>
+          <option value="rating">Sort: Highest Rating</option>
+          <option value="title">Sort: Title A–Z</option>
+        </select>
+        <div class="view-toggle" role="group" aria-label="View Layout">
+          <button type="button" class="view-btn is-active" data-view="grid">Grid</button>
+          <button type="button" class="view-btn" data-view="table">Table</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="libraryStage" aria-label="Book Library"></section>
+  </main>
+
+  <!-- STAGE 2: BOOK INSPECTOR & PAGE-LOG DRAWER -->
+  <div class="drawer-backdrop" id="bookDrawer" role="dialog" aria-modal="true" aria-labelledby="drawerHeading" hidden>
+    <div class="drawer-panel">
+      <div class="drawer-head">
+        <div>
+          <span class="mono eyebrow">STAGE 02 · BOOK INSPECTOR &amp; PAGE LOG</span>
+          <h2 id="drawerHeading">Edit Book</h2>
+        </div>
+        <button type="button" class="chip-btn" id="closeDrawerBtn">Close</button>
+      </div>
+
+      <form id="bookForm" class="book-form" novalidate>
+        <input type="hidden" id="bookId">
+        <div class="field">
+          <label for="bookTitle">Title</label>
+          <input type="text" id="bookTitle" required placeholder="Designing Data-Intensive Applications">
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="bookAuthor">Author</label>
+            <input type="text" id="bookAuthor" required placeholder="Martin Kleppmann">
+          </div>
+          <div class="field">
+            <label for="bookIsbn">ISBN</label>
+            <input type="text" id="bookIsbn" placeholder="978-1449373320">
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="bookStatus">Status</label>
+            <select id="bookStatus">
+              <option value="reading">Reading</option>
+              <option value="completed">Completed</option>
+              <option value="wishlist">Wishlist</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="bookRating">Rating (1–5)</label>
+            <select id="bookRating">
+              <option value="5">★★★★★ (5)</option>
+              <option value="4">★★★★☆ (4)</option>
+              <option value="3">★★★☆☆ (3)</option>
+              <option value="2">★★☆☆☆ (2)</option>
+              <option value="1">★☆☆☆☆ (1)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="bookPage">Current Page</label>
+            <input type="number" id="bookPage" min="0" value="0">
+          </div>
+          <div class="field">
+            <label for="bookTotal">Total Pages</label>
+            <input type="number" id="bookTotal" min="1" value="320">
+          </div>
+          <div class="field">
+            <label for="bookPace">Pages / Day</label>
+            <input type="number" id="bookPace" min="1" value="25">
+          </div>
+        </div>
+
+        <div class="eta-banner mono" id="etaBanner">Completion ETA: 13 days remaining</div>
+
+        <div class="field">
+          <label for="bookNotes">Favorite Quotes &amp; Notes</label>
+          <textarea id="bookNotes" rows="3" placeholder="Capture key passages or architecture takeaways..."></textarea>
+        </div>
+
+        <p class="form-err" id="bookFormErr" role="alert"></p>
+
+        <div class="drawer-actions">
+          <button type="submit" class="btn-primary full">Save to Library</button>
+          <button type="button" class="btn-danger" id="deleteBookBtn" hidden>Delete</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Annual Goal Modal -->
+  <div class="modal-backdrop" id="goalModal" role="dialog" aria-modal="true" aria-labelledby="goalModalTitle" hidden>
+    <div class="modal-box">
+      <h3 id="goalModalTitle">Set 2026 Annual Reading Goal</h3>
+      <p class="muted">Adjust your yearly book target to recalculate progress across your Frost Pages library.</p>
+      <input type="number" id="goalTargetInput" min="1" max="200" value="12">
+      <div class="modal-btns">
+        <button type="button" class="btn-primary" id="saveGoalBtn">Save Target</button>
+        <button type="button" class="chip-btn" id="cancelGoalBtn">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5-Second Undo-Delete Toast -->
+  <div class="undo-toast" id="undoToast" role="status" aria-live="polite" hidden>
+    <span id="undoMsg">Book deleted</span>
+    <button type="button" class="undo-btn mono" id="undoRestoreBtn">Undo</button>
+  </div>
+
+  <script src="js/main.js"></script>
 </body>
 </html>

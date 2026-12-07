@@ -1,0 +1,28 @@
+# Frontend Practice Library — Search & AI Answer Engine Crawl Rules
+User-agent: *
+Allow: /
+Disallow: /api/
+
+# Explicitly welcome AI Answer Engines (AEO)
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+Sitemap: https://rexroshan002.github.io/frontend-practice-library/sitemap.xml

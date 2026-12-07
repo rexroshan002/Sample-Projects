@@ -1,18 +1,313 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Rex's Premium Store</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
-  <link rel="stylesheet" href="./css/style.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rex Store India — Flagship Hardware &amp; Configurator</title>
+  <!-- SEO:START -->
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="Rex Roshan" />
+  <meta name="description" content="4-stage flagship hardware store with 3-device Spec Matrix, trade-in/EMI configurator, 18% IGST bag, and printable GST invoice. Built with semantic HTML, CSS, an" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23111111'/%3E%3Crect x='14' y='16' width='16' height='14' rx='3' fill='%23FDFDFD'/%3E%3Crect x='34' y='16' width='16' height='14' rx='3' fill='%232563EB'/%3E%3Crect x='14' y='34' width='36' height='14' rx='3' fill='%23FDFDFD' opacity='0.88'/%3E%3C/svg%3E" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Frontend Practice Library" />
+  <meta property="og:title" content="Rex Store India — Flagship Hardware &amp;amp; Configurator" />
+  <meta property="og:description" content="4-stage flagship hardware store with 3-device Spec Matrix, trade-in/EMI configurator, 18% IGST bag, and printable GST invoice. Built with semantic HTML, CSS, an" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Rex Store India — Flagship Hardware &amp;amp; Configurator" />
+  <meta name="twitter:description" content="4-stage flagship hardware store with 3-device Spec Matrix, trade-in/EMI configurator, 18% IGST bag, and printable GST invoice. Built with semantic HTML, CSS, an" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Rex Store India — Flagship Hardware &amp; Configurator",
+    "description": "4-stage flagship hardware store with 3-device Spec Matrix, trade-in/EMI configurator, 18% IGST bag, and printable GST invoice. Built with semantic HTML, CSS, an",
+    "author": {
+      "@type": "Person",
+      "name": "Rex Roshan",
+      "url": "https://github.com/rexroshan002"
+    },
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "Frontend Practice Library"
+    },
+    "applicationCategory": "ShoppingApplication",
+    "operatingSystem": "All",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+  <!-- SEO:END -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <div id="app"></div>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#storefront" class="wordmark">Rex Store <span>India</span></a>
+      <nav class="nav-links" aria-label="Store stages">
+        <a href="#storefront" data-stage-link="storefront" class="active">Storefront</a>
+        <a href="#compare" data-stage-link="compare">Compare (<span id="compareNavCount" class="mono-num">2</span>)</a>
+        <a href="#configurator" data-stage-link="configurator">Configurator</a>
+        <a href="#orders" data-stage-link="orders">Invoices (<span id="ordersNavCount" class="mono-num">0</span>)</a>
+      </nav>
+      <div class="topbar-action">
+        <button type="button" id="openBagBtn" class="btn btn-primary btn-sm">Bag (<span id="bagCount" class="mono-num">0</span>)</button>
+      </div>
+    </div>
+  </header>
 
-  </body>
-  <script src="./js/main.js"></script>
+  <main>
+    <!-- Hero + Stage Stepper -->
+    <section class="hero" id="storefront">
+      <div class="container hero-inner">
+        <div>
+          <p class="kicker">Rex Store India · Official 2026 Lineup</p>
+          <h1>Precision hardware, configured to order.</h1>
+          <p class="hero-sub">Compare M4 &amp; A19 flagship devices side by side, value your trade-in instantly, calculate 18% GST and No-Cost EMI, and generate verified tax invoices.</p>
+          <div class="hero-controls">
+            <a href="#configurator" class="btn btn-primary">Launch Hardware Configurator</a>
+            <button type="button" id="sfxToggleBtn" class="btn btn-outline" aria-pressed="true">Sound: On</button>
+          </div>
+        </div>
+        <div class="stage-rail" aria-label="4-stage purchase journey">
+          <div class="stage-item"><span class="mono-num">01</span><div><strong>Storefront &amp; Compare</strong><p>Filter catalog &amp; inspect specs side by side</p></div></div>
+          <div class="stage-item"><span class="mono-num">02</span><div><strong>Deep Configurator</strong><p>Finish, storage, AppleCare+ &amp; trade-in math</p></div></div>
+          <div class="stage-item"><span class="mono-num">03</span><div><strong>Bag, GST &amp; Pincode</strong><p>18% GST, delivery ETA &amp; promo codes</p></div></div>
+          <div class="stage-item"><span class="mono-num">04</span><div><strong>Checkout &amp; Invoice</strong><p>Shipping, UPI/EMI payment &amp; GST receipt</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stage 1: Storefront Catalog -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="kicker">Stage 1 · Storefront</p>
+            <h2>Flagship Catalog</h2>
+          </div>
+          <div class="filter-bar" role="tablist" aria-label="Filter devices by category">
+            <button type="button" class="filter-btn active" role="tab" aria-selected="true" data-cat="all">All Devices</button>
+            <button type="button" class="filter-btn" role="tab" aria-selected="false" data-cat="iphone">iPhone</button>
+            <button type="button" class="filter-btn" role="tab" aria-selected="false" data-cat="mac">Mac</button>
+            <button type="button" class="filter-btn" role="tab" aria-selected="false" data-cat="ipad">iPad</button>
+            <button type="button" class="filter-btn" role="tab" aria-selected="false" data-cat="audio">Audio &amp; Watch</button>
+          </div>
+        </div>
+        <div class="product-grid" id="productGrid"></div>
+      </div>
+    </section>
+
+    <!-- Stage 1B: Side-by-Side Spec Comparison Matrix -->
+    <section class="section section-alt" id="compare">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="kicker">Stage 1 · Technical Matrix</p>
+            <h2>Side-by-Side Specification Compare</h2>
+          </div>
+          <button type="button" id="resetCompareBtn" class="btn btn-outline btn-sm">Reset Default Pair</button>
+        </div>
+        <div class="compare-wrap" id="compareMatrix"></div>
+      </div>
+    </section>
+
+    <!-- Stage 2: Deep Hardware Configurator -->
+    <section class="section" id="configurator">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="kicker">Stage 2 · Deep Hardware Configurator</p>
+            <h2>Build Your Custom Specification</h2>
+          </div>
+          <span id="cfgStockNote" class="stock-note mono-num">In Stock · Ships in 24h</span>
+        </div>
+
+        <div class="config-layout">
+          <div class="config-visual" id="cfgVisualPanel">
+            <div class="cfg-svg-stage" id="cfgSvgStage"></div>
+            <div class="cfg-visual-meta">
+              <h3 id="cfgDisplayTitle">iPhone 17 Pro</h3>
+              <p id="cfgDisplaySummary" class="mono-num">Desert Titanium · 256 GB · No Trade-In</p>
+            </div>
+          </div>
+
+          <div class="config-form">
+            <div class="cfg-block">
+              <label class="cfg-label" for="cfgModelSelect">1. Choose Hardware Model</label>
+              <select id="cfgModelSelect" class="cfg-select"></select>
+            </div>
+
+            <div class="cfg-block">
+              <span class="cfg-label">2. Finish &amp; Enclosure</span>
+              <div class="swatch-row" id="cfgFinishRow"></div>
+            </div>
+
+            <div class="cfg-block">
+              <span class="cfg-label">3. Unified Storage</span>
+              <div class="option-grid" id="cfgStorageGrid"></div>
+            </div>
+
+            <div class="cfg-block">
+              <span class="cfg-label">4. AppleCare+ Protection</span>
+              <div class="option-grid two" id="cfgCareGrid">
+                <button type="button" class="opt-btn active" data-care="none">No AppleCare+<span>Standard 1-yr warranty</span></button>
+                <button type="button" class="opt-btn" data-care="plus">Add AppleCare+ (+₹18,900)<span>2-yr accidental &amp; theft cover</span></button>
+              </div>
+            </div>
+
+            <div class="cfg-block">
+              <label class="cfg-label" for="cfgTradeSelect">5. Instant Trade-In Valuation</label>
+              <select id="cfgTradeSelect" class="cfg-select">
+                <option value="0">No Trade-In (₹0 credit)</option>
+                <option value="48000">iPhone 15 Pro (Good condition) — ₹48,000 credit</option>
+                <option value="34000">iPhone 14 Pro (Good condition) — ₹34,000 credit</option>
+                <option value="42000">MacBook Air M2 (Good condition) — ₹42,000 credit</option>
+                <option value="26000">iPad Pro M1 (Good condition) — ₹26,000 credit</option>
+              </select>
+            </div>
+
+            <div class="cfg-price-panel">
+              <div>
+                <span class="cfg-price-label">Net Configured Price (incl. trade-in)</span>
+                <div id="cfgTotalPrice" class="cfg-price-val mono-num">₹1,34,900</div>
+                <p id="cfgEmiNote" class="cfg-emi mono-num">From ₹11,242/mo with 12-mo No-Cost EMI</p>
+              </div>
+              <button type="button" id="addConfiguredBtn" class="btn btn-primary">Add Configured Device to Bag</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stage 4 History: Saved Tax Invoices -->
+    <section class="section section-alt" id="orders">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="kicker">Stage 4 · Order Records</p>
+            <h2>Saved GST Tax Invoices</h2>
+          </div>
+          <button type="button" id="clearOrdersBtn" class="btn btn-outline btn-sm">Clear Saved Invoices</button>
+        </div>
+        <div id="ordersHistoryList" class="orders-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span class="wordmark">Rex Store <span>India</span></span>
+      <p>Prices shown in INR (₹). GST invoices generated locally &copy; 2026 Rex Store India.</p>
+    </div>
+  </footer>
+
+  <!-- Stage 3: Slide-Over Bag Drawer -->
+  <div class="drawer-backdrop" id="bagBackdrop" hidden></div>
+  <aside class="drawer" id="bagDrawer" role="dialog" aria-modal="true" aria-labelledby="bagTitle" hidden>
+    <div class="drawer-head">
+      <h2 id="bagTitle">Your Shopping Bag</h2>
+      <button type="button" class="icon-close" id="closeBagBtn" aria-label="Close bag">&times;</button>
+    </div>
+    <div class="drawer-body">
+      <div id="bagItemsList" class="bag-items"></div>
+
+      <div class="bag-tool">
+        <label for="pincodeInput">Delivery Pincode Estimator (India)</label>
+        <div class="inline-form">
+          <input type="text" id="pincodeInput" maxlength="6" placeholder="560001" class="mono-num">
+          <button type="button" id="checkPinBtn" class="btn btn-outline btn-sm">Check ETA</button>
+        </div>
+        <p id="pincodeStatus" class="tool-note"></p>
+      </div>
+
+      <div class="bag-tool">
+        <label for="promoInput">Promo Code (try REX2026 or STUDENT10)</label>
+        <div class="inline-form">
+          <input type="text" id="promoInput" placeholder="REX2026" class="mono-num">
+          <button type="button" id="applyPromoBtn" class="btn btn-outline btn-sm">Apply</button>
+        </div>
+        <p id="promoStatus" class="tool-note"></p>
+      </div>
+
+      <div class="bag-totals mono-num">
+        <div class="t-row"><span>Subtotal (pre-tax)</span><span id="bagSubtotal">₹0</span></div>
+        <div class="t-row"><span>Promo Discount</span><span id="bagDiscount">-₹0</span></div>
+        <div class="t-row"><span>IGST (18%)</span><span id="bagGst">₹0</span></div>
+        <div class="t-row grand"><span>Grand Total</span><strong id="bagGrandTotal">₹0</strong></div>
+      </div>
+    </div>
+    <div class="drawer-foot">
+      <button type="button" id="proceedCheckoutBtn" class="btn btn-primary full" disabled>Proceed to Checkout →</button>
+    </div>
+  </aside>
+
+  <!-- Stage 4: Multi-Step Checkout & GST Tax Invoice Modal -->
+  <div class="modal-backdrop" id="checkoutModal" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle" hidden>
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <p class="kicker">Stage 4 · Secure Checkout</p>
+          <h2 id="checkoutTitle">Complete Your Order</h2>
+        </div>
+        <button type="button" class="icon-close" id="closeCheckoutBtn" aria-label="Close checkout">&times;</button>
+      </div>
+
+      <div class="checkout-steps">
+        <span class="c-step active" data-cstep="1">1. Shipping</span>
+        <span class="c-step" data-cstep="2">2. Payment</span>
+        <span class="c-step" data-cstep="3">3. GST Invoice</span>
+      </div>
+
+      <form id="checkoutForm" novalidate>
+        <div class="c-panel active" data-cpanel="1">
+          <div class="field-grid">
+            <div class="field"><label for="shipName">Full Name</label><input type="text" id="shipName" required placeholder="Rohan Deshmukh"></div>
+            <div class="field"><label for="shipPhone">Mobile Number</label><input type="tel" id="shipPhone" required placeholder="+91 98765 43210"></div>
+          </div>
+          <div class="field"><label for="shipAddress">Street Address</label><input type="text" id="shipAddress" required placeholder="42 Indiranagar 100ft Road"></div>
+          <div class="field-grid">
+            <div class="field"><label for="shipCity">City &amp; State</label><input type="text" id="shipCity" required placeholder="Bengaluru, Karnataka"></div>
+            <div class="field"><label for="shipPin">Pincode</label><input type="text" id="shipPin" maxlength="6" required placeholder="560038" class="mono-num"></div>
+          </div>
+          <p id="shipError" class="form-err" aria-live="polite"></p>
+          <div class="modal-foot">
+            <button type="button" class="btn btn-outline" id="cancelCheckoutBtn">Cancel</button>
+            <button type="button" class="btn btn-primary" id="toPaymentBtn">Continue to Payment →</button>
+          </div>
+        </div>
+
+        <div class="c-panel" data-cpanel="2">
+          <p class="pay-summary">Payable Amount: <strong id="payTotalReadout" class="mono-num">₹0</strong></p>
+          <div class="pay-options" role="radiogroup" aria-label="Payment method">
+            <label class="pay-opt"><input type="radio" name="payMethod" value="UPI Instant Pay" checked><div><strong>UPI Instant Pay</strong><span>GPay, PhonePe, BHIM — Zero fee</span></div></label>
+            <label class="pay-opt"><input type="radio" name="payMethod" value="12-Month No-Cost EMI"><div><strong>12-Month No-Cost EMI</strong><span id="payEmiDetail">HDFC, ICICI, Axis Bank cards</span></div></label>
+            <label class="pay-opt"><input type="radio" name="payMethod" value="Corporate NetBanking"><div><strong>Corporate NetBanking</strong><span>Includes GSTIN input credit invoice</span></div></label>
+          </div>
+          <div class="modal-foot">
+            <button type="button" class="btn btn-outline" id="backToShipBtn">← Back</button>
+            <button type="submit" class="btn btn-primary">Place Order &amp; Generate Invoice</button>
+          </div>
+        </div>
+
+        <div class="c-panel" data-cpanel="3">
+          <div id="invoicePreview" class="invoice-box"></div>
+          <div class="modal-foot">
+            <button type="button" class="btn btn-outline" id="printInvoiceBtn">Print Invoice</button>
+            <button type="button" class="btn btn-primary" id="finishCheckoutBtn">Done</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="js/main.js"></script>
+</body>
 </html>

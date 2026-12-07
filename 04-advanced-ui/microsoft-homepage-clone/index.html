@@ -1,127 +1,293 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Microsoft | Elite Re-Engineering Protocol</title>
-    <link rel="stylesheet" href="./css/style.css" class="src">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Microsoft 2026 — Fluent 2 Storefront, Copilot+ Configurator &amp; Search</title>
+  <!-- SEO:START -->
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="Rex Roshan" />
+  <meta name="description" content="4-stage Fluent 2 storefront with Mica mega-menu, ⌘K Search + 3-Device Spec Compare, Surface Configurator, and Enterprise -8% Checkout. Built with semantic HTML," />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23111111'/%3E%3Crect x='14' y='16' width='16' height='14' rx='3' fill='%23FDFDFD'/%3E%3Crect x='34' y='16' width='16' height='14' rx='3' fill='%232563EB'/%3E%3Crect x='14' y='34' width='36' height='14' rx='3' fill='%23FDFDFD' opacity='0.88'/%3E%3C/svg%3E" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Frontend Practice Library" />
+  <meta property="og:title" content="Microsoft 2026 — Fluent 2 Storefront, Copilot+ Configurator &amp;amp; Search" />
+  <meta property="og:description" content="4-stage Fluent 2 storefront with Mica mega-menu, ⌘K Search + 3-Device Spec Compare, Surface Configurator, and Enterprise -8% Checkout. Built with semantic HTML," />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Microsoft 2026 — Fluent 2 Storefront, Copilot+ Configurator &amp;amp; Search" />
+  <meta name="twitter:description" content="4-stage Fluent 2 storefront with Mica mega-menu, ⌘K Search + 3-Device Spec Compare, Surface Configurator, and Enterprise -8% Checkout. Built with semantic HTML," />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Microsoft 2026 — Fluent 2 Storefront, Copilot+ Configurator &amp; Search",
+    "description": "4-stage Fluent 2 storefront with Mica mega-menu, ⌘K Search + 3-Device Spec Compare, Surface Configurator, and Enterprise -8% Checkout. Built with semantic HTML,",
+    "author": {
+      "@type": "Person",
+      "name": "Rex Roshan",
+      "url": "https://github.com/rexroshan002"
+    },
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "Frontend Practice Library"
+    },
+    "applicationCategory": "ShoppingApplication",
+    "operatingSystem": "All",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+  <!-- SEO:END -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+  <!-- STAGE 1: FLUENT 2 MICA HEADER + 4-COLUMN MEGA-MENU -->
+  <header class="ms-header">
+    <div class="container header-inner">
+      <div class="nav-left">
+        <a href="#top" class="ms-brand">
+          <img src="img/logo.png" alt="Microsoft" class="ms-logo">
+        </a>
+        <nav class="primary-nav" aria-label="Main Microsoft Navigation">
+          <a href="#devices">Surface &amp; Copilot+</a>
+          <a href="#gaming">Xbox</a>
+          <a href="#enterprise">Azure AI</a>
+          <button type="button" class="mega-trigger" id="megaMenuBtn" aria-expanded="false" aria-controls="megaMenu">
+            All Microsoft ▾
+          </button>
+        </nav>
+      </div>
 
-    <nav class="container main-nav" aria-label="Main Navigation">
-        <img src="https://upload.wikimedia.org/wikipedia/commons/9/96/Microsoft_logo_%282012%29.svg" alt="Microsoft" class="nav-logo">
-        <ul class="main-menu" role="menubar">
-            <li role="none"><a href="#" role="menuitem">Office</a></li>
-            <li role="none"><a href="#" role="menuitem">Windows</a></li>
-            <li role="none"><a href="#" role="menuitem">Surface</a></li>
-            <li role="none"><a href="#" role="menuitem">Xbox</a></li>
-            <li role="none"><a href="#" role="menuitem">Support</a></li>
-        </ul>
-    </nav>
+      <div class="nav-right">
+        <button type="button" class="search-trigger mono" id="searchOpenBtn" title="Open Global Search (Ctrl/Cmd+K)">
+          Search ⌘K
+        </button>
+        <button type="button" class="util-btn" id="compareOpenBtn">
+          Compare (<span id="compareCount" class="mono">0</span>)
+        </button>
+        <button type="button" class="util-btn" id="bagOpenBtn">
+          Bag (<span id="bagCount" class="mono">0</span>)
+        </button>
+        <button type="button" class="util-btn" id="sfxBtn" aria-pressed="false">SFX</button>
+      </div>
+    </div>
 
-    <header class="hero">
-        <div class="hero-content reveal">
-            <h2>Surface Pro 7</h2>
-            <p>See how Katie Sowers, Asst. Coach for the 49ers, uses Surface Pro 7 to put her plans into play. [cite: 2]</p>
-            <a href="#" class="btn">Learn More</a>
+    <!-- 4-Column Mega Menu -->
+    <div class="mega-menu" id="megaMenu" hidden>
+      <div class="container mega-grid">
+        <div class="mega-col">
+          <h4>Copilot+ PCs</h4>
+          <a href="#devices" data-quick-cfg="surface-laptop">Surface Laptop 7 (OLED)</a>
+          <a href="#devices" data-quick-cfg="surface-pro">Surface Pro 11 Flex</a>
+          <a href="#devices" data-quick-cfg="surface-studio">Surface Studio Book</a>
         </div>
-    </header>
+        <div class="mega-col">
+          <h4>Microsoft 365 &amp; AI</h4>
+          <a href="#devices" data-quick-cfg="m365-copilot">Copilot Pro for Work</a>
+          <a href="#enterprise">Azure AI Foundry</a>
+          <a href="#enterprise">GitHub Enterprise Cloud</a>
+        </div>
+        <div class="mega-col">
+          <h4>Xbox &amp; Gaming</h4>
+          <a href="#gaming" data-quick-cfg="xbox-series-x">Xbox Series X Galaxy</a>
+          <a href="#gaming">PC Game Pass Ultimate</a>
+          <a href="#gaming">Cloud Gaming 4K</a>
+        </div>
+        <div class="mega-col">
+          <h4>Enterprise &amp; Support</h4>
+          <a href="#enterprise">Volume Licensing</a>
+          <a href="#enterprise">Zero-Carbon 2030 Pledge</a>
+          <a href="#devices">Trade-in Valuation</a>
+        </div>
+      </div>
+    </div>
+  </header>
 
-    <main class="container">
-        <section class="home-cards">
-            <article class="card reveal">
-                <img src="https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?auto=format&fit=crop&q=80&w=600" alt="Surface Laptop 3">
-                <h3>Surface Laptop 3</h3>
-                <p>Express yourself powerfully with a thin, light, and elegant design. [cite: 4]</p>
-                <a href="#">Learn More ></a>
-            </article>
-            <article class="card reveal">
-                <img src="https://images.unsplash.com/photo-1621259182978-f09e5e2ca1ff?auto=format&fit=crop&q=80&w=600" alt="Xbox One X">
-                <h3>Save $150 + free controller</h3>
-                <p>Buy an Xbox One X console and double your fun. Starting at $349. [cite: 5]</p>
-                <a href="#">Learn More ></a>
-            </article>
-            <article class="card reveal">
-                <img src="https://images.unsplash.com/photo-1614332287897-cdc485fa562d?auto=format&fit=crop&q=80&w=600" alt="Edge Browser">
-                <h3>The new Microsoft Edge</h3>
-                <p>World class performance, with more privacy and more value. [cite: 6]</p>
-                <a href="#">Learn More ></a>
-            </article>
-            <article class="card reveal">
-                <img src="https://images.unsplash.com/photo-1512428559087-560fa5ceab42?auto=format&fit=crop&q=80&w=600" alt="Teams">
-                <h3>Microsoft Teams</h3>
-                <p>Unleash the power of your team. [cite: 8]</p>
-                <a href="#">Shop Now ></a>
-            </article>
-        </section>
-
-        <section class="xbox reveal">
-            <div class="xbox-content">
-                <h2>Xbox Game Pass Ultimate</h2>
-                <p>Over 100 high-quality console and PC games. Play together with friends. [cite: 7]</p>
-                <a href="#" class="btn">Join Now</a>
+  <main id="top">
+    <!-- Auto-Advancing Hero Carousel -->
+    <section class="hero-carousel" aria-label="Featured 2026 Announcements">
+      <div class="container hero-stage">
+        <div class="hero-card" id="heroCard">
+          <img id="heroImg" src="img/slide1.png" alt="Surface Laptop Copilot+ PC" class="hero-img">
+          <div class="hero-scrim"></div>
+          <div class="hero-overlay">
+            <span class="mono hero-kicker" id="heroKicker">NEW · COPILOT+ PC ARCHITECTURE</span>
+            <h1 id="heroTitle">Surface Laptop 7 with 45 TOPS Neural Engine.</h1>
+            <p id="heroCopy">22-hour battery life, haptic precision glass trackpad, and on-device Recall &amp; Studio Effects.</p>
+            <div class="hero-btns">
+              <button type="button" class="btn-fluent" id="heroPrimaryCta">Configure &amp; Buy</button>
+              <button type="button" class="btn-mica" id="heroCompareCta">+ Compare Specs</button>
             </div>
-        </section>
-    </main>
-
-    <section class="carbon reveal">
-        <div class="container carbon-content">
-            <h2>Committing To Carbon Negative</h2>
-            <p>Microsoft will be carbon negative by 2030 and remove all historical emissions by 2050. [cite: 12]</p>
-            <a href="#" class="btn">Learn More</a>
+          </div>
         </div>
+
+        <div class="carousel-bar">
+          <button type="button" class="util-btn" id="heroPlayToggle" aria-pressed="false">Pause</button>
+          <div class="slide-rails" id="slideRails" role="tablist" aria-label="Hero Slides"></div>
+        </div>
+      </div>
     </section>
 
-    <footer class="footer">
-        <div class="container">
-            <div class="footer-grid">
-                <div>
-                    <h4>What's New</h4>
-                    <ul>
-                        <li>Surface Pro X [cite: 13]</li>
-                        <li>Surface Laptop 3 [cite: 13]</li>
-                        <li>Surface Pro 7 [cite: 13]</li>
-                        <li>Windows 10 apps [cite: 13]</li>
-                    </ul>
-                </div>
-                <div>
-                    <h4>Microsoft Store</h4>
-                    <ul>
-                        <li>Account Profile [cite: 13]</li>
-                        <li>Download Center [cite: 13]</li>
-                        <li>Returns [cite: 13]</li>
-                    </ul>
-                </div>
-                <div>
-                    <h4>Enterprise</h4>
-                    <ul>
-                        <li>Azure [cite: 13]</li>
-                        <li>Government [cite: 13]</li>
-                        <li>Healthcare [cite: 13]</li>
-                    </ul>
-                </div>
-                <div>
-                    <h4>Developer</h4>
-                    <ul>
-                        <li>Visual Studio [cite: 13]</li>
-                        <li>TechNet [cite: 13]</li>
-                        <li>Dev Center [cite: 13]</li>
-                    </ul>
-                </div>
-            </div>
-            <div class="footer-bottom">
-                <p>English (United States)</p>
-                <ul>
-                    <li>Sitemap </li>
-                    <li>Contact Microsoft </li>
-                    <li>Privacy & cookies </li>
-                    <li>Terms of use </li>
-                    <li>© Microsoft 2026</li>
-                </ul>
-            </div>
+    <!-- Consumer Hardware & Software Grid -->
+    <section id="devices" class="catalog-section">
+      <div class="container">
+        <div class="sec-head">
+          <h2>Devices &amp; Copilot+ Lineup</h2>
+          <p>Select any device to open the Stage 3 Hardware Configurator or pin up to 3 models for side-by-side comparison.</p>
         </div>
-    </footer>
+        <div class="card-grid" id="consumerGrid"></div>
+      </div>
+    </section>
 
-    <script src="./js/main.js"></script>
+    <!-- Xbox Feature Banner -->
+    <section id="gaming" class="banner-section">
+      <div class="container">
+        <div class="feature-banner">
+          <img src="img/xbox.png" alt="Xbox Game Pass Ultimate" class="banner-img">
+          <div class="banner-scrim"></div>
+          <div class="banner-copy">
+            <span class="mono hero-kicker">XBOX ECOSYSTEM · 2026</span>
+            <h2>Xbox Series X &amp; Game Pass Ultimate.</h2>
+            <p>Play day-one flagship releases at 4K 120fps on console, PC, or instant Cloud Gaming.</p>
+            <button type="button" class="btn-fluent" data-open-cfg="xbox-series-x">Configure Console Bundle</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Enterprise & Azure AI Grid -->
+    <section id="enterprise" class="catalog-section">
+      <div class="container">
+        <div class="sec-head">
+          <h2>For Business &amp; Azure AI</h2>
+          <p>Enterprise-grade security, fleet deployment, and carbon-negative cloud infrastructure.</p>
+        </div>
+        <div class="card-grid" id="enterpriseGrid"></div>
+
+        <div class="carbon-banner">
+          <img src="img/carbon.jpg" alt="Microsoft Carbon Negative 2030" class="banner-img">
+          <div class="banner-scrim"></div>
+          <div class="banner-copy">
+            <span class="mono hero-kicker">SUSTAINABILITY · 2030 COMMITMENT</span>
+            <h2>Committing to carbon negative across every Azure region.</h2>
+            <p>100% renewable energy procurement paired with modular, repairable Surface chassis architecture.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="ms-footer">
+    <div class="container footer-row">
+      <span>Microsoft 2026 Fluent 2 Flagship Showcase</span>
+      <span class="mono">Shortcuts: ⌘K / Ctrl+K Search · Esc Close Drawers</span>
+    </div>
+  </footer>
+
+  <!-- STAGE 2: ⌘K GLOBAL SEARCH & COMPARE MODAL -->
+  <div class="overlay-backdrop" id="searchOverlay" role="dialog" aria-modal="true" aria-label="Global Search" hidden>
+    <div class="search-modal">
+      <div class="search-top">
+        <input type="search" id="globalSearchInput" placeholder="Search Surface, Copilot+, Xbox, Azure AI...">
+        <button type="button" class="util-btn" id="closeSearchBtn">Esc</button>
+      </div>
+      <div class="search-results" id="searchResults"></div>
+    </div>
+  </div>
+
+  <div class="overlay-backdrop" id="compareOverlay" role="dialog" aria-modal="true" aria-label="Side-by-Side Spec Comparison" hidden>
+    <div class="compare-modal">
+      <div class="drawer-head">
+        <div>
+          <span class="mono eyebrow">STAGE 02 · SPEC MATRIX</span>
+          <h2>Side-by-Side Comparison</h2>
+        </div>
+        <button type="button" class="util-btn" id="closeCompareBtn">Close</button>
+      </div>
+      <div class="compare-table-wrap" id="compareBody"></div>
+    </div>
+  </div>
+
+  <!-- STAGE 3: SURFACE / COPILOT+ HARDWARE CONFIGURATOR DRAWER -->
+  <div class="drawer-backdrop" id="configDrawer" role="dialog" aria-modal="true" aria-labelledby="cfgTitle" hidden>
+    <div class="drawer-panel">
+      <div class="drawer-head">
+        <div>
+          <span class="mono eyebrow">STAGE 03 · HARDWARE CONFIGURATOR</span>
+          <h2 id="cfgTitle">Surface Laptop 7</h2>
+        </div>
+        <button type="button" class="util-btn" id="closeCfgBtn">Close</button>
+      </div>
+
+      <img id="cfgImg" src="img/card1.png" alt="" class="cfg-preview">
+
+      <div class="cfg-group">
+        <span class="mono cfg-lbl">FINISH</span>
+        <div class="opt-row" id="cfgFinishRow"></div>
+      </div>
+      <div class="cfg-group">
+        <span class="mono cfg-lbl">UNIFIED MEMORY (RAM)</span>
+        <div class="opt-row" id="cfgRamRow"></div>
+      </div>
+      <div class="cfg-group">
+        <span class="mono cfg-lbl">NVME STORAGE (SSD)</span>
+        <div class="opt-row" id="cfgSsdRow"></div>
+      </div>
+
+      <label class="bundle-check">
+        <input type="checkbox" id="cfgCopilotCheck">
+        <span>Add Microsoft 365 Copilot Pro Annual (+$199)</span>
+      </label>
+
+      <div class="cfg-total mono">
+        <span>CONFIGURED TOTAL</span>
+        <strong id="cfgTotalPrice">$1,299</strong>
+      </div>
+
+      <button type="button" class="btn-fluent full" id="addToBagBtn">Add Configured Device to Bag</button>
+    </div>
+  </div>
+
+  <!-- STAGE 4: BAG & ENTERPRISE / PERSONAL CHECKOUT DRAWER -->
+  <div class="drawer-backdrop" id="bagDrawer" role="dialog" aria-modal="true" aria-labelledby="bagTitle" hidden>
+    <div class="drawer-panel">
+      <div class="drawer-head">
+        <div>
+          <span class="mono eyebrow">STAGE 04 · BAG &amp; CHECKOUT</span>
+          <h2 id="bagTitle">Your Microsoft Bag</h2>
+        </div>
+        <button type="button" class="util-btn" id="closeBagBtn">Close</button>
+      </div>
+
+      <div class="account-switch" role="tablist" aria-label="Checkout Account Type">
+        <button type="button" class="acct-btn is-active" role="tab" aria-selected="true" data-acct="personal">Personal</button>
+        <button type="button" class="acct-btn" role="tab" aria-selected="false" data-acct="enterprise">Enterprise (-8% Volume)</button>
+      </div>
+
+      <div class="bag-items" id="bagItemsList"></div>
+
+      <div class="bag-summary mono" id="bagSummary"></div>
+
+      <form id="checkoutForm" class="checkout-form" novalidate>
+        <input type="email" id="buyerEmail" placeholder="Recipient email for order receipt" required>
+        <button type="submit" class="btn-fluent full">Complete Order</button>
+      </form>
+
+      <div class="order-receipt" id="orderReceipt" hidden>
+        <span class="mono eyebrow" id="receiptCode">MS-2026-0000</span>
+        <p id="receiptText"></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/main.js"></script>
 </body>
 </html>

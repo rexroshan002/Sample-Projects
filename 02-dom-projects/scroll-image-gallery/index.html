@@ -1,64 +1,177 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" type="text/css" href="css/style.css">
-    <title>Rex's Editography</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rex’s Editography — Darkroom EXIF Inspector, Grade Slider &amp; Print Studio</title>
+  <!-- SEO:START -->
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="Rex Roshan" />
+  <meta name="description" content="3-stage darkroom gallery with genre/focal filters, EXIF + Before/After Grade slider + Print Estimator drawer, and shutter-SFX Lightbox. Built with semantic HTML" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23111111'/%3E%3Crect x='14' y='16' width='16' height='14' rx='3' fill='%23FDFDFD'/%3E%3Crect x='34' y='16' width='16' height='14' rx='3' fill='%232563EB'/%3E%3Crect x='14' y='34' width='36' height='14' rx='3' fill='%23FDFDFD' opacity='0.88'/%3E%3C/svg%3E" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Frontend Practice Library" />
+  <meta property="og:title" content="Rex’s Editography — Darkroom EXIF Inspector, Grade Slider &amp;amp; Print Studio" />
+  <meta property="og:description" content="3-stage darkroom gallery with genre/focal filters, EXIF + Before/After Grade slider + Print Estimator drawer, and shutter-SFX Lightbox. Built with semantic HTML" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Rex’s Editography — Darkroom EXIF Inspector, Grade Slider &amp;amp; Print Studio" />
+  <meta name="twitter:description" content="3-stage darkroom gallery with genre/focal filters, EXIF + Before/After Grade slider + Print Estimator drawer, and shutter-SFX Lightbox. Built with semantic HTML" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Rex’s Editography — Darkroom EXIF Inspector, Grade Slider &amp; Print Studio",
+    "description": "3-stage darkroom gallery with genre/focal filters, EXIF + Before/After Grade slider + Print Estimator drawer, and shutter-SFX Lightbox. Built with semantic HTML",
+    "author": {
+      "@type": "Person",
+      "name": "Rex Roshan",
+      "url": "https://github.com/rexroshan002"
+    },
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "Frontend Practice Library"
+    },
+    "applicationCategory": "DesignApplication",
+    "operatingSystem": "All",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+  <!-- SEO:END -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    <main>
-        <div id="landing">
-           <div id="landing-text">
-               <div id="landing-text-inner">
-                   <h1>Rex's Editography❤️</h1>
-                   <h2>Beautiful Aesthetic Edits</h2>
-                   <a href="#images" class="btn" id="view-work">
-                       View Work
-                   </a>
-               </div>
-           </div>
-           <div id="landing-image"></div> 
+  <header class="darkroom-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="aperture-dot" aria-hidden="true"></span>
+        <span>Rex’s Editography</span>
+      </div>
 
+      <div class="filter-strip" role="tablist" aria-label="Genre Filter">
+        <button type="button" class="filter-chip is-active" role="tab" aria-selected="true" data-genre="all">All Plates</button>
+        <button type="button" class="filter-chip" role="tab" aria-selected="false" data-genre="portrait">Portrait</button>
+        <button type="button" class="filter-chip" role="tab" aria-selected="false" data-genre="cinema">Cinema</button>
+        <button type="button" class="filter-chip" role="tab" aria-selected="false" data-genre="editorial">Editorial</button>
+      </div>
+
+      <div class="header-tools">
+        <select id="focalFilter" class="mono select-chip" aria-label="Filter by focal length">
+          <option value="all">All Lenses</option>
+          <option value="35mm">35mm Prime</option>
+          <option value="50mm">50mm f/1.2</option>
+          <option value="85mm">85mm Portrait</option>
+        </select>
+        <button type="button" class="tool-btn" id="shutterSfxBtn" aria-pressed="false" title="Toggle Shutter SFX (M)">Shutter On</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container gallery-main">
+    <section class="hero-intro">
+      <span class="mono eyebrow">DARKROOM ARCHIVE · 2026 COLOR GRADING</span>
+      <h1>Calibrated light, RAW color grades, and museum-grade archival prints.</h1>
+      <p>Click any plate to inspect EXIF telemetry, scrub Before/After LUT grades, copy palette hex swatches, or launch the fullscreen keyboard lightbox.</p>
+    </section>
+
+    <!-- STAGE 1: EDITORIAL MASONRY GRID -->
+    <section class="masonry-grid" id="masonryGrid" aria-label="Stage 1: Curated Photography Plates"></section>
+  </main>
+
+  <!-- STAGE 2: EXIF METADATA, LUT PALETTE & BEFORE/AFTER DRAWER -->
+  <div class="drawer-backdrop" id="exifDrawer" role="dialog" aria-modal="true" aria-labelledby="exifTitle" hidden>
+    <div class="drawer-panel">
+      <div class="drawer-head">
+        <div>
+          <span class="mono eyebrow" id="exifTag">PLATE 01 · DARKROOM</span>
+          <h2 id="exifTitle">Plate Title</h2>
         </div>
-        <div id="images">
-            <div id="header">
-                <h2>Our Work</h2>
-            </div>
-            <img src="img1.jpg" alt="">
-            <div class="caption">
-                <h3>Photo One</h3>
-                <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do ei</p>
-            </div>
-             <img src="img2.jpeg" alt="">
-            <div class="caption">
-                <h3>Photo Two</h3>
-                <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do ei</p>
-            </div>
-             <img src="img3.jpeg" alt="">
-            <div class="caption">
-                <h3>Photo Three</h3>
-                <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do ei</p>
-            </div>
-             <img src="img4.png" alt="">
-            <div class="caption">
-                <h3>Photo Four</h3>
-                <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do ei</p>
-            </div>
-             <img src="img5.png" alt="">
-            <div class="caption">
-                <h3>Photo Five</h3>
-                <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do ei</p>
-            </div>
+        <button type="button" class="tool-btn" id="closeExifBtn">Close</button>
+      </div>
+
+      <!-- Interactive Before / After LUT Grade Comparison -->
+      <div class="grade-compare">
+        <div class="compare-stage" id="compareStage">
+          <img id="gradeAfterImg" src="img1.jpg" alt="Color graded plate">
+          <div class="compare-before-wrap" id="compareBeforeWrap">
+            <img id="gradeBeforeImg" src="img1.jpg" alt="Unprocessed RAW plate">
+          </div>
+          <div class="compare-divider" id="compareDivider" aria-hidden="true"></div>
+          <span class="mono compare-lbl left">RAW</span>
+          <span class="mono compare-lbl right">LUT GRADED</span>
         </div>
-    </main>
-    <footer>
-        <h3>Get in Touch</h3>
-        <p>Email or call us to set up a consult</p>
-        <p>Email:  <strong>contact@acmephotos.test</strong></p>
-        <p>Phone: <strong>(+91)7676644158</strong></p>
-    </footer>
-    <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
-    <script type="text/javascript" src="js/main.js"></script>
+        <div class="compare-slider-row mono">
+          <label for="gradeSlider">BEFORE / AFTER GRADE</label>
+          <span id="gradePct">50%</span>
+        </div>
+        <input type="range" id="gradeSlider" min="0" max="100" value="50">
+      </div>
+
+      <section class="drawer-block">
+        <h3 class="mono">CAMERA &amp; EXPOSURE TELEMETRY</h3>
+        <div class="exif-grid mono" id="exifSpecs"></div>
+      </section>
+
+      <section class="drawer-block">
+        <h3 class="mono">EXTRACTED LUT PALETTE (CLICK TO COPY)</h3>
+        <div class="swatch-row" id="swatchRow"></div>
+      </section>
+
+      <!-- Print Size & Framing Quote Calculator -->
+      <section class="drawer-block print-box">
+        <h3 class="mono">FINE-ART PRINT ESTIMATOR</h3>
+        <div class="print-controls">
+          <select id="printSize">
+            <option value="140">12×18" Hahnemühle Rag ($140)</option>
+            <option value="240" selected>18×24" Museum Edition ($240)</option>
+            <option value="390">24×36" Gallery Large ($390)</option>
+          </select>
+          <select id="printFrame">
+            <option value="0">Unframed Archival Tube (+$0)</option>
+            <option value="95" selected>Matte Black Walnut Frame (+$95)</option>
+            <option value="130">Gallery Museum Acrylic (+$130)</option>
+          </select>
+        </div>
+        <div class="print-quote mono">
+          <span>ESTIMATED EDITION TOTAL</span>
+          <strong id="printTotal">$335</strong>
+        </div>
+        <div class="drawer-actions">
+          <button type="button" class="btn-accent" id="reservePrintBtn">Save Print Quote</button>
+          <button type="button" class="btn-outline" id="launchLightboxBtn">Fullscreen Lightbox</button>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- STAGE 3: FULLSCREEN KEYBOARD LIGHTBOX -->
+  <div class="lightbox-overlay" id="lightboxOverlay" role="dialog" aria-modal="true" aria-label="Fullscreen Plate Lightbox" hidden>
+    <div class="lightbox-top mono">
+      <span id="lbCounter">01 / 06</span>
+      <span id="lbMeta">Sony A7R V · 85mm · f/1.4 · ISO 200</span>
+      <div class="lb-btns">
+        <button type="button" class="tool-btn" id="lbInspectBtn">Inspector (I)</button>
+        <button type="button" class="tool-btn" id="lbCloseBtn">Close (Esc)</button>
+      </div>
+    </div>
+
+    <div class="lightbox-stage">
+      <button type="button" class="lb-arrow" id="lbPrev" aria-label="Previous plate">←</button>
+      <img id="lbImage" src="img1.jpg" alt="Fullscreen plate view">
+      <button type="button" class="lb-arrow" id="lbNext" aria-label="Next plate">→</button>
+    </div>
+
+    <p class="lb-caption" id="lbCaption"></p>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/main.js"></script>
 </body>
 </html>

@@ -1,114 +1,284 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="css/utilities.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
-    <title>Loruki | Cloud Hosting for Everyone</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>API &amp; SDK Sandbox — Loruki Cloud</title>
+  <!-- SEO:START -->
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="Rex Roshan" />
+  <meta name="description" content="4-stage cloud platform with streaming CLI simulator, vCPU/RAM resource calculator, runnable SDK sandbox, and Deploy Wizard. Built with semantic HTML, CSS, and J" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23111111'/%3E%3Crect x='14' y='16' width='16' height='14' rx='3' fill='%23FDFDFD'/%3E%3Crect x='34' y='16' width='16' height='14' rx='3' fill='%232563EB'/%3E%3Crect x='14' y='34' width='36' height='14' rx='3' fill='%23FDFDFD' opacity='0.88'/%3E%3C/svg%3E" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Frontend Practice Library" />
+  <meta property="og:title" content="API &amp;amp; SDK Sandbox — Loruki Cloud" />
+  <meta property="og:description" content="4-stage cloud platform with streaming CLI simulator, vCPU/RAM resource calculator, runnable SDK sandbox, and Deploy Wizard. Built with semantic HTML, CSS, and J" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="API &amp;amp; SDK Sandbox — Loruki Cloud" />
+  <meta name="twitter:description" content="4-stage cloud platform with streaming CLI simulator, vCPU/RAM resource calculator, runnable SDK sandbox, and Deploy Wizard. Built with semantic HTML, CSS, and J" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "API &amp; SDK Sandbox — Loruki Cloud",
+    "description": "4-stage cloud platform with streaming CLI simulator, vCPU/RAM resource calculator, runnable SDK sandbox, and Deploy Wizard. Built with semantic HTML, CSS, and J",
+    "author": {
+      "@type": "Person",
+      "name": "Rex Roshan",
+      "url": "https://github.com/rexroshan002"
+    },
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "Frontend Practice Library"
+    },
+    "applicationCategory": "DesignApplication",
+    "operatingSystem": "All",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+  <!-- SEO:END -->
+  <link rel="icon" href="img/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
-
-    <!-- Navbar -->
-    <div class="navbar">
-        <div class="container flex">
-             <h1 class="logo"><a href="index.html">Loruki.</a></h1>
-            <nav>
-                <ul>
-                    <li><a href="index.html">Home</a></li>
-                    <li><a href="features.html">Features</a></li>
-                    <li><a href="docs.html">Docs</a></li>
-                </ul>
-            </nav>
-        </div>
+<body data-page="docs">
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">Loruki<strong>Cloud</strong></a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="index.html">Platform</a>
+        <a href="features.html">Calculator</a>
+        <a href="docs.html" class="active">API Sandbox</a>
+        <a href="#sandbox">SDK Runner</a>
+      </nav>
+      <div class="nav-actions">
+        <button type="button" class="btn btn-primary btn-sm" data-open-deploy>Deploy Service</button>
+      </div>
     </div>
+  </header>
 
-    <!-- Head -->
-    <section class="docs-head bg-primary py-3">
+  <section class="deploy-bar" aria-label="Active deployments">
+    <div class="container deploy-bar-inner">
+      <div class="deploy-bar-meta">
+        <span class="deploy-bar-title">Active Services</span>
+        <span class="sep" aria-hidden="true">/</span>
+        <span id="activeServicesSummary" class="mono-num">Loading workspace…</span>
+      </div>
+      <div class="deploy-bar-controls">
+        <div id="activeServicesList" class="deploy-list"></div>
+        <button type="button" id="sfxToggleBtn" class="btn-subtle" aria-pressed="true" title="Toggle interface sound (M)">Sound: On</button>
+      </div>
+    </div>
+  </section>
 
-        <div class="container grid">
-            <div>
-                <h1 class="xl">Docs</h1>
-                <p class="lead">
-                   Learn how to work with the Laruki platform
-                </p>
-            </div>
-            <img src="img/docs.png" alt="">
+  <main>
+    <section class="page-head">
+      <div class="container head-split">
+        <div>
+          <p class="kicker">Stage 3 of 4 · Interactive API &amp; SDK Sandbox</p>
+          <h1>Developer Docs &amp; Live SDK Runner</h1>
+          <p>Switch SDK languages, execute simulated control-plane requests using your saved cluster sizing, and search reference guides instantaneously.</p>
         </div>
+        <img src="img/docs.png" alt="Loruki developer API reference illustration" class="head-art">
+      </div>
     </section>
-    <!-- Docs Main -->
-    <section class="docs-main">
-        <div class="container grid">
-            <div class="card bg-light p-3">
-                <h3 class="my-2">Essentials</h3>
-                <nav>
-                    <ul>
-                        <li><a class="text-primary" href="#">Introduction</a></li>
-                        <li><a href="#">About Loruki</a></li>
-                        <li><a href="#">Installation</a></li>
-                    </ul>
-                </nav>
-                <h3 class="my-2">Deployment</h3>
-                <nav>
-                    <ul>
-                        <li><a href="#">Setting up a container</a></li>
-                        <li><a href="#">Using the CLI</a></li>
-                        <li><a href="#">Managing resources</a></li>
-                        <li><a href="#">Upgrade & downgrade</a></li>
-                    </ul>
-                </nav>
+
+    <section class="section">
+      <div class="container docs-grid">
+        <aside class="docs-sidebar">
+          <div class="doc-search-wrap">
+            <label for="docsSearchInput" class="sr-only">Filter documentation sections</label>
+            <input type="search" id="docsSearchInput" placeholder="Filter docs (e.g. secrets, rust, scale)…">
+          </div>
+          <h3>Reference Index</h3>
+          <ul id="docsNavList">
+            <li><a href="#sandbox" class="active">Live API &amp; SDK Sandbox</a></li>
+            <li><a href="#install">Quick CLI Install</a></li>
+            <li><a href="#workflow">Atomic Rollouts</a></li>
+            <li><a href="#env">Encrypted Secrets</a></li>
+          </ul>
+          <div class="saved-spec-mini">
+            <h3>Active Workspace Spec</h3>
+            <p id="docsWorkspaceSpec" class="mono-num">us-east-iad · 8 vCPU · 16 GB</p>
+            <button type="button" class="btn btn-primary btn-sm full" data-open-deploy>Open Deploy Wizard</button>
+          </div>
+        </aside>
+
+        <article class="docs-content">
+          <!-- Interactive API & SDK Sandbox -->
+          <section id="sandbox" class="doc-section" data-keywords="api sdk sandbox node python go rust request response deploy scale regions">
+            <div class="sandbox-head">
+              <div>
+                <h2>1. Interactive API &amp; SDK Sandbox</h2>
+                <p>Select an SDK runtime and endpoint, then execute a live request against the Loruki mock control plane.</p>
+              </div>
+              <button type="button" id="runApiBtn" class="btn btn-primary btn-sm">Run Request</button>
             </div>
-            <div class="card">
-                <h2>Introduction</h2>
-                <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Deserunt asperiores culpa explicabo quasi impedit beatae a assumenda earum aut, eligendi eveniet ipsum. Dignissimos veniam accusamus modi quae voluptatem sint labore!</p>
-                <div class="alert alert-success">
-                    <i class="fa-sharp fa-solid fa-info"></i>Lorem ipsum dolor sit amet consectetur, adipisicing elit. Minima quo impedit vel.
+
+            <div class="sandbox-toolbar">
+              <div class="seg-group" role="tablist" aria-label="SDK Language">
+                <button type="button" class="seg-btn active" role="tab" aria-selected="true" data-sdk="node">Node.js</button>
+                <button type="button" class="seg-btn" role="tab" aria-selected="false" data-sdk="python">Python</button>
+                <button type="button" class="seg-btn" role="tab" aria-selected="false" data-sdk="go">Go</button>
+                <button type="button" class="seg-btn" role="tab" aria-selected="false" data-sdk="rust">Rust</button>
+              </div>
+              <select id="apiEndpointSelect" aria-label="Select API endpoint" class="endpoint-select mono-num">
+                <option value="deploy">POST /v4/deployments</option>
+                <option value="scale">POST /v4/clusters/scale</option>
+                <option value="regions">GET /v4/regions/health</option>
+              </select>
+            </div>
+
+            <div class="sandbox-split">
+              <div class="terminal-window">
+                <div class="terminal-bar">
+                  <span id="sdkFileLabel" class="t-title mono-num">deploy.mjs</span>
+                  <button type="button" id="copySdkBtn" class="btn-mini">Copy Snippet</button>
                 </div>
-                <h3>Lorem, ipsum dolor.</h3>
-                <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Magnam vero harum illo quas, omnis repudiandae dolorem aperiam mollitia fugiat. Doloribus.</p>
-                <a href="#" class="btn btn-primary">Install CLI</a>
-
-                <h3>Requirements</h3>
-                <ul>
-                    <li>Windows 10, Mac OSX, Linux</li>
-                    <li>Node.js v12 or Higher</li> 
-                </ul>
-                <h3>Install</h3>
-                <p>Mac(Homebrew)</p>
-                <pre><code>$ install loruki-cli</code></pre>
-                <p>NPM</p>
-                <pre><code>$ install loruki-cli</code></pre>
-                <p>Yarn</p>
-                <pre><code>$ install loruki-cli</code></pre>
+                <pre id="sdkCodeBox" class="terminal-output mono-num"></pre>
+              </div>
+              <div class="terminal-window">
+                <div class="terminal-bar">
+                  <span class="t-title mono-num">HTTP Response Inspector</span>
+                  <span id="apiStatusLabel" class="t-state mono-num">Ready · Press Run</span>
+                </div>
+                <pre id="apiResponseBox" class="terminal-output mono-num">// Click "Run Request" to inspect the simulated control-plane response using your saved region and cluster compute.</pre>
+              </div>
             </div>
-        </div>
+          </section>
+
+          <section id="install" class="doc-section" data-keywords="install cli homebrew npm binary macos linux">
+            <h2>2. Install the Loruki CLI</h2>
+            <p>Install the cross-platform CLI globally via Homebrew or npm. Every snippet copies directly to your clipboard.</p>
+            <div class="code-box">
+              <span class="code-label">macOS (Homebrew)</span>
+              <div class="code-row">
+                <code class="mono-num">brew install loruki/tap/loruki-cli</code>
+                <button type="button" class="copy-code" data-copy="brew install loruki/tap/loruki-cli">Copy</button>
+              </div>
+            </div>
+            <div class="code-box">
+              <span class="code-label">npm (Cross-Platform)</span>
+              <div class="code-row">
+                <code class="mono-num">npm install -g @loruki/cli</code>
+                <button type="button" class="copy-code" data-copy="npm install -g @loruki/cli">Copy</button>
+              </div>
+            </div>
+          </section>
+
+          <section id="workflow" class="doc-section" data-keywords="workflow deploy atomic rollout init toml production">
+            <h2>3. Initialize &amp; Atomic Rollouts</h2>
+            <p>Generate a declarative <code>loruki.toml</code> manifest in your repository root and cut over traffic atomically across all healthy POPs.</p>
+            <div class="code-box">
+              <span class="code-label">Deploy Production Build</span>
+              <div class="code-row">
+                <code class="mono-num">loruki init &amp;&amp; loruki deploy --prod --region auto</code>
+                <button type="button" class="copy-code" data-copy="loruki init && loruki deploy --prod --region auto">Copy</button>
+              </div>
+            </div>
+          </section>
+
+          <section id="env" class="doc-section" data-keywords="secrets environment variables aes encryption runtime database">
+            <h2>4. Encrypted Environment Secrets</h2>
+            <p>Runtime secrets are encrypted with AES-256-GCM at rest and injected strictly into ephemeral microVM memory—never persisted into container layers.</p>
+            <div class="code-box">
+              <span class="code-label">Set Runtime Secret</span>
+              <div class="code-row">
+                <code class="mono-num">loruki secrets set DATABASE_URL="postgres://..."</code>
+                <button type="button" class="copy-code" data-copy='loruki secrets set DATABASE_URL="postgres://..."'>Copy</button>
+              </div>
+            </div>
+          </section>
+          <p id="docsEmptyState" class="empty-msg" hidden>No documentation sections match your filter. Clear the search box to view all guides.</p>
+        </article>
+      </div>
     </section>
+  </main>
 
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <a href="index.html" class="brand light">Loruki<strong>Cloud</strong></a>
+        <p>Global edge deployment infrastructure &copy; <span id="year">2026</span></p>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Platform</a>
+        <a href="features.html">Calculator</a>
+        <a href="docs.html">API Sandbox</a>
+      </div>
+    </div>
+  </footer>
 
-
-    <!-- Footer -->
-    <footer class="footer bg-dark py-5">
-        <div class="container grid grid-3">
-            <div>
-                <h1>Loruki
-                </h1>
-                <p>Copyright &copy; 2020</p>
-            </div>
-            <nav>
-                <ul>
-                    <li><a href="index.html">Home</a></li>
-                    <li><a href="features.html">Features</a></li>
-                    <li><a href="docs.html">Docs</a></li>
-                </ul>
-            </nav>
-            <div class="social">
-                <a href="#"><i class="fab fa-github fa-2x"></i></a>
-                <a href="#"><i class="fab fa-facebook fa-2x"></i></a>
-                <a href="#"><i class="fab fa-instagram fa-2x"></i></a>
-                <a href="#"><i class="fab fa-twitter fa-2x"></i></a>
-            </div>
+  <!-- Stage 4: Deploy Wizard Modal -->
+  <div class="modal-backdrop" id="deployModal" role="dialog" aria-modal="true" aria-labelledby="deployModalTitle" hidden>
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <p class="kicker dark">Stage 4 · Production Rollout</p>
+          <h2 id="deployModalTitle">Deploy New Edge Service</h2>
         </div>
-    </footer>
+        <button type="button" class="icon-close" data-close-deploy aria-label="Close deploy wizard">&times;</button>
+      </div>
+      <div class="wizard-steps">
+        <span class="w-step active" data-step-ind="1">1. Repository</span>
+        <span class="w-step" data-step-ind="2">2. Region &amp; Sizing</span>
+        <span class="w-step" data-step-ind="3">3. Live Rollout</span>
+      </div>
+      <form id="deployWizardForm" novalidate>
+        <div class="w-panel active" data-step-panel="1">
+          <div class="field"><label for="wizServiceName">Service Name</label><input type="text" id="wizServiceName" placeholder="sdk-gateway-edge" required></div>
+          <div class="field"><label for="wizRepoUrl">Git Repository</label><input type="text" id="wizRepoUrl" value="github.com/loruki-demo/edge-api" required></div>
+          <div class="field"><label for="wizRuntime">Runtime Buildpack</label>
+            <select id="wizRuntime">
+              <option value="Node.js 22">Node.js 22</option>
+              <option value="Python 3.13">Python 3.13</option>
+              <option value="Go 1.24">Go 1.24</option>
+              <option value="Rust 1.84">Rust 1.84</option>
+              <option value=".NET 9">.NET 9</option>
+            </select>
+          </div>
+          <div class="modal-foot">
+            <button type="button" class="btn btn-outline" data-close-deploy>Cancel</button>
+            <button type="button" class="btn btn-primary" data-wiz-next="2">Next: Region &amp; Sizing →</button>
+          </div>
+        </div>
+        <div class="w-panel" data-step-panel="2">
+          <div class="field"><label for="wizRegion">Primary Edge Region</label>
+            <select id="wizRegion">
+              <option value="us-east-iad">us-east-iad · Virginia</option>
+              <option value="eu-central-fra">eu-central-fra · Frankfurt</option>
+              <option value="ap-south-bom">ap-south-bom · Mumbai</option>
+              <option value="ap-northeast-nrt">ap-northeast-nrt · Tokyo</option>
+              <option value="sa-east-gru">sa-east-gru · Sao Paulo</option>
+            </select>
+          </div>
+          <div class="wiz-spec-box">
+            <div class="wiz-spec-row"><span>Allocated Compute</span><strong id="wizSpecCompute" class="mono-num">8 vCPU · 16 GB RAM</strong></div>
+            <div class="wiz-spec-row"><span>Included Bandwidth</span><strong id="wizSpecBw" class="mono-num">2 TB / mo</strong></div>
+            <div class="wiz-spec-row"><span>Recommended Tier</span><strong id="wizSpecTier" class="mono-num">Pro Cluster</strong></div>
+          </div>
+          <div class="modal-foot">
+            <button type="button" class="btn btn-outline" data-wiz-prev="1">← Back</button>
+            <button type="submit" class="btn btn-primary">Start Production Rollout</button>
+          </div>
+        </div>
+        <div class="w-panel" data-step-panel="3">
+          <pre class="terminal-output mono-num wiz-log" id="wizDeployLog"></pre>
+          <div class="modal-foot">
+            <button type="button" class="btn btn-primary full" id="wizDoneBtn" disabled>Finalizing Cutover…</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="js/main.js"></script>
 </body>
 </html>

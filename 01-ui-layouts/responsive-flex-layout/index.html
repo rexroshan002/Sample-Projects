@@ -1,162 +1,325 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="css/utilities.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
-    <title>Loruki | Cloud Hosting for Everyone</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Loruki Cloud — Edge Deployment Platform</title>
+  <!-- SEO:START -->
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="Rex Roshan" />
+  <meta name="description" content="4-stage cloud platform with streaming CLI simulator, vCPU/RAM resource calculator, runnable SDK sandbox, and Deploy Wizard. Built with semantic HTML, CSS, and J" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23111111'/%3E%3Crect x='14' y='16' width='16' height='14' rx='3' fill='%23FDFDFD'/%3E%3Crect x='34' y='16' width='16' height='14' rx='3' fill='%232563EB'/%3E%3Crect x='14' y='34' width='36' height='14' rx='3' fill='%23FDFDFD' opacity='0.88'/%3E%3C/svg%3E" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Frontend Practice Library" />
+  <meta property="og:title" content="Loruki Cloud — Edge Deployment Platform" />
+  <meta property="og:description" content="4-stage cloud platform with streaming CLI simulator, vCPU/RAM resource calculator, runnable SDK sandbox, and Deploy Wizard. Built with semantic HTML, CSS, and J" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Loruki Cloud — Edge Deployment Platform" />
+  <meta name="twitter:description" content="4-stage cloud platform with streaming CLI simulator, vCPU/RAM resource calculator, runnable SDK sandbox, and Deploy Wizard. Built with semantic HTML, CSS, and J" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Loruki Cloud — Edge Deployment Platform",
+    "description": "4-stage cloud platform with streaming CLI simulator, vCPU/RAM resource calculator, runnable SDK sandbox, and Deploy Wizard. Built with semantic HTML, CSS, and J",
+    "author": {
+      "@type": "Person",
+      "name": "Rex Roshan",
+      "url": "https://github.com/rexroshan002"
+    },
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "Frontend Practice Library"
+    },
+    "applicationCategory": "DesignApplication",
+    "operatingSystem": "All",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+  <!-- SEO:END -->
+  <link rel="icon" href="img/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
-    <!-- Navbar -->
-    <div class="navbar">
-        <div class="container flex">
-            <h1 class="logo">Loruki</h1>
-            <nav>
-                <ul>
-                    <li><a href="index.html">Home</a></li>
-                    <li><a href="features.html">Features</a></li>
-                    <li><a href="docs.html">Docs</a></li>
-                </ul>
-            </nav>
-        </div>
+<body data-page="overview">
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">Loruki<strong>Cloud</strong></a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="index.html" class="active">Platform</a>
+        <a href="features.html">Calculator</a>
+        <a href="docs.html">API Sandbox</a>
+        <a href="#terminal">CLI Studio</a>
+      </nav>
+      <div class="nav-actions">
+        <button type="button" class="btn btn-primary btn-sm" data-open-deploy>Deploy Service</button>
+      </div>
     </div>
-    <!-- Showcase -->
-    <section class="showcase">
-        <div class="container grid">
-            <div class="showcase-text">
-                <h1>Easier Deployment</h1>
-                <p>Lorem ipsum dolor, sit amet consectetur adipisicing elit. Deleniti provident ducimus debitis mollitia adipisci dolorem.</p>
-                <a href="features.html" class="btn btn-outline">Read More</a>
-            </div>
-            <div class="showcase-form card">
-                <h2>Request a Demo</h2>
-                <form netlify-honeypot="bot-field" name="contact" method="POST" data-netlify="true">
-                    <input type="hidden" name="form-name" value="contact">
-                    <p class="hidden">
-                        <label>
-                          Don't fill this out if you're human: <input name="bot-field" />
-                        </label>
-                      </p>
-                    <div class="form-control">
-                        <input type="text" name="name" placeholder="Name" required>
-                    </div>
-                    <div class="form-control">
-                        <input type="text" name="company" placeholder="Company Name" required>
-                    </div>
-                    <div class="form-control">
-                        <input type="email" name="name" placeholder="Email" required>
-                    </div>
-                    <input type="submit" value="Send" class="btn btn-primary">
-                </form>
-            </div>
-        </div>
-    </section>
-    <!-- Stats -->
-    <section class="stats">
-        <div class="container">
-            <h3 class="stats-heading text-center my-1">
-                Welcome to the best platform for building applications of all types with modern architecture and scaling
-            </h3>
+  </header>
 
-            <div class="grid grid-3 text-center my-4">
-                <div>
-                    <i class="fa-solid fa-server fa-3x"></i>
-                    <h3>10, 349, 405</h3>
-                    <p class="text-secondary">Deployments</p>
-                </div>
-                <div>
-                    <i class="fa-solid fa-upload fa-3x"></i>
-                    <h3>987 TB</h3>
-                    <p class="text-secondary">Published</p>
-                </div>
-                <div>
-                    <i class="fa-solid fa-project-diagram fa-3x"></i>
-                    <h3>2,343,265</h3>
-                    <p class="text-secondary">Projects</p>
-                </div>
-            </div>
+  <!-- Persistent Active Deployments Bar (Stage 4 live state across all pages) -->
+  <section class="deploy-bar" aria-label="Active deployments">
+    <div class="container deploy-bar-inner">
+      <div class="deploy-bar-meta">
+        <span class="deploy-bar-title">Active Services</span>
+        <span class="sep" aria-hidden="true">/</span>
+        <span id="activeServicesSummary" class="mono-num">Loading workspace…</span>
+      </div>
+      <div class="deploy-bar-controls">
+        <div id="activeServicesList" class="deploy-list"></div>
+        <button type="button" id="sfxToggleBtn" class="btn-subtle" aria-pressed="true" title="Toggle interface sound (M)">Sound: On</button>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <!-- Hero + Validated Sandbox Provisioner -->
+    <section class="hero" id="demo">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="kicker">Stage 1 of 4 · Overview &amp; Live Infrastructure</p>
+          <h1>Deploy global edge services from one command.</h1>
+          <p class="hero-sub">Ship Node, Go, Python, and Rust workloads across 34 edge regions with atomic rollouts, real-time log streaming, and predictable microVM billing.</p>
+          <div class="hero-actions">
+            <button type="button" class="btn btn-light" data-open-deploy>Launch Deploy Wizard</button>
+            <a href="features.html" class="btn btn-outline-light">Size Cluster &amp; Pricing →</a>
+          </div>
+          <div class="hero-meta">
+            <span>Selected Edge: <strong id="heroSelectedRegion" class="mono-num">us-east-iad</strong></span>
+            <span aria-hidden="true">·</span>
+            <span>Estimated Plan: <strong id="heroSavedPlan" class="mono-num">Pro Cluster</strong></span>
+          </div>
         </div>
-    </section>
-    <!-- CLI -->
-    <section class="cli">
-        <div class="container grid">
-            <img src="img/cli.png" alt="">
-            <div class="card">
-                <h3>Easy to Use, cross platform CLI</h3>
+
+        <div class="demo-card">
+          <h2>Provision Sandbox Cluster</h2>
+          <p>Spin up an isolated staging namespace with 100 GB global egress included.</p>
+          <form id="demoForm" novalidate>
+            <div class="field">
+              <label for="demoName">Full Name</label>
+              <input type="text" id="demoName" placeholder="Aarav Mehta" required>
             </div>
-            <div class="card">
-                <h3>Deploy in seconds</h3>
+            <div class="field">
+              <label for="demoCompany">Engineering Team</label>
+              <input type="text" id="demoCompany" placeholder="Vanguard Systems" required>
             </div>
+            <div class="field">
+              <label for="demoEmail">Work Email</label>
+              <input type="email" id="demoEmail" placeholder="aarav@vanguard.dev" required>
+            </div>
+            <button type="submit" class="btn btn-primary full">Create Sandbox Namespace</button>
+            <p id="demoFeedback" class="form-feedback" aria-live="polite"></p>
+          </form>
         </div>
+      </div>
     </section>
-    <!-- Clouds -->
-    <section class="cloud bg-primary my-2 py-2">
-        <div class="container grid">
-            <div class="text-center">
-                <h2 class="lg">Extreme Cloud Hosting</h2>
-                <p class="lead my-1">Cloud Hosting like you've never seen. Fast, efficient and scalable</p>
-                <a href="features.html" class="btn btn-dark">Read More</a>
-            </div>
-            <img src="img/cloud.png" alt="">
+
+    <!-- Platform Proof Metrics -->
+    <section class="section">
+      <div class="container">
+        <div class="stats-grid">
+          <div class="stat-card">
+            <span class="stat-num mono-num">12.4M+</span>
+            <span class="stat-label">Production rollouts in 2026</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-num mono-num">99.99%</span>
+            <span class="stat-label">Verified global edge uptime</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-num mono-num">2.1s</span>
+            <span class="stat-label">Median atomic cutover time</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-num mono-num">34</span>
+            <span class="stat-label">Anycast compute edge POPs</span>
+          </div>
         </div>
+      </div>
     </section>
-    <!-- Languages -->
-    <section class="languages">
-        <h2 class="md text-center my-2">Supported Languages</h2>
-        <div class="container flex">
-            <div class="card">
-                <h4>Node.js</h4>
-                <img src="img/logo/node.png" alt="">
-            </div>
-            <div class="card">
-                <h4>Python</h4>
-                <img src="img/logo/python.png" alt="">
-            </div>
-            <div class="card">
-                <h4>C#</h4>
-                <img src="img/logo/csharp.png" alt="">
-            </div>
-            <div class="card">
-                <h4>Ruby</h4>
-                <img src="img/logo/ruby.png" alt="">
-            </div>
-            <div class="card">
-                <h4>PHP</h4>
-                <img src="img/logo/php.png" alt="">
-            </div>
-            <div class="card">
-                <h4>Scala</h4>
-                <img src="img/logo/scala.png" alt="">
-            </div>
-            <div class="card">
-                <h4>Clojure</h4>
-                <img src="img/logo/clojure.png" alt="">
-            </div>
-        </div>
-    </section>
-    <!-- Footer -->
-    <footer class="footer bg-dark py-5">
-        <div class="container grid grid-3">
+
+    <!-- Interactive Live CLI Simulator + 5-Region Latency Benchmark -->
+    <section class="section section-alt" id="terminal">
+      <div class="container tools-grid">
+        <!-- Live CLI Simulator -->
+        <div class="tool-panel">
+          <div class="tool-head">
             <div>
-                <h1>Loruki</h1>
-                <p>Copyright &copy; 2024</p>
+              <p class="kicker dark">Streaming Build Logs</p>
+              <h2>Live CLI Simulator</h2>
             </div>
-            <nav>
-                <ul> <li><a href="index.html">Home</a></li>
-                <li><a href="features.html">Features</a></li>
-                <li><a href="docs.html">Docs</a></li>
-            </ul>
-            </nav>
-            <div class="social">
-                <a href="#"><i class="fa-brands fa-x-twitter"></i></a>
-                <a href="#"><i class="fa-brands fa-github"></i></a>
-                <a href="#"><i class="fa-brands fa-square-facebook"></i></a>
-                <a href="#"><i class="fa-brands fa-instagram"></i></a>
+            <div class="head-btns">
+              <button type="button" id="copyCmdBtn" class="btn-mini">Copy Command</button>
+              <button type="button" id="replayCmdBtn" class="btn-mini primary">Replay Stream</button>
             </div>
+          </div>
+          <div class="cmd-chips" role="tablist" aria-label="Preset CLI commands">
+            <button type="button" class="cmd-chip active" role="tab" aria-selected="true" data-cmd="init">loruki init</button>
+            <button type="button" class="cmd-chip" role="tab" aria-selected="false" data-cmd="deploy">loruki deploy --prod</button>
+            <button type="button" class="cmd-chip" role="tab" aria-selected="false" data-cmd="scale">loruki scale 4</button>
+            <button type="button" class="cmd-chip" role="tab" aria-selected="false" data-cmd="logs">loruki logs --tail</button>
+          </div>
+          <div class="terminal-window" role="region" aria-label="Simulated terminal output">
+            <div class="terminal-bar">
+              <span class="t-title mono-num">zsh — loruki-cli</span>
+              <span id="terminalState" class="t-state mono-num">Streaming</span>
+            </div>
+            <pre class="terminal-output mono-num" id="terminalOutput"></pre>
+          </div>
         </div>
-        <script src="js/main.js"></script>
-    </footer>
+
+        <!-- 5-Region Latency Tester -->
+        <div class="tool-panel">
+          <div class="tool-head">
+            <div>
+              <p class="kicker dark">Anycast Routing</p>
+              <h2>5-Region Latency Tester</h2>
+            </div>
+            <button type="button" id="runPingBtn" class="btn-mini primary">Run Benchmark</button>
+          </div>
+          <p class="tool-desc">Click any region below to pin it as your preferred deployment zone across the Resource Calculator and Deploy Wizard.</p>
+          <div class="latency-list" id="latencyList" role="radiogroup" aria-label="Select preferred edge region"></div>
+          <div class="latency-foot">
+            <span id="fastestRegion">Lowest latency: <strong class="mono-num">Measuring…</strong></span>
+            <a href="features.html" class="inline-link">Continue to Stage 2: Calculator →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cloud Scale Banner -->
+    <section class="cloud-banner">
+      <div class="container cloud-grid">
+        <div>
+          <p class="kicker">Multi-Stage Workflow</p>
+          <h2>From capacity sizing to live API testing.</h2>
+          <p>Your preferred edge region carries automatically into the resource calculator, SDK sandbox, and multi-step deployment wizard.</p>
+          <div class="hero-actions">
+            <a href="features.html" class="btn btn-light">Stage 2: Architecture Calculator</a>
+            <a href="docs.html" class="btn btn-outline-light">Stage 3: API Sandbox</a>
+          </div>
+        </div>
+        <img src="img/cloud.png" alt="Loruki distributed cloud topology illustration" class="cloud-art">
+      </div>
+    </section>
+
+    <!-- Supported Runtimes -->
+    <section class="section">
+      <div class="container">
+        <div class="center-head">
+          <p class="kicker dark">Polyglot Buildpacks</p>
+          <h2>Native Runtime Support</h2>
+        </div>
+        <div class="lang-grid">
+          <button type="button" class="lang-card" data-quick-runtime="Node.js 22"><img src="img/logo/node.png" alt="Node.js"><span>Node.js 22</span></button>
+          <button type="button" class="lang-card" data-quick-runtime="Python 3.13"><img src="img/logo/python.png" alt="Python"><span>Python 3.13</span></button>
+          <button type="button" class="lang-card" data-quick-runtime="Go 1.24"><img src="img/logo/go.png" alt="Go"><span>Go 1.24</span></button>
+          <button type="button" class="lang-card" data-quick-runtime=".NET 9"><img src="img/logo/csharp.png" alt="C#"><span>.NET 9</span></button>
+          <button type="button" class="lang-card" data-quick-runtime="Ruby 3.4"><img src="img/logo/ruby.png" alt="Ruby"><span>Ruby 3.4</span></button>
+          <button type="button" class="lang-card" data-quick-runtime="PHP 8.4"><img src="img/logo/php.png" alt="PHP"><span>PHP 8.4</span></button>
+          <button type="button" class="lang-card" data-quick-runtime="Scala 3"><img src="img/logo/scala.png" alt="Scala"><span>Scala 3</span></button>
+          <button type="button" class="lang-card" data-quick-runtime="Clojure"><img src="img/logo/clojure.png" alt="Clojure"><span>Clojure</span></button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <a href="index.html" class="brand light">Loruki<strong>Cloud</strong></a>
+        <p>Global edge deployment infrastructure &copy; <span id="year">2026</span></p>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Platform</a>
+        <a href="features.html">Calculator</a>
+        <a href="docs.html">API Sandbox</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Stage 4: Multi-Step Deploy Wizard Modal -->
+  <div class="modal-backdrop" id="deployModal" role="dialog" aria-modal="true" aria-labelledby="deployModalTitle" hidden>
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <p class="kicker dark">Stage 4 · Production Rollout</p>
+          <h2 id="deployModalTitle">Deploy New Edge Service</h2>
+        </div>
+        <button type="button" class="icon-close" data-close-deploy aria-label="Close deploy wizard">&times;</button>
+      </div>
+
+      <div class="wizard-steps" aria-label="Deployment progress">
+        <span class="w-step active" data-step-ind="1">1. Repository</span>
+        <span class="w-step" data-step-ind="2">2. Region &amp; Sizing</span>
+        <span class="w-step" data-step-ind="3">3. Live Rollout</span>
+      </div>
+
+      <form id="deployWizardForm" novalidate>
+        <div class="w-panel active" data-step-panel="1">
+          <div class="field">
+            <label for="wizServiceName">Service Name</label>
+            <input type="text" id="wizServiceName" placeholder="payments-edge-api" required>
+          </div>
+          <div class="field">
+            <label for="wizRepoUrl">Git Repository</label>
+            <input type="text" id="wizRepoUrl" value="github.com/loruki-demo/edge-api" required>
+          </div>
+          <div class="field">
+            <label for="wizRuntime">Runtime Buildpack</label>
+            <select id="wizRuntime">
+              <option value="Node.js 22">Node.js 22</option>
+              <option value="Python 3.13">Python 3.13</option>
+              <option value="Go 1.24">Go 1.24</option>
+              <option value="Rust 1.84">Rust 1.84</option>
+              <option value=".NET 9">.NET 9</option>
+            </select>
+          </div>
+          <div class="modal-foot">
+            <button type="button" class="btn btn-outline" data-close-deploy>Cancel</button>
+            <button type="button" class="btn btn-primary" data-wiz-next="2">Next: Region &amp; Sizing →</button>
+          </div>
+        </div>
+
+        <div class="w-panel" data-step-panel="2">
+          <div class="field">
+            <label for="wizRegion">Primary Edge Region</label>
+            <select id="wizRegion">
+              <option value="us-east-iad">us-east-iad · Virginia</option>
+              <option value="eu-central-fra">eu-central-fra · Frankfurt</option>
+              <option value="ap-south-bom">ap-south-bom · Mumbai</option>
+              <option value="ap-northeast-nrt">ap-northeast-nrt · Tokyo</option>
+              <option value="sa-east-gru">sa-east-gru · Sao Paulo</option>
+            </select>
+          </div>
+          <div class="wiz-spec-box">
+            <div class="wiz-spec-row"><span>Allocated Compute</span><strong id="wizSpecCompute" class="mono-num">8 vCPU · 16 GB RAM</strong></div>
+            <div class="wiz-spec-row"><span>Included Bandwidth</span><strong id="wizSpecBw" class="mono-num">2 TB / mo</strong></div>
+            <div class="wiz-spec-row"><span>Recommended Tier</span><strong id="wizSpecTier" class="mono-num">Pro Cluster ($49/mo)</strong></div>
+          </div>
+          <div class="modal-foot">
+            <button type="button" class="btn btn-outline" data-wiz-prev="1">← Back</button>
+            <button type="submit" class="btn btn-primary">Start Production Rollout</button>
+          </div>
+        </div>
+
+        <div class="w-panel" data-step-panel="3">
+          <pre class="terminal-output mono-num wiz-log" id="wizDeployLog"></pre>
+          <div class="modal-foot">
+            <button type="button" class="btn btn-primary full" id="wizDoneBtn" disabled>Finalizing Cutover…</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="js/main.js"></script>
 </body>
 </html>

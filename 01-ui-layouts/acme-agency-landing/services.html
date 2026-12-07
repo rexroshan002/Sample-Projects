@@ -3,96 +3,143 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Acme Studio's core expertise — bespoke digital platforms, scalable architecture, and enterprise-grade hosting.">
-  <title>Acme Studio | Expertise</title>
-  <link rel="stylesheet" href="./css/style.css">
-  <script src="./js/main.js" defer></script>
+  <title>Scope &amp; Retainer Estimator — Acme Digital Studio</title>
+  <!-- SEO:START -->
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="Rex Roshan" />
+  <meta name="description" content="3-page digital agency workflow linking filterable case studies to an interactive Scope Estimator and live SOW Proposal Generator. Built with semantic HTML, CSS," />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23111111'/%3E%3Crect x='14' y='16' width='16' height='14' rx='3' fill='%23FDFDFD'/%3E%3Crect x='34' y='16' width='16' height='14' rx='3' fill='%232563EB'/%3E%3Crect x='14' y='34' width='36' height='14' rx='3' fill='%23FDFDFD' opacity='0.88'/%3E%3C/svg%3E" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Frontend Practice Library" />
+  <meta property="og:title" content="Scope &amp;amp; Retainer Estimator — Acme Digital Studio" />
+  <meta property="og:description" content="3-page digital agency workflow linking filterable case studies to an interactive Scope Estimator and live SOW Proposal Generator. Built with semantic HTML, CSS," />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Scope &amp;amp; Retainer Estimator — Acme Digital Studio" />
+  <meta name="twitter:description" content="3-page digital agency workflow linking filterable case studies to an interactive Scope Estimator and live SOW Proposal Generator. Built with semantic HTML, CSS," />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Scope &amp; Retainer Estimator — Acme Digital Studio",
+    "description": "3-page digital agency workflow linking filterable case studies to an interactive Scope Estimator and live SOW Proposal Generator. Built with semantic HTML, CSS,",
+    "author": {
+      "@type": "Person",
+      "name": "Rex Roshan",
+      "url": "https://github.com/rexroshan002"
+    },
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "Frontend Practice Library"
+    },
+    "applicationCategory": "DesignApplication",
+    "operatingSystem": "All",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+  <!-- SEO:END -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
-
-  <header id="site-header">
-    <div class="container">
-      <div id="branding">
-        <a href="index.html" aria-label="Acme Studio Home">
-          <h1><span class="highlight">Acme</span>&thinsp;Studio</h1>
-        </a>
-      </div>
-      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="main-nav">
-        <span></span><span></span><span></span>
-      </button>
-      <nav id="main-nav" aria-label="Main Navigation">
-        <ul>
-          <li><a href="index.html">Home</a></li>
-          <li><a href="about.html">Our Vision</a></li>
-          <li class="current"><a href="services.html" aria-current="page">Expertise</a></li>
-        </ul>
+<body data-page="services">
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="index.html" class="brand">Acme <span>Digital</span></a>
+      <nav class="nav-links" aria-label="Studio pages">
+        <a href="index.html">Case Studies</a>
+        <a href="services.html" class="active">Scope Estimator</a>
+        <a href="about.html">Team &amp; Proposal</a>
       </nav>
+      <div class="topbar-cta">
+        <a href="about.html#proposal" class="btn btn-primary btn-sm">Generate Proposal</a>
+      </div>
     </div>
   </header>
 
+  <section class="scope-ribbon" aria-label="Saved scope summary">
+    <div class="container ribbon-inner">
+      <span id="savedScopeBar" class="mono-num">Saved Estimate: Loading…</span>
+      <div class="ribbon-actions">
+        <a href="about.html#proposal" class="ribbon-link">Carry into Stage 3 Proposal →</a>
+        <button type="button" id="sfxToggleBtn" class="btn-subtle" aria-pressed="true">SFX: On</button>
+      </div>
+    </div>
+  </section>
+
   <main>
-    <header class="page-hero" style="background: linear-gradient(to bottom, rgba(10,12,15,0.8), var(--c-bg)), url('./images/4.jpg') center/cover;">
-      <div class="container reveal">
-        <div class="section-label"><span>Capabilities</span></div>
-        <h1 class="page-hero-title">Our Expertise</h1>
-        <p class="page-hero-subtitle">Engineering high-conversion digital experiences with transparent pricing and uncompromising quality.</p>
-      </div>
-    </header>
-
-    <section id="main-content" aria-labelledby="services-title">
+    <section class="section">
       <div class="container">
-        <div id="main-col" class="reveal reveal-delay-1">
-          <h2 id="services-title" class="page-title">What We Do</h2>
-          <div class="page-title-bar" aria-hidden="true"></div>
-          
-          <ul id="services-list">
-            <li class="service-card">
-              <h3>Bespoke Digital Platforms</h3>
-              <p>From initial concept to deployment, we design and architect fully custom web applications tailored to your exact brand specifications. Every build is mobile-optimized, performance-driven, and structured with clean, semantic markup that algorithms prioritize.</p>
-              <p class="pricing">Engagements from: $5,500</p>
-            </li>
-            
-            <li class="service-card">
-              <h3>Ecosystem Maintenance & Scaling</h3>
-              <p>Your digital presence requires continuous optimization. We provide comprehensive security monitoring, routine dependency updates, performance auditing, and priority technical support to keep your platform operating flawlessly.</p>
-              <p class="pricing">Retainers from: $750 / month</p>
-            </li>
-            
-            <li class="service-card">
-              <h3>Enterprise-Grade Hosting</h3>
-              <p>Deploy your assets on our ultra-fast, decentralized server infrastructure. We ensure 99.99% uptime, global CDN distribution, and automated daily backups for ultimate peace of mind.</p>
-              <p class="pricing">Infrastructure from: $50 / month</p>
-            </li>
-          </ul>
+        <p class="kicker">Stage 2 of 3 · Interactive Scope &amp; Retainer Estimator</p>
+        <h1 class="page-h1">Configure deliverables, urgency, and squad size.</h1>
+        <p class="hero-sub">Every adjustment updates your estimated investment and sprint schedule in real time, then carries automatically into your Stage 3 proposal intake.</p>
+
+        <div class="est-grid">
+          <div class="est-form-panel">
+            <div class="est-block">
+              <h2>1. Core Deliverables</h2>
+              <div class="check-grid" id="deliverablesGrid">
+                <label class="check-card"><input type="checkbox" value="design-system" data-cost="12000" data-weeks="3" checked><div><strong>Design System &amp; Tokens</strong><span class="mono-num">$12,000 · 3 wks</span></div></label>
+                <label class="check-card"><input type="checkbox" value="web-app" data-cost="18000" data-weeks="5" checked><div><strong>Full-Stack Web Platform</strong><span class="mono-num">$18,000 · 5 wks</span></div></label>
+                <label class="check-card"><input type="checkbox" value="commerce" data-cost="14000" data-weeks="4"><div><strong>Headless Commerce Engine</strong><span class="mono-num">$14,000 · 4 wks</span></div></label>
+                <label class="check-card"><input type="checkbox" value="perf-audit" data-cost="6500" data-weeks="2"><div><strong>Core Web Vitals &amp; A11y Audit</strong><span class="mono-num">$6,500 · 2 wks</span></div></label>
+                <label class="check-card"><input type="checkbox" value="brand-motion" data-cost="8500" data-weeks="2"><div><strong>Brand Identity &amp; Motion Kit</strong><span class="mono-num">$8,500 · 2 wks</span></div></label>
+                <label class="check-card"><input type="checkbox" value="retainer" data-cost="9000" data-weeks="4"><div><strong>Monthly Evolution Retainer</strong><span class="mono-num">$9,000/mo · Ongoing</span></div></label>
+              </div>
+            </div>
+
+            <div class="est-block">
+              <h2>2. Timeline Urgency</h2>
+              <div class="seg-bar" role="radiogroup" aria-label="Timeline urgency">
+                <button type="button" class="seg-btn active" data-urgency="standard">Standard (1.0×)</button>
+                <button type="button" class="seg-btn" data-urgency="accelerated">Accelerated (+20%)</button>
+                <button type="button" class="seg-btn" data-urgency="rush">Priority Rush (+35%)</button>
+              </div>
+            </div>
+
+            <div class="est-block">
+              <div class="slider-head">
+                <h2>3. Dedicated Squad Size</h2>
+                <strong id="teamSizeReadout" class="mono-num">3 Specialists</strong>
+              </div>
+              <input type="range" id="teamSizeSlider" min="2" max="8" value="3">
+              <p class="hint-text">Larger squads compress calendar duration while scaling senior velocity.</p>
+            </div>
+          </div>
+
+          <aside class="est-summary">
+            <p class="kicker">Live Engagement Projection</p>
+            <div id="estBudget" class="price-big mono-num">$30,000</div>
+            <p id="estTimeline" class="mono-num est-meta">8 weeks · 4 two-week sprints · 3 specialists</p>
+
+            <div class="sprint-roadmap" id="sprintRoadmap"></div>
+
+            <div class="summary-actions">
+              <a href="about.html#proposal" class="btn btn-primary full">Carry Estimate to Stage 3 Proposal →</a>
+              <button type="button" id="resetEstBtn" class="btn btn-outline full">Reset Default Scope</button>
+            </div>
+          </aside>
         </div>
-      </div>
-    </section>
-
-    <section id="newsletter" aria-labelledby="newsletter-title" class="reveal">
-      <div class="container">
-        <h2 id="newsletter-title">Join our inner circle</h2>
-        <form class="newsletter-form" action="/subscribe" method="POST">
-          <label for="email-services" class="sr-only">Email Address</label>
-          <input type="email" id="email-services" placeholder="Enter your email address" name="email" required>
-          <button type="submit" class="btn btn-primary">Subscribe</button>
-        </form>
       </div>
     </section>
   </main>
 
- <footer id="site-footer">
-    <div class="container" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;">
-      <p style="margin: 0;">&copy; 2026 Acme Studio. Built by Rex Roshan.</p>
-      
-      <div class="social-links">
-        <a href="https://github.com/rexroshan002" target="_blank" rel="noopener noreferrer" aria-label="Visit Rex Roshan's GitHub Profile" style="color: var(--c-muted); transition: color 0.3s var(--easing); display: flex;">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
-          </svg>
-        </a>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Acme Digital Studio &copy; 2026</span>
+      <div class="footer-links">
+        <a href="index.html">Case Studies</a>
+        <a href="services.html">Scope Estimator</a>
+        <a href="about.html">Team &amp; Proposal</a>
       </div>
     </div>
   </footer>
 
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="js/main.js"></script>
 </body>
 </html>

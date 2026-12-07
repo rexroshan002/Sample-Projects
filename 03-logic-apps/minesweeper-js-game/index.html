@@ -1,29 +1,159 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Minesweeper Elite</title>
-    <link rel="stylesheet" href="./css/style.css">
-    <script src="./js/main.js" defer></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Minesweeper Pro — Deterministic Seeds, Tactical Scanner &amp; 3BV Vault</title>
+  <!-- SEO:START -->
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="Rex Roshan" />
+  <meta name="description" content="3-stage tactical puzzle with Custom grid + Mulberry32 deterministic seeds, ripple reveal, Canvas blast particles, 3-hint Scanner, and 3BV stats. Built with sema" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23111111'/%3E%3Crect x='14' y='16' width='16' height='14' rx='3' fill='%23FDFDFD'/%3E%3Crect x='34' y='16' width='16' height='14' rx='3' fill='%232563EB'/%3E%3Crect x='14' y='34' width='36' height='14' rx='3' fill='%23FDFDFD' opacity='0.88'/%3E%3C/svg%3E" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Frontend Practice Library" />
+  <meta property="og:title" content="Minesweeper Pro — Deterministic Seeds, Tactical Scanner &amp;amp; 3BV Vault" />
+  <meta property="og:description" content="3-stage tactical puzzle with Custom grid + Mulberry32 deterministic seeds, ripple reveal, Canvas blast particles, 3-hint Scanner, and 3BV stats. Built with sema" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Minesweeper Pro — Deterministic Seeds, Tactical Scanner &amp;amp; 3BV Vault" />
+  <meta name="twitter:description" content="3-stage tactical puzzle with Custom grid + Mulberry32 deterministic seeds, ripple reveal, Canvas blast particles, 3-hint Scanner, and 3BV stats. Built with sema" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "VideoGame",
+    "name": "Minesweeper Pro — Deterministic Seeds, Tactical Scanner &amp; 3BV Vault",
+    "description": "3-stage tactical puzzle with Custom grid + Mulberry32 deterministic seeds, ripple reveal, Canvas blast particles, 3-hint Scanner, and 3BV stats. Built with sema",
+    "author": {
+      "@type": "Person",
+      "name": "Rex Roshan",
+      "url": "https://github.com/rexroshan002"
+    },
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "Frontend Practice Library"
+    },
+    "genre": "Puzzle / Arcade",
+    "playMode": "SinglePlayer",
+    "applicationCategory": "Game"
+  }
+  </script>
+  <!-- SEO:END -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    <main class="game-container">
-        <header>
-            <h1>MINESWEEPER</h1>
-            <div class="stats">
-                <span>Flags left: <span id="flags-left">0</span></span>
-                <span id="result">Ready</span>
-            </div>
-        </header>
+  <canvas id="fxCanvas" class="fx-canvas" aria-hidden="true"></canvas>
 
-        <section class="grid-container">
-            <div class="grid"></div>
-        </section>
+  <header class="app-header">
+    <div class="container header-row">
+      <div class="brand">
+        <span class="mine-pip" aria-hidden="true"></span>
+        <span>Minesweeper Pro</span>
+      </div>
 
-        <footer>
-            <button id="reset-btn">New Game</button>
-        </footer>
-    </main>
+      <div class="seed-bar mono">
+        <label for="seedInput" class="sr-only">Deterministic Seed</label>
+        <input type="text" id="seedInput" placeholder="SEED-2026" aria-label="Board Seed">
+        <button type="button" class="btn-chip" id="applySeedBtn">Load Seed</button>
+        <button type="button" class="btn-chip" id="copySeedBtn" title="Copy replay URL">Share Link</button>
+      </div>
+
+      <div class="header-tools">
+        <button type="button" class="btn-chip" id="vaultBtn" title="Open Records & 3BV Telemetry (V)">Vault &amp; 3BV</button>
+        <button type="button" class="btn-chip" id="sfxToggle" aria-pressed="false" title="Toggle Web Audio SFX (M)">SFX On</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container arena-wrap">
+    <!-- STAGE 1: BOARD & SEED CONFIGURATOR -->
+    <section class="config-bar" aria-label="Stage 1: Difficulty & Custom Grid Configurator">
+      <div class="diff-tabs" role="tablist" aria-label="Difficulty Preset">
+        <button type="button" class="diff-btn is-active" role="tab" aria-selected="true" data-diff="beginner">Beginner (9×9)</button>
+        <button type="button" class="diff-btn" role="tab" aria-selected="false" data-diff="intermediate">Intermediate (14×14)</button>
+        <button type="button" class="diff-btn" role="tab" aria-selected="false" data-diff="expert">Expert (18×14)</button>
+        <button type="button" class="diff-btn" role="tab" aria-selected="false" data-diff="custom">Custom</button>
+      </div>
+
+      <div class="custom-inputs mono" id="customInputs" hidden>
+        <label>Cols <input type="number" id="customCols" min="6" max="22" value="12"></label>
+        <label>Rows <input type="number" id="customRows" min="6" max="18" value="12"></label>
+        <label>Mines <input type="number" id="customMines" min="5" max="90" value="22"></label>
+        <button type="button" class="btn-accent sm" id="buildCustomBtn">Build Grid</button>
+      </div>
+
+      <div class="tactical-tools">
+        <button type="button" class="btn-chip" id="flagModeBtn" aria-pressed="false" title="Toggle Flag Mode (F)">Dig Mode</button>
+        <button type="button" class="btn-chip accent" id="scannerBtn" title="Use Tactical Hint Scanner (H)">
+          Scanner (<span id="hintsLeft" class="mono">3</span>)
+        </button>
+        <button type="button" class="btn-accent sm" id="newBoardBtn" title="New Random Seed Board (R)">New Board</button>
+      </div>
+    </section>
+
+    <!-- STAGE 2: TACTILE GRID ARENA -->
+    <section class="board-shell" id="boardShell" aria-label="Stage 2: Minesweeper Grid Arena">
+      <div class="hud-strip mono">
+        <div class="hud-cell">
+          <span>MINES LEFT</span>
+          <strong id="minesCounter">010</strong>
+        </div>
+        <div class="hud-status">
+          <span id="statusBadge" class="status-pill">SAFE FIRST CLICK READY</span>
+          <small id="activeSeedReadout">SEED: —</small>
+        </div>
+        <div class="hud-cell right">
+          <span>ELAPSED</span>
+          <strong id="timerDisplay">000.0s</strong>
+        </div>
+      </div>
+
+      <div class="grid-viewport">
+        <div class="mine-grid" id="mineGrid" role="grid" aria-label="Minesweeper Game Board"></div>
+      </div>
+
+      <div class="arena-footer mono">
+        <span>Left-Click: Reveal · Right-Click / [F]: Flag · Click Number: Chord Reveal · [H]: Scanner · [R]: Restart</span>
+        <span id="liveCps">Clicks: 0 · 0.00/s</span>
+      </div>
+    </section>
+  </main>
+
+  <!-- STAGE 3: REPLAY & RECORDS VAULT DRAWER -->
+  <div class="drawer-backdrop" id="vaultDrawer" role="dialog" aria-modal="true" aria-labelledby="vaultHeading" hidden>
+    <div class="drawer-panel">
+      <div class="drawer-head">
+        <div>
+          <span class="mono eyebrow">STAGE 03 · TELEMETRY &amp; RECORDS</span>
+          <h2 id="vaultHeading">Solve Analytics &amp; Vault</h2>
+        </div>
+        <button type="button" class="btn-chip" id="closeVaultBtn">Close</button>
+      </div>
+
+      <section class="vault-block">
+        <h3 class="mono">LAST COMPLETED RUN</h3>
+        <div class="telemetry-grid mono" id="lastRunStats">
+          <div class="tel-box"><span>3BV RATING</span><strong id="tel3bv">—</strong></div>
+          <div class="tel-box"><span>CLICKS / SEC</span><strong id="telCps">—</strong></div>
+          <div class="tel-box"><span>EFFICIENCY</span><strong id="telEff">—</strong></div>
+          <div class="tel-box"><span>SEED</span><strong id="telSeed">—</strong></div>
+        </div>
+        <button type="button" class="btn-chip full" id="replayLastSeedBtn">Replay Last Seed Board</button>
+      </section>
+
+      <section class="vault-block">
+        <div class="block-row">
+          <h3 class="mono">BEST TIMES BY DIFFICULTY</h3>
+          <button type="button" class="text-danger mono" id="clearRecordsBtn">Reset Vault</button>
+        </div>
+        <div class="records-list mono" id="recordsList"></div>
+      </section>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/main.js"></script>
 </body>
 </html>

@@ -1,51 +1,218 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>REX ROSHAN | Elite Retail Protocol</title>
-    <link rel="stylesheet" href="./css/style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@900&display=swap" rel="stylesheet">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AERO-X 3D Sneaker Studio — Colorways, Fit Lab &amp; Bag</title>
+  <!-- SEO:START -->
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="Rex Roshan" />
+  <meta name="description" content="3-stage sneaker studio with cursor-tracking 3D tilt, US/UK/EU fit &amp; midsole telemetry customizer, and promo reservation bag. Built with semantic HTML, CSS, and " />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23111111'/%3E%3Crect x='14' y='16' width='16' height='14' rx='3' fill='%23FDFDFD'/%3E%3Crect x='34' y='16' width='16' height='14' rx='3' fill='%232563EB'/%3E%3Crect x='14' y='34' width='36' height='14' rx='3' fill='%23FDFDFD' opacity='0.88'/%3E%3C/svg%3E" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Frontend Practice Library" />
+  <meta property="og:title" content="AERO-X 3D Sneaker Studio — Colorways, Fit Lab &amp;amp; Bag" />
+  <meta property="og:description" content="3-stage sneaker studio with cursor-tracking 3D tilt, US/UK/EU fit &amp; midsole telemetry customizer, and promo reservation bag. Built with semantic HTML, CSS, and " />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="AERO-X 3D Sneaker Studio — Colorways, Fit Lab &amp;amp; Bag" />
+  <meta name="twitter:description" content="3-stage sneaker studio with cursor-tracking 3D tilt, US/UK/EU fit &amp; midsole telemetry customizer, and promo reservation bag. Built with semantic HTML, CSS, and " />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "AERO-X 3D Sneaker Studio — Colorways, Fit Lab &amp; Bag",
+    "description": "3-stage sneaker studio with cursor-tracking 3D tilt, US/UK/EU fit & midsole telemetry customizer, and promo reservation bag. Built with semantic HTML, CSS, and ",
+    "author": {
+      "@type": "Person",
+      "name": "Rex Roshan",
+      "url": "https://github.com/rexroshan002"
+    },
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "Frontend Practice Library"
+    },
+    "applicationCategory": "ShoppingApplication",
+    "operatingSystem": "All",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+  <!-- SEO:END -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#showcase" class="brand">AERO-X <span>Studio</span></a>
+      <nav class="nav-links" aria-label="Studio stages">
+        <a href="#showcase">3D Showcase</a>
+        <a href="#fit-lab">Fit &amp; Cushioning</a>
+        <a href="#reservations">Saved Drops (<span id="savedDropsCount" class="mono-num">0</span>)</a>
+      </nav>
+      <div class="topbar-cta">
+        <button type="button" id="openBagBtn" class="btn btn-primary btn-sm">Bag (<span id="bagCount" class="mono-num">0</span>)</button>
+      </div>
+    </div>
+  </header>
 
-    <nav class="interface-controls" aria-label="Interface Controls">
-        <button class="mode-switch" aria-label="Toggle Dark Mode" aria-pressed="false">
-            <svg class="moon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-            </svg>
-        </button>
-    </nav>
+  <main>
+    <!-- Stage 1: Cursor-Tracking 3D Perspective Showcase -->
+    <section class="hero" id="showcase">
+      <div class="container hero-grid">
+        <div class="stage-3d-wrap">
+          <div class="tilt-card" id="tiltCard" tabindex="0" aria-label="Interactive 3D sneaker card">
+            <div class="tilt-glow" id="tiltGlow" aria-hidden="true"></div>
+            <img id="shoeImg" src="img/red.webp" alt="AERO-X Nitro Carbon sneaker" class="shoe-float">
+            <div class="tilt-caption mono-num">
+              <span id="colorwayTag">Crimson Nitro · $185</span>
+              <span id="stockTag">6 pairs left in selected size</span>
+            </div>
+          </div>
+          <p class="tilt-hint">Move cursor across card to inspect 3D elevation depth.</p>
+        </div>
 
-    <main class="container">
-        <article class="box" data-theme="green">
-            <header class="name">
-                <h2>Rex Shows New</h2>
-            </header>
-            <div class="circle" aria-hidden="true"></div>
-            <img src="./img/green.webp" alt="Rex Neon Green Sneakers" class="product">
-            <a href="#" class="buy">Shop Now</a>
-        </article>
+        <div class="hero-copy">
+          <p class="kicker">Stage 1 of 3 · 3D Perspective Showcase</p>
+          <h1>AERO-X Carbon Runner.</h1>
+          <p class="hero-sub">Switch signature colorways, calibrate your US/UK/EU fit and midsole density in Stage 2, then lock size-verified inventory in our quick-checkout bag.</p>
 
-        <article class="box" data-theme="blue">
-            <header class="name">
-                <h2>Rex Shows New</h2>
-            </header>
-            <div class="circle" aria-hidden="true"></div>
-            <img src="./img/blue.png" alt="Rex Electric Blue Sneakers" class="product">
-            <a href="#" class="buy">Shop Now</a>
-        </article>
+          <div class="control-block">
+            <span class="ctrl-label">Colorway Edition: <strong id="colorName">Crimson Nitro</strong></span>
+            <div class="swatch-row" role="radiogroup" aria-label="Sneaker colorway">
+              <button type="button" class="swatch-btn active" role="radio" aria-checked="true" data-color="red"><span class="dot" style="background:#ef4444"></span>Crimson Nitro</button>
+              <button type="button" class="swatch-btn" role="radio" aria-checked="false" data-color="blue"><span class="dot" style="background:#3b82f6"></span>Cobalt Pulse</button>
+              <button type="button" class="swatch-btn" role="radio" aria-checked="false" data-color="green"><span class="dot" style="background:#10b981"></span>Volt Apex</button>
+            </div>
+          </div>
 
-        <article class="box" data-theme="red">
-            <header class="name">
-                <h2>Rex Shows New</h2>
-            </header>
-            <div class="circle" aria-hidden="true"></div>
-            <img src="./img/red.webp" alt="Rex Crimson Red Sneakers" class="product">
-            <a href="#" class="buy">Shop Now</a>
-        </article>
-    </main>
+          <div class="hero-actions">
+            <a href="#fit-lab" class="btn btn-primary">Customize Fit &amp; Cushioning →</a>
+            <button type="button" id="themeToggleBtn" class="btn btn-outline">Light Mode</button>
+            <button type="button" id="sfxToggleBtn" class="btn btn-outline" aria-pressed="true">SFX: On</button>
+          </div>
+        </div>
+      </div>
+    </section>
 
-    <script src="./js/main.js" defer></script>
+    <!-- Stage 2: Fit & Cushioning Customizer -->
+    <section class="section section-elev" id="fit-lab">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="kicker">Stage 2 of 3 · Fit &amp; Cushioning Customizer</p>
+            <h2>Size Converter &amp; Midsole Telemetry</h2>
+          </div>
+          <div class="seg-bar" role="tablist" aria-label="Sizing standard">
+            <button type="button" class="seg-btn active" role="tab" aria-selected="true" data-unit="US">US</button>
+            <button type="button" class="seg-btn" role="tab" aria-selected="false" data-unit="UK">UK</button>
+            <button type="button" class="seg-btn" role="tab" aria-selected="false" data-unit="EU">EU</button>
+          </div>
+        </div>
+
+        <div class="fit-grid">
+          <div class="fit-controls">
+            <div class="control-block">
+              <span class="ctrl-label">Select Size (<strong id="sizeConversionReadout" class="mono-num">US 9 / UK 8 / EU 42.5</strong>)</span>
+              <div class="size-grid" id="sizeGrid"></div>
+            </div>
+
+            <div class="control-block">
+              <span class="ctrl-label">Midsole Foam Density</span>
+              <div class="density-grid" id="densityGrid">
+                <button type="button" class="density-btn" data-density="race"><strong>Featherlight Race</strong><span>Carbon-tuned PEBA · +$15</span></button>
+                <button type="button" class="density-btn active" data-density="daily"><strong>Balanced Daily</strong><span>Dual-density nitrogen · Included</span></button>
+                <button type="button" class="density-btn" data-density="recovery"><strong>Max Recovery</strong><span>Plush 42mm stack · +$10</span></button>
+              </div>
+            </div>
+
+            <div class="fit-cta-row">
+              <div>
+                <span class="ctrl-label">Configured Pair Price</span>
+                <div id="configuredPrice" class="price-big mono-num">$185</div>
+              </div>
+              <button type="button" id="addToBagBtn" class="btn btn-primary">Lock Size &amp; Add to Bag</button>
+            </div>
+          </div>
+
+          <aside class="telemetry-panel">
+            <h3>Cushioning Telemetry Breakdown</h3>
+            <p id="densitySummary" class="panel-sub">Balanced responsiveness engineered for 10K tempo runs and everyday mileage.</p>
+            <div class="meter-list" id="telemetryMeters"></div>
+            <div class="spec-row mono-num" id="telemetrySpecs"></div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Confirmed Reservations History -->
+    <section class="section" id="reservations">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="kicker">Stage 3 · Confirmed Drops</p>
+            <h2>Saved Pair Reservations</h2>
+          </div>
+        </div>
+        <div id="reservationsGrid" class="res-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>AERO-X 3D Sneaker Studio &copy; 2026</span>
+      <span>Promo codes: <strong class="mono-num">AERO15</strong> · <strong class="mono-num">RUNFREE</strong></span>
+    </div>
+  </footer>
+
+  <!-- Stage 3: Quick-Bag & Multi-Step Reservation Checkout Drawer -->
+  <div class="drawer-backdrop" id="bagBackdrop" hidden></div>
+  <aside class="drawer" id="bagDrawer" role="dialog" aria-modal="true" aria-labelledby="bagTitle" hidden>
+    <div class="drawer-head">
+      <h2 id="bagTitle">Quick-Bag &amp; Checkout</h2>
+      <button type="button" class="icon-close" id="closeBagBtn" aria-label="Close bag">&times;</button>
+    </div>
+
+    <div class="drawer-body">
+      <div class="drawer-step active" id="bagStep1">
+        <div id="bagItemsList" class="bag-list"></div>
+        <div class="promo-box">
+          <label for="promoCodeInput">Promo Code (AERO15 or RUNFREE)</label>
+          <div class="inline-form">
+            <input type="text" id="promoCodeInput" placeholder="AERO15" class="mono-num">
+            <button type="button" id="applyPromoBtn" class="btn btn-outline btn-sm">Apply</button>
+          </div>
+          <p id="promoMsg" class="tool-note"></p>
+        </div>
+        <div class="totals-box mono-num">
+          <div class="t-row"><span>Subtotal</span><span id="bagSub">$0</span></div>
+          <div class="t-row"><span>Discount</span><span id="bagDisc">-$0</span></div>
+          <div class="t-row grand"><span>Total</span><strong id="bagTot">$0</strong></div>
+        </div>
+        <button type="button" id="toCheckoutStepBtn" class="btn btn-primary full" disabled>Continue to Reservation →</button>
+      </div>
+
+      <form class="drawer-step" id="bagStep2" novalidate>
+        <h3>Step 2 · Runner Dispatch Details</h3>
+        <div class="field"><label for="chkName">Full Name</label><input type="text" id="chkName" required placeholder="Devon Brooks"></div>
+        <div class="field"><label for="chkEmail">Email</label><input type="email" id="chkEmail" required placeholder="devon@aerox.run"></div>
+        <div class="field"><label for="chkAddr">Shipping Address</label><input type="text" id="chkAddr" required placeholder="810 Mercer St, Seattle, WA"></div>
+        <p id="chkErr" class="form-err"></p>
+        <div class="btn-row">
+          <button type="button" id="backBagBtn" class="btn btn-outline btn-sm">← Back</button>
+          <button type="submit" class="btn btn-primary btn-sm">Confirm Reservation</button>
+        </div>
+      </form>
+    </div>
+  </aside>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="js/main.js"></script>
 </body>
 </html>

@@ -1,160 +1,172 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="css/style.css">
-    <title>Document</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Multiverse Hero Dossier — Tactical Deck &amp; Squad Builder</title>
+  <!-- SEO:START -->
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="Rex Roshan" />
+  <meta name="description" content="3-stage diagonal clip-path slider with per-hero ambient accents, Power-Grid Dossier drawer, and 3-Hero Strike Squad Synergy Builder. Built with semantic HTML, C" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23111111'/%3E%3Crect x='14' y='16' width='16' height='14' rx='3' fill='%23FDFDFD'/%3E%3Crect x='34' y='16' width='16' height='14' rx='3' fill='%232563EB'/%3E%3Crect x='14' y='34' width='36' height='14' rx='3' fill='%23FDFDFD' opacity='0.88'/%3E%3C/svg%3E" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Frontend Practice Library" />
+  <meta property="og:title" content="Multiverse Hero Dossier — Tactical Deck &amp;amp; Squad Builder" />
+  <meta property="og:description" content="3-stage diagonal clip-path slider with per-hero ambient accents, Power-Grid Dossier drawer, and 3-Hero Strike Squad Synergy Builder. Built with semantic HTML, C" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Multiverse Hero Dossier — Tactical Deck &amp;amp; Squad Builder" />
+  <meta name="twitter:description" content="3-stage diagonal clip-path slider with per-hero ambient accents, Power-Grid Dossier drawer, and 3-Hero Strike Squad Synergy Builder. Built with semantic HTML, C" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Multiverse Hero Dossier — Tactical Deck &amp; Squad Builder",
+    "description": "3-stage diagonal clip-path slider with per-hero ambient accents, Power-Grid Dossier drawer, and 3-Hero Strike Squad Synergy Builder. Built with semantic HTML, C",
+    "author": {
+      "@type": "Person",
+      "name": "Rex Roshan",
+      "url": "https://github.com/rexroshan002"
+    },
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "Frontend Practice Library"
+    },
+    "applicationCategory": "DesignApplication",
+    "operatingSystem": "All",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+  <!-- SEO:END -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-<!-- 
-Please note, that you can apply .m--global-blending-active to .fnc-slider 
-to enable blend-mode for all background-images or apply .m--blend-bg-active
-to some specific slides (.fnc-slide). It's disabled by default in this demo,
-because it requires specific images, where more than 50% of bg is transparent or monotone
--->
-<div class="demo-cont">
-    <!-- slider start -->
-    <div class="fnc-slider example-slider m--global-blending-active ">
-      <div class="fnc-slider__slides">
-        <!-- slide start -->
-        <div class="fnc-slide m--blend-green m--active-slide">
-          <div class="fnc-slide__inner">
-            <div class="fnc-slide__mask">
-              <div class="fnc-slide__mask-inner"></div>
-            </div>
-            <div class="fnc-slide__content">
-              <h2 class="fnc-slide__heading">
-                <div class="fnc-slide__heading-line">
-                  <span>Black</span>
-                </div>
-                <div class="fnc-slide__heading-line">
-                  <span>Widow</span>
-                </div>
-              </h2>
-              <button type="button" class="fnc-slide__action-btn">
-                Credits
-                <span data-text="Credits">Credits</span>
-              </button>
-            </div>
-          </div>
-        </div>
-        <!-- slide end -->
-        <!-- slide start -->
-        <div class="fnc-slide m--blend-dark">
-          <div class="fnc-slide__inner">
-            <div class="fnc-slide__mask">
-              <div class="fnc-slide__mask-inner"></div>
-            </div>
-            <div class="fnc-slide__content">
-              <h2 class="fnc-slide__heading">
-                <div class="fnc-slide__heading-line">
-                  <span>Captain</span>
-                </div>
-                <div class="fnc-slide__heading-line">
-                  <span>America</span>
-                </div>
-              </h2>
-              <button type="button" class="fnc-slide__action-btn">
-                Credits
-                <span data-text="Credits">Credits</span>
-              </button>
-            </div>
-          </div>
-        </div>
-        <!-- slide end -->
-        <!-- slide start -->
-        <div class="fnc-slide m--blend-red">
-          <div class="fnc-slide__inner">
-            <div class="fnc-slide__mask">
-              <div class="fnc-slide__mask-inner"></div>
-            </div>
-            <div class="fnc-slide__content">
-              <h2 class="fnc-slide__heading">
-                <div class="fnc-slide__heading-line">
-                  <span>Iron</span>
-                </div>
-                <div class="fnc-slide__heading-line">
-                  <span>Man</span>
-                </div>
-              </h2>
-              <button type="button" class="fnc-slide__action-btn">
-                Credits
-                <span data-text="Credits">Credits</span>
-              </button>
-            </div>
-          </div>
-        </div>
-        <!-- slide end -->
-        <!-- slide start -->
-        <div class="fnc-slide m--blend-blue">
-          <div class="fnc-slide__inner">
-            <div class="fnc-slide__mask">
-              <div class="fnc-slide__mask-inner"></div>
-            </div>
-            <div class="fnc-slide__content">
-              <h2 class="fnc-slide__heading">
-                <div class="fnc-slide__heading-line">
-                  <span>Thor</span>
-                </div>
-              </h2>
-              <button type="button" class="fnc-slide__action-btn">
-                Credits
-                <span data-text="Credits">Credits</span>
-              </button>
-            </div>
-          </div>
-        </div>
-        <!-- slide end -->
+  <header class="deck-header">
+    <div class="container header-inner">
+      <div class="brand-wrap">
+        <img src="img/logo.png" alt="Marvel Multiverse" class="brand-logo">
+        <span class="mono deck-tag">TACTICAL DECK · 2026</span>
       </div>
-      <nav class="fnc-nav">
-        <div class="fnc-nav__bgs">
-          <div class="fnc-nav__bg m--navbg-green m--active-nav-bg"></div>
-          <div class="fnc-nav__bg m--navbg-dark"></div>
-          <div class="fnc-nav__bg m--navbg-red"></div>
-          <div class="fnc-nav__bg m--navbg-blue"></div>
-        </div>
-        <div class="fnc-nav__controls">
-          <button class="fnc-nav__control">
-            Black Widow
-            <span class="fnc-nav__control-progress"></span>
-          </button>
-          <button class="fnc-nav__control">
-            Captain America
-            <span class="fnc-nav__control-progress"></span>
-          </button>
-          <button class="fnc-nav__control">
-            Iron Man
-            <span class="fnc-nav__control-progress"></span>
-          </button>
-          <button class="fnc-nav__control">
-            Thor
-            <span class="fnc-nav__control-progress"></span>
-          </button>
-        </div>
-      </nav>
+
+      <div class="header-controls">
+        <button type="button" class="ctrl-btn" id="squadDrawerBtn">
+          Strike Squad (<span id="squadCount" class="mono">0</span>/3)
+        </button>
+        <button type="button" class="ctrl-btn" id="autoplayBtn" aria-pressed="false">Pause Auto</button>
+        <button type="button" class="ctrl-btn" id="sfxBtn" aria-pressed="false">SFX On</button>
+      </div>
     </div>
-    <!-- slider end -->
-    <div class="demo-cont__credits">
-      <div class="demo-cont__credits-close"></div>
-      <h2 class="demo-cont__credits-heading">Made by</h2>
-      <img src="img/logo.png" alt="" class="demo-cont__credits-img" />
-      <h3 class="demo-cont__credits-name">Rex Roshan</h3>
-      <h2 class="demo-cont__credits-heading">Based on</h2>
-      <a href="#" target="_blank" class="demo-cont__credits-link">Concept by Rex Roshan</a>
-      <div class="colorful-switch">
-        <input type="checkbox" class="colorful-switch__checkbox js-activate-global-blending" id="colorful-switch-cb" />
-        <label class="colorful-switch__label" for="colorful-switch-cb">
-          <span class="colorful-switch__bg"></span>
-          <span class="colorful-switch__dot"></span>
-          <span class="colorful-switch__on">
-            <span class="colorful-switch__on__inner"></span>
-          </span>
-          <span class="colorful-switch__off"></span>
-        </label>
+  </header>
+
+  <main class="stage-wrap">
+    <!-- STAGE 1: DIAGONAL CLIP-PATH HERO STAGE -->
+    <section class="hero-deck" aria-label="Stage 1: Hero Showcase Deck">
+      <div class="ambient-glow" aria-hidden="true"></div>
+
+      <div class="container deck-grid">
+        <div class="hero-copy">
+          <div class="hero-kicker mono">
+            <span id="heroIndex">01 / 04</span>
+            <span id="heroRole">VANGUARD · TACTICAL</span>
+          </div>
+          <h1 id="heroName">IRON MAN · MARK LXXXV</h1>
+          <p class="hero-alias mono" id="heroAlias">TONY STARK · EARTH-616</p>
+          <p class="hero-bio" id="heroBio"></p>
+
+          <div class="quick-stats mono" id="quickStats"></div>
+
+          <div class="hero-actions">
+            <button type="button" class="btn-accent" id="openDossierBtn">Inspect Power Grid &amp; Dossier</button>
+            <button type="button" class="btn-outline" id="pinSquadBtn">Add to Strike Squad</button>
+          </div>
+        </div>
+
+        <div class="visual-frame">
+          <div class="clip-shell" id="clipShell">
+            <img id="heroPortrait" src="img/img--1.jpg" alt="Hero portrait">
+          </div>
+          <div class="slide-arrows">
+            <button type="button" class="arrow-btn" id="prevBtn" aria-label="Previous hero">←</button>
+            <button type="button" class="arrow-btn" id="nextBtn" aria-label="Next hero">→</button>
+          </div>
+        </div>
       </div>
+
+      <!-- Progress Rail -->
+      <div class="container rail-wrap">
+        <div class="progress-rail" id="progressRail" role="tablist" aria-label="Select Hero Slide"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- STAGE 2: HERO DOSSIER & POWER-GRID INSPECTOR -->
+  <div class="drawer-backdrop" id="dossierDrawer" role="dialog" aria-modal="true" aria-labelledby="dossierTitle" hidden>
+    <div class="drawer-panel">
+      <div class="drawer-head">
+        <div>
+          <span class="mono eyebrow" id="dossierCode">FILE #616-01</span>
+          <h2 id="dossierTitle">Hero Dossier</h2>
+        </div>
+        <button type="button" class="ctrl-btn" id="closeDossierBtn">Close</button>
+      </div>
+
+      <p class="dossier-summary" id="dossierSummary"></p>
+
+      <section class="dossier-block">
+        <h3 class="mono">POWER-GRID TELEMETRY (0–100)</h3>
+        <div class="power-bars" id="powerBars"></div>
+      </section>
+
+      <section class="dossier-block">
+        <h3 class="mono">LOADOUT &amp; EQUIPMENT</h3>
+        <ul class="spec-bullets" id="equipmentList"></ul>
+      </section>
+
+      <section class="dossier-block">
+        <h3 class="mono">TIMELINE ARCHIVE NOTES</h3>
+        <p class="timeline-note" id="timelineNote"></p>
+      </section>
+
+      <button type="button" class="btn-accent full" id="drawerPinBtn">Add Hero to Strike Squad</button>
     </div>
   </div>
-    <script src="js/main.js"></script>
+
+  <!-- STAGE 3: SQUAD BUILDER & SYNERGY CALCULATOR -->
+  <div class="drawer-backdrop" id="squadDrawer" role="dialog" aria-modal="true" aria-labelledby="squadTitle" hidden>
+    <div class="drawer-panel">
+      <div class="drawer-head">
+        <div>
+          <span class="mono eyebrow">STAGE 03 · STRIKE SQUAD</span>
+          <h2 id="squadTitle">Synergy &amp; Role Calculator</h2>
+        </div>
+        <button type="button" class="ctrl-btn" id="closeSquadBtn">Close</button>
+      </div>
+
+      <div class="synergy-card mono">
+        <div class="syn-top">
+          <span>SQUAD SYNERGY INDEX</span>
+          <strong id="synergyScore">0 / 100</strong>
+        </div>
+        <div class="bar-track"><div class="bar-fill" id="synergyBar"></div></div>
+        <p class="syn-note" id="synergyNote">Pin up to 3 heroes to compute tactical role balance.</p>
+      </div>
+
+      <div class="squad-slots" id="squadSlots"></div>
+
+      <div class="squad-balance mono" id="squadBalance"></div>
+
+      <button type="button" class="btn-outline full" id="clearSquadBtn">Disband Squad</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/main.js"></script>
 </body>
 </html>

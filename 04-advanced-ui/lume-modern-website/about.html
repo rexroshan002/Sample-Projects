@@ -1,72 +1,224 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AppTheme | About Us</title>
-    
-    <link rel="stylesheet" href="css/flexboxgrid.css">
-    <link rel="stylesheet" href="css/font-awesome.css">
-    
-    <link rel="stylesheet" href="css/style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Studio &amp; Benchmarks — AppTheme Product Studio</title>
+  <!-- SEO:START -->
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="Rex Roshan" />
+  <meta name="description" content="4-page stateful product studio linking an interactive Product Tour to a Monthly/Annual Plan Configurator and Printable Kickoff Dossier. Built with semantic HTML" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23111111'/%3E%3Crect x='14' y='16' width='16' height='14' rx='3' fill='%23FDFDFD'/%3E%3Crect x='34' y='16' width='16' height='14' rx='3' fill='%232563EB'/%3E%3Crect x='14' y='34' width='36' height='14' rx='3' fill='%23FDFDFD' opacity='0.88'/%3E%3C/svg%3E" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Frontend Practice Library" />
+  <meta property="og:title" content="Studio &amp;amp; Benchmarks — AppTheme Product Studio" />
+  <meta property="og:description" content="4-page stateful product studio linking an interactive Product Tour to a Monthly/Annual Plan Configurator and Printable Kickoff Dossier. Built with semantic HTML" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Studio &amp;amp; Benchmarks — AppTheme Product Studio" />
+  <meta name="twitter:description" content="4-page stateful product studio linking an interactive Product Tour to a Monthly/Annual Plan Configurator and Printable Kickoff Dossier. Built with semantic HTML" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Studio &amp; Benchmarks — AppTheme Product Studio",
+    "description": "4-page stateful product studio linking an interactive Product Tour to a Monthly/Annual Plan Configurator and Printable Kickoff Dossier. Built with semantic HTML",
+    "author": {
+      "@type": "Person",
+      "name": "Rex Roshan",
+      "url": "https://github.com/rexroshan002"
+    },
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "Frontend Practice Library"
+    },
+    "applicationCategory": "DesignApplication",
+    "operatingSystem": "All",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+  <!-- SEO:END -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
 </head>
-<body>
+<body data-page="about">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="AppTheme Studio Home">
+        <span class="brand-mark" aria-hidden="true">AT</span>
+        <span class="brand-text">AppTheme<span>Studio</span></span>
+      </a>
 
-    <header class="main-header">
-        <div class="container">
-            <div class="row middle-xs">
-                <div class="col-xs-12 col-sm-4 center-xs start-sm">
-                    <h1 class="logo"><i class="fa fa-rocket"></i> App<span>Theme</span></h1>
-                </div>
-                <div class="col-xs-12 col-sm-8">
-                    <nav>
-                        <ul class="nav-links row end-sm center-xs">
-                            <li><a href="index.html">Home</a></li>
-                            <li><a href="about.html" class="active">About</a></li>
-                            <li><a href="services.html">Services</a></li>
-                            <li><a href="contact.html">Contact</a></li>
-                        </ul>
-                    </nav>
-                </div>
-            </div>
-        </div>
-    </header>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="index.html" class="nav-link">Overview</a>
+        <a href="about.html" class="nav-link is-active" aria-current="page">Studio</a>
+        <a href="services.html" class="nav-link">Plans &amp; Specs</a>
+        <a href="contact.html" class="nav-link">Kickoff</a>
+      </nav>
 
-    <section id="page-header">
-        <div class="container">
-            <div class="row center-xs middle-xs">
-                <div class="col-xs-12">
-                    <h2>About Us</h2>
-                </div>
-            </div>
-        </div>
+      <div class="header-actions">
+        <a href="contact.html" class="plan-status-pill" id="headerPlanPill" aria-label="Active configured plan">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span id="headerPlanLabel">Growth Studio · Annual</span>
+        </a>
+        <button type="button" class="icon-btn" id="audioToggle" aria-label="Toggle UI sound effects" aria-pressed="false" title="Toggle UI audio (M)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="subpage-banner" aria-labelledby="about-heading">
+      <div class="hero-bg" style="background-image: url('img/bg-2.jpg');" aria-hidden="true"></div>
+      <div class="hero-scrim" aria-hidden="true"></div>
+      <div class="container banner-inner">
+        <p class="eyebrow">Stage 01B · Studio Engineering Dossier</p>
+        <h1 id="about-heading">Built by systems engineers and motion-obsessed designers.</h1>
+        <p class="lead">We eliminate the handoff chasm between Figma specs and production code—delivering observable, durable interfaces that teams love maintaining.</p>
+      </div>
     </section>
 
-    <section id="about-info">
-        <div class="container">
-            <div class="row middle-xs">
-                <div class="col-xs-12 col-sm-6">
-                    <h3>Who We Are</h3>
-                    <p>We are a dedicated team of developers and designers building modern, responsive websites. Our goal is to make web development simple, clean, and accessible for everyone.</p>
-                    <p>With years of experience in UI/UX design and scalable coding architectures, we ensure your projects are built for the future.</p>
-                </div>
-                <div class="col-xs-12 col-sm-6">
-                    <img src="img/img1.png" alt="About AppTheme" class="about-img">
-                </div>
+    <section class="section">
+      <div class="container studio-grid">
+        <article class="studio-story">
+          <p class="eyebrow">Operating Thesis</p>
+          <h2>Precision over ornament. Speed as a feature.</h2>
+          <p>
+            Modern web teams rarely struggle with raw ideas; they struggle with drift. Stylesheets diverge from design tokens, interaction latency creeps past 150ms, and accessibility regressions slip into release branches.
+          </p>
+          <p>
+            AppTheme embeds senior frontend architects directly alongside your product engineers. Within the first two weeks, we establish a single source of truth for typography, grid rhythm, motion physics, and CI telemetry gates.
+          </p>
+
+          <div class="metric-strip" aria-label="Studio delivery benchmarks">
+            <div class="metric-tile">
+              <span class="mono metric-val">14 Days</span>
+              <span class="metric-label">First production kit PR</span>
             </div>
-        </div>
+            <div class="metric-tile">
+              <span class="mono metric-val">98 / 100</span>
+              <span class="metric-label">Lighthouse median score</span>
+            </div>
+            <div class="metric-tile">
+              <span class="mono metric-val">0 Regressions</span>
+              <span class="metric-label">Visual diff CI gates</span>
+            </div>
+          </div>
+        </article>
+
+        <aside class="benchmark-card" aria-labelledby="bench-heading">
+          <div class="card-head">
+            <span class="mono">TELEMETRY // LIVE BENCHMARK</span>
+            <h3 id="bench-heading">Engineering Discipline Scorecard</h3>
+          </div>
+          <div class="score-list">
+            <div class="score-item">
+              <div class="score-row">
+                <span>Interaction to Next Paint (INP &lt; 40ms)</span>
+                <strong class="mono">99%</strong>
+              </div>
+              <div class="bar-track"><div class="bar-fill" style="width: 99%;"></div></div>
+            </div>
+            <div class="score-item">
+              <div class="score-row">
+                <span>Keyboard &amp; Screen-Reader Parity</span>
+                <strong class="mono">100%</strong>
+              </div>
+              <div class="bar-track"><div class="bar-fill" style="width: 100%;"></div></div>
+            </div>
+            <div class="score-item">
+              <div class="score-row">
+                <span>Reduced-Motion Graceful Fallbacks</span>
+                <strong class="mono">100%</strong>
+              </div>
+              <div class="bar-track"><div class="bar-fill" style="width: 100%;"></div></div>
+            </div>
+            <div class="score-item">
+              <div class="score-row">
+                <span>CSS Bundle Payload Budget (&lt; 18 KB gz)</span>
+                <strong class="mono">96%</strong>
+              </div>
+              <div class="bar-track"><div class="bar-fill" style="width: 96%;"></div></div>
+            </div>
+          </div>
+
+          <div class="benchmark-cta">
+            <p>Ready to match your roadmap to an engineering tier?</p>
+            <a href="services.html" class="btn btn-primary">Explore Plans &amp; Specs →</a>
+          </div>
+        </aside>
+      </div>
     </section>
 
-    <footer class="main-footer">
-        <div class="container">
-            <div class="row center-xs">
-                <div class="col-xs-12">
-                    <p>Copyright &copy; <span id="year"></span> | AppTheme Web Solutions</p>
-                </div>
-            </div>
+    <section class="section timeline-section" aria-labelledby="cadence-heading">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Sprint Cadence</p>
+            <h2 id="cadence-heading">How we ship a complete product overhaul in 6 weeks</h2>
+          </div>
         </div>
-    </footer>
+        <div class="cadence-grid">
+          <article class="cadence-card">
+            <span class="mono">WEEK 01–02</span>
+            <h3>Token Audit &amp; Wire Architecture</h3>
+            <p>Inventory every surface, typography scale, and color contrast pair; establish canonical CSS variables and layout breakpoints.</p>
+          </article>
+          <article class="cadence-card">
+            <span class="mono">WEEK 03–04</span>
+            <h3>Core Primitives &amp; Motion Physics</h3>
+            <p>Build drawers, dialogs, tables, and form states with deterministic cubic-bezier choreography and tactile micro-feedback.</p>
+          </article>
+          <article class="cadence-card">
+            <span class="mono">WEEK 05–06</span>
+            <h3>Telemetry QA &amp; Team Handoff</h3>
+            <p>Ship automated visual regression tests, accessibility checklists, and live documentation workshops for your internal team.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
 
-    <script src="js/main.js"></script>
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <a href="index.html" class="brand">
+          <span class="brand-mark" aria-hidden="true">AT</span>
+          <span class="brand-text">AppTheme<span>Studio</span></span>
+        </a>
+        <p class="footer-note">Independent product design &amp; frontend architecture studio.</p>
+      </div>
+      <div>
+        <h4>Navigation</h4>
+        <ul class="footer-links">
+          <li><a href="index.html">Overview</a></li>
+          <li><a href="about.html">Studio &amp; Process</a></li>
+          <li><a href="services.html">Plans &amp; Technical Specs</a></li>
+          <li><a href="contact.html">Project Kickoff</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Direct Desk</h4>
+        <ul class="footer-links mono">
+          <li>studio@apptheme.dev</li>
+          <li>+1 (415) 555-0194</li>
+          <li>San Francisco · Zurich · Remote</li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast-region" id="toastRegion" aria-live="polite"></div>
+  <script src="js/main.js"></script>
 </body>
 </html>

@@ -1,67 +1,146 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Social Links</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
-    <link rel="stylesheet" href="./css/style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Creator Network Studio — Expanding Deck, Media Kits &amp; Campaign Roster</title>
+  <!-- SEO:START -->
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="Rex Roshan" />
+  <meta name="description" content="3-stage spring-eased creator showcase with category filters, Media Kit &amp; Rate Card drawer, and Campaign Roster Budget Calculator. Built with semantic HTML, CSS," />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23111111'/%3E%3Crect x='14' y='16' width='16' height='14' rx='3' fill='%23FDFDFD'/%3E%3Crect x='34' y='16' width='16' height='14' rx='3' fill='%232563EB'/%3E%3Crect x='14' y='34' width='36' height='14' rx='3' fill='%23FDFDFD' opacity='0.88'/%3E%3C/svg%3E" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Frontend Practice Library" />
+  <meta property="og:title" content="Creator Network Studio — Expanding Deck, Media Kits &amp;amp; Campaign Roster" />
+  <meta property="og:description" content="3-stage spring-eased creator showcase with category filters, Media Kit &amp; Rate Card drawer, and Campaign Roster Budget Calculator. Built with semantic HTML, CSS," />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Creator Network Studio — Expanding Deck, Media Kits &amp;amp; Campaign Roster" />
+  <meta name="twitter:description" content="3-stage spring-eased creator showcase with category filters, Media Kit &amp; Rate Card drawer, and Campaign Roster Budget Calculator. Built with semantic HTML, CSS," />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Creator Network Studio — Expanding Deck, Media Kits &amp; Campaign Roster",
+    "description": "3-stage spring-eased creator showcase with category filters, Media Kit & Rate Card drawer, and Campaign Roster Budget Calculator. Built with semantic HTML, CSS,",
+    "author": {
+      "@type": "Person",
+      "name": "Rex Roshan",
+      "url": "https://github.com/rexroshan002"
+    },
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "Frontend Practice Library"
+    },
+    "applicationCategory": "DesignApplication",
+    "operatingSystem": "All",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+  <!-- SEO:END -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+  <header class="studio-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>Creator Network Studio</span>
+      </div>
 
-    <div class="container">
-        <header>
-            <h1>Connect With Me</h1>
-            <p>Hover to expand and explore</p>
-        </header>
+      <nav class="filter-bar" role="tablist" aria-label="Creator Categories">
+        <button type="button" class="filter-btn is-active" role="tab" aria-selected="true" data-cat="all">All</button>
+        <button type="button" class="filter-btn" role="tab" aria-selected="false" data-cat="creator">Creator</button>
+        <button type="button" class="filter-btn" role="tab" aria-selected="false" data-cat="network">Network</button>
+        <button type="button" class="filter-btn" role="tab" aria-selected="false" data-cat="code">Code</button>
+      </nav>
 
-        <ul class="accordion">
-            <li class="tab youtube">
-                <div class="icon-box">
-                    <i class="fab fa-youtube"></i>
-                </div>
-                <div class="content">
-                    <h2>YouTube</h2>
-                    <p>Tutorials & creative coding.</p>
-                    <a href="https://www.youtube.com/@SIGMA_MUSIC11" target="_blank" class="btn">Visit Channel</a>
-                </div>
-            </li>
+      <div class="header-tools">
+        <button type="button" class="tool-btn" id="rosterOpenBtn">
+          Campaign Roster (<span id="rosterCount" class="mono">0</span>)
+        </button>
+        <button type="button" class="tool-btn" id="sfxBtn" aria-pressed="false">SFX On</button>
+      </div>
+    </div>
+  </header>
 
-            <li class="tab linkedin">
-                <div class="icon-box">
-                    <i class="fab fa-linkedin-in"></i>
-                </div>
-                <div class="content">
-                    <h2>LinkedIn</h2>
-                    <p>Professional updates & networking.</p>
-                    <a href="https://www.linkedin.com/in/rexroshan00" target="_blank" class="btn">Connect</a>
-                </div>
-            </li>
-
-            <li class="tab instagram">
-                <div class="icon-box">
-                    <i class="fab fa-instagram"></i>
-                </div>
-                <div class="content">
-                    <h2>Instagram</h2>
-                    <p>Life, design, and inspiration.</p>
-                    <a href="https://www.instagram.com/___mr.xerxes___" target="_blank" class="btn">Follow Me</a>
-                </div>
-            </li>
-
-            <li class="tab github">
-                <div class="icon-box">
-                    <i class="fab fa-github"></i>
-                </div>
-                <div class="content">
-                    <h2>GitHub</h2>
-                    <p>Open source & repositories.</p>
-                    <a href="https://github.com/rexroshan00" target="_blank" class="btn">View Code</a>
-                </div>
-            </li>
-        </ul>
+  <main class="container studio-main">
+    <div class="deck-intro">
+      <div>
+        <span class="mono eyebrow">STAGE 01 · SPRING-EASED EXPANDING DECK</span>
+        <h1>Curate engineering &amp; design creators for 2026 launches.</h1>
+      </div>
+      <p class="mono hint-text">Click a card or press ← / → to expand · Click handle to copy</p>
     </div>
 
-    <script src="./js/main.js"></script>
+    <!-- STAGE 1: SPRING EXPANDING PANELS -->
+    <section class="expanding-deck" id="expandingDeck" aria-label="Creator Profile Panels"></section>
+  </main>
+
+  <!-- STAGE 2: CREATOR MEDIA KIT & RATE CARD DRAWER -->
+  <div class="drawer-backdrop" id="kitDrawer" role="dialog" aria-modal="true" aria-labelledby="kitTitle" hidden>
+    <div class="drawer-panel">
+      <div class="drawer-head">
+        <div>
+          <span class="mono eyebrow" id="kitCategory">CREATOR MEDIA KIT</span>
+          <h2 id="kitTitle">Creator Name</h2>
+        </div>
+        <button type="button" class="tool-btn" id="closeKitBtn">Close</button>
+      </div>
+
+      <div class="handle-row">
+        <span class="mono" id="kitHandle">@handle</span>
+        <button type="button" class="tool-btn" id="kitCopyHandleBtn">Copy Handle</button>
+      </div>
+
+      <p class="kit-bio" id="kitBio"></p>
+
+      <div class="metric-grid mono" id="kitMetrics"></div>
+
+      <section class="drawer-block">
+        <h3 class="mono">SPONSORSHIP DELIVERABLES &amp; RATES</h3>
+        <div class="rate-list mono" id="kitRates"></div>
+      </section>
+
+      <button type="button" class="btn-primary full" id="kitRosterBtn">Add Creator to Campaign Shortlist</button>
+    </div>
+  </div>
+
+  <!-- STAGE 3: CAMPAIGN ROSTER SHORTLIST DRAWER -->
+  <div class="drawer-backdrop" id="rosterDrawer" role="dialog" aria-modal="true" aria-labelledby="rosterTitle" hidden>
+    <div class="drawer-panel">
+      <div class="drawer-head">
+        <div>
+          <span class="mono eyebrow">STAGE 03 · CAMPAIGN SHORTLIST</span>
+          <h2 id="rosterTitle">Active Launch Roster</h2>
+        </div>
+        <button type="button" class="tool-btn" id="closeRosterBtn">Close</button>
+      </div>
+
+      <div class="rollup-card mono">
+        <div class="rollup-row"><span>SHORTLISTED TALENT</span><strong id="rollupCount">0 Creators</strong></div>
+        <div class="rollup-row"><span>COMBINED REACH</span><strong id="rollupReach">0</strong></div>
+        <div class="rollup-row"><span>AVG ENGAGEMENT</span><strong id="rollupEng">0%</strong></div>
+        <div class="rollup-row"><span>EST. CAMPAIGN BUDGET</span><strong id="rollupBudget" class="accent-val">$0</strong></div>
+      </div>
+
+      <div class="roster-list" id="rosterList"></div>
+
+      <div class="roster-foot">
+        <button type="button" class="btn-primary full" id="exportRosterBtn">Export Campaign Brief (.txt)</button>
+        <button type="button" class="btn-outline full" id="clearRosterBtn">Clear Shortlist</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/main.js"></script>
 </body>
 </html>

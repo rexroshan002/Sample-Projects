@@ -1,88 +1,194 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" type="text/css" href="css/style.css">
-    <title>The River | Premium Experience</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The River Coastal Retreat — Seasonal Guide, Villa Builder &amp; Itinerary</title>
+  <!-- SEO:START -->
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="Rex Roshan" />
+  <meta name="description" content="3-stage coastal retreat with seasonal tide/weather guide, itemized Villa &amp; Expedition Builder, and printable saved Itinerary. Built with semantic HTML, CSS, and" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23111111'/%3E%3Crect x='14' y='16' width='16' height='14' rx='3' fill='%23FDFDFD'/%3E%3Crect x='34' y='16' width='16' height='14' rx='3' fill='%232563EB'/%3E%3Crect x='14' y='34' width='36' height='14' rx='3' fill='%23FDFDFD' opacity='0.88'/%3E%3C/svg%3E" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Frontend Practice Library" />
+  <meta property="og:title" content="The River Coastal Retreat — Seasonal Guide, Villa Builder &amp;amp; Itinerary" />
+  <meta property="og:description" content="3-stage coastal retreat with seasonal tide/weather guide, itemized Villa &amp; Expedition Builder, and printable saved Itinerary. Built with semantic HTML, CSS, and" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="The River Coastal Retreat — Seasonal Guide, Villa Builder &amp;amp; Itinerary" />
+  <meta name="twitter:description" content="3-stage coastal retreat with seasonal tide/weather guide, itemized Villa &amp; Expedition Builder, and printable saved Itinerary. Built with semantic HTML, CSS, and" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "The River Coastal Retreat — Seasonal Guide, Villa Builder &amp; Itinerary",
+    "description": "3-stage coastal retreat with seasonal tide/weather guide, itemized Villa & Expedition Builder, and printable saved Itinerary. Built with semantic HTML, CSS, and",
+    "author": {
+      "@type": "Person",
+      "name": "Rex Roshan",
+      "url": "https://github.com/rexroshan002"
+    },
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "Frontend Practice Library"
+    },
+    "applicationCategory": "DesignApplication",
+    "operatingSystem": "All",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+  <!-- SEO:END -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    
-    <header id="showcase">
-        <div class="glass-panel showcase-content">
-            <h1>Welcome to the River</h1>
-            <p>Immerse yourself in the deep, tranquil waters of modern design.</p>
-            <a href="#" class="btn-primary">Explore the Depths</a>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#destination" class="brand">The River <span>Retreat</span></a>
+      <nav class="nav-links" aria-label="Retreat stages">
+        <a href="#destination">Seasonal Guide</a>
+        <a href="#builder">Villa &amp; Expeditions</a>
+        <a href="#itineraries">Saved Trips (<span id="savedTripsCount" class="mono-num">0</span>)</a>
+      </nav>
+      <div class="topbar-cta">
+        <a href="#builder" class="btn btn-primary btn-sm">Build Stay</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero + Stage 1: Destination & Seasonal Weather/Tide Guide -->
+    <section class="hero" id="destination">
+      <div class="hero-scrim" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="kicker">Stage 1 of 3 · Coastal Destination &amp; Seasonal Guide</p>
+          <h1>Where tidal forest meets quiet turquoise water.</h1>
+          <p class="hero-sub">Check seasonal tide windows and reef visibility, configure your private villa and marine excursions in Stage 2, and save a printable itinerary in Stage 3.</p>
+          <div class="hero-actions">
+            <a href="#builder" class="btn btn-primary">Plan Villa &amp; Excursions →</a>
+            <button type="button" id="sfxToggleBtn" class="btn btn-outline-light" aria-pressed="true">Sound: On</button>
+          </div>
         </div>
-    </header>
 
-    <main>
-        <section id="section-a" class="content-section">
-            <div class="container glass-panel">
-                <h2>The Ecosystem</h2>
-                <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+        <aside class="tide-widget">
+          <div class="tide-head">
+            <h2>Live Seasonal Tide &amp; Reef Guide</h2>
+            <div class="seg-bar" role="tablist" aria-label="Coastal season">
+              <button type="button" class="seg-btn active" data-season="dry">Nov–Feb</button>
+              <button type="button" class="seg-btn" data-season="bloom">Mar–May</button>
+              <button type="button" class="seg-btn" data-season="monsoon">Jun–Oct</button>
             </div>
-        </section>
+          </div>
+          <p id="seasonDesc" class="tide-desc">Calm morning glass seas with 28m coral visibility and cool coastal evenings.</p>
+          <div class="tide-stats mono-num" id="tideStats"></div>
+          <div class="exp-highlights" id="seasonExperiences"></div>
+        </aside>
+      </div>
+    </section>
 
-        <section id="section-b" class="content-section parallax-bg">
-            <div class="container glass-panel">
-                <h2>Deep Currents</h2>
-                <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p>
-            </div>
-        </section>
-
-        <section id="section-c" class="container">
-            <div class="glass-card box">
-                <h3>Amphibian</h3>
-                <p>Incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip commodo consequat.</p>
-            </div>
-            <div class="glass-card box highlight-box">
-                <h3>Riparian</h3>
-                <p>Incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip commodo consequat.</p>
-            </div>
-            <div class="glass-card box">
-                <h3>Aquatic</h3>
-                <p>Incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip commodo consequat.</p>
-            </div>
-        </section>
-		
-    </main>
-	<footer id="main-footer" class="content-section">
-        <div class="container">
-            <div class="footer-grid glass-panel reveal-hidden"> 
-                <div class="footer-brand">
-                    <h2>The River</h2>
-                    <p>Immerse yourself in the deep, tranquil waters of modern design. Elevating digital ecosystems with fluid precision.</p>
-                </div>
-                
-                <div class="footer-links">
-                    <h3>Explore</h3>
-                    <ul>
-                        <li><a href="#showcase">The Source</a></li>
-                        <li><a href="#section-a">Ecosystem</a></li>
-                        <li><a href="#section-b">Deep Currents</a></li>
-                        <li><a href="#section-c">Species</a></li>
-                    </ul>
-                </div>
-                
-                <div class="footer-newsletter">
-                    <h3>Stay Connected</h3>
-                    <p>Join our current for the latest updates.</p>
-                    <form class="newsletter-form" onsubmit="event.preventDefault();">
-                        <input type="email" placeholder="Enter your email" required>
-                        <button type="submit" class="btn-submit">Subscribe</button>
-                    </form>
-                </div>
-            </div>
-            
-            <div class="footer-bottom">
-                <p>&copy; 2026 The River. All rights reserved. Architected with precision.</p>
-            </div>
+    <!-- Stage 2: Villa & Expedition Builder -->
+    <section class="section" id="builder">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="kicker dark">Stage 2 of 3 · Villa &amp; Expedition Builder</p>
+            <h2>Tailor Your Coastal Sanctuary</h2>
+          </div>
         </div>
-    </footer>
-	<script src="js/app.js"></script>
+
+        <div class="builder-grid">
+          <div class="builder-panel">
+            <div class="field-row">
+              <div class="field">
+                <label for="checkInDate">Check-In Date</label>
+                <input type="date" id="checkInDate" class="mono-num">
+              </div>
+              <div class="field">
+                <label for="checkOutDate">Check-Out Date</label>
+                <input type="date" id="checkOutDate" class="mono-num">
+              </div>
+              <div class="field">
+                <label for="guestCount">Guests</label>
+                <select id="guestCount">
+                  <option value="1">1 Guest</option>
+                  <option value="2" selected>2 Guests</option>
+                  <option value="3">3 Guests</option>
+                  <option value="4">4 Guests</option>
+                  <option value="6">6 Guests (Family)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="block-section">
+              <span class="block-label">1. Select Villa Architecture</span>
+              <div class="villa-grid" id="villaGrid">
+                <button type="button" class="villa-opt active" data-villa="lagoon"><strong>Lagoon Pavilion</strong><span class="mono-num">$320 / night</span><small>Over-water timber deck · Kayak dock</small></button>
+                <button type="button" class="villa-opt" data-villa="cliff"><strong>Cliffside Pool Villa</strong><span class="mono-num">$490 / night</span><small>Infinity plunge pool · Sunset view</small></button>
+                <button type="button" class="villa-opt" data-villa="estuary"><strong>Estuary Reserve</strong><span class="mono-num">$680 / night</span><small>2-bedroom estate · Private butler</small></button>
+              </div>
+            </div>
+
+            <div class="block-section">
+              <span class="block-label">2. Curated Add-On Excursions (per stay)</span>
+              <div class="addon-grid" id="addonGrid">
+                <label class="addon-card"><input type="checkbox" value="kayak" data-price="95" checked><div><strong>Bioluminescent Kayaking</strong><span class="mono-num">+$95 · Guided twilight paddle</span></div></label>
+                <label class="addon-card"><input type="checkbox" value="reef" data-price="160"><div><strong>Outer Reef Dive Charter</strong><span class="mono-num">+$160 · Marine biologist guide</span></div></label>
+                <label class="addon-card"><input type="checkbox" value="dining" data-price="140"><div><strong>Private Tide-Line Dining</strong><span class="mono-num">+$140 · 5-course coastal tasting</span></div></label>
+              </div>
+            </div>
+          </div>
+
+          <aside class="tariff-panel">
+            <p class="kicker dark">Live Itemized Tariff</p>
+            <h3 id="tariffVillaTitle">Lagoon Pavilion</h3>
+            <p id="tariffStayMeta" class="mono-num meta-sub">3 nights · 2 guests</p>
+
+            <div class="tariff-lines mono-num" id="tariffLines"></div>
+            <div class="tariff-total mono-num">
+              <span>Estimated Total</span>
+              <strong id="tariffGrandTotal">$1,134</strong>
+            </div>
+
+            <form id="reserveForm" novalidate>
+              <div class="field"><label for="guestName">Lead Guest Name</label><input type="text" id="guestName" required placeholder="Kiran Rao"></div>
+              <div class="field"><label for="guestEmail">Confirmation Email</label><input type="email" id="guestEmail" required placeholder="kiran@coastline.co"></div>
+              <p id="reserveErr" class="form-err"></p>
+              <button type="submit" class="btn btn-primary full">Generate Itinerary &amp; Confirm →</button>
+            </form>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stage 3: Printable / Saved Itinerary Confirmation -->
+    <section class="section section-elev" id="itineraries">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="kicker dark">Stage 3 of 3 · Saved Coastal Itineraries</p>
+            <h2>Your Confirmed Stay &amp; Day-by-Day Plan</h2>
+          </div>
+          <button type="button" id="printItineraryBtn" class="btn btn-outline btn-sm">Print Latest Itinerary</button>
+        </div>
+        <div id="itineraryList" class="itin-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>The River Coastal Eco-Retreat &copy; 2026</span>
+      <span>100% solar microgrid &amp; coral restoration sanctuary</span>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="js/app.js"></script>
 </body>
 </html>

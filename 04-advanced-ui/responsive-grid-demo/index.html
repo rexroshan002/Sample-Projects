@@ -1,103 +1,312 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
-    <title>responsive grid</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GridBizz Digital Agency — Architectural Grid &amp; Retainer Studio</title>
+  <!-- SEO:START -->
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="Rex Roshan" />
+  <meta name="description" content="3-stage asymmetric CSS Grid agency with Monthly/Annual billing switcher, Deliverable Drawer, keyboard Lightbox, and Booking Vault. Built with semantic HTML, CSS" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23111111'/%3E%3Crect x='14' y='16' width='16' height='14' rx='3' fill='%23FDFDFD'/%3E%3Crect x='34' y='16' width='16' height='14' rx='3' fill='%232563EB'/%3E%3Crect x='14' y='34' width='36' height='14' rx='3' fill='%23FDFDFD' opacity='0.88'/%3E%3C/svg%3E" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Frontend Practice Library" />
+  <meta property="og:title" content="GridBizz Digital Agency — Architectural Grid &amp;amp; Retainer Studio" />
+  <meta property="og:description" content="3-stage asymmetric CSS Grid agency with Monthly/Annual billing switcher, Deliverable Drawer, keyboard Lightbox, and Booking Vault. Built with semantic HTML, CSS" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="GridBizz Digital Agency — Architectural Grid &amp;amp; Retainer Studio" />
+  <meta name="twitter:description" content="3-stage asymmetric CSS Grid agency with Monthly/Annual billing switcher, Deliverable Drawer, keyboard Lightbox, and Booking Vault. Built with semantic HTML, CSS" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "GridBizz Digital Agency — Architectural Grid &amp; Retainer Studio",
+    "description": "3-stage asymmetric CSS Grid agency with Monthly/Annual billing switcher, Deliverable Drawer, keyboard Lightbox, and Booking Vault. Built with semantic HTML, CSS",
+    "author": {
+      "@type": "Person",
+      "name": "Rex Roshan",
+      "url": "https://github.com/rexroshan002"
+    },
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "Frontend Practice Library"
+    },
+    "applicationCategory": "DesignApplication",
+    "operatingSystem": "All",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+  <!-- SEO:END -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
-    <div class="wrapper">
-        <!-- NAVIGATION -->
-        <nav class="main-nav">
-            <ul>
-                <li>
-                    <a href="#">Home</a>
-                </li>
-                <li>
-                    <a href="#">About</a>
-                </li>
-                <li>
-                    <a href="#">Services</a>
-                </li>
-                <li>
-                    <a href="#">Contact</a>
-                </li>
-            </ul>
-        </nav>
-        <!-- Top Container -->
-        <section class="top-container">
-            <header class="showcase">
-                <h1>Your Web Presence</h1>
-                <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Ab maiores nam quam, soluta placeat quis?0</p>
-                <a href="#" class="btn">Read More</a>
-            </header>
-            <div class="top-box top-box-a">
-                <h4>Membership</h4>
-                <p class="price">$199/mo</p>
-                <a href="" class="btn">Buy Now</a>
-            </div>
-            <div class="top-box top-box-b">
-                <h4>Pro Membership</h4>
-                <p class="price">$299/mo</p>
-                <a href="" class="btn">Buy Now</a>
-            </div>
-        </section>
-        <!-- BOXES SECTION   -->
-        <section class="boxes">
-            <div class="box">
-                <i class="fa-solid fa-chart-pie fa-4x"></i>
-                <h3>Analytics</h3>
-                <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Aut voluptatem repellendus vero fuga quaerat minima voluptate nemo, voluptatibus iure officia?0000</p>
-            </div>
-            <div class="box">
-                <i class="fa-solid fa-globe fa-4x"></i>
-                <h3>Marketing</h3>
-                <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Aut voluptatem repellendus vero fuga quaerat minima voluptate nemo, voluptatibus iure officia?0000</p>
-            </div>
-            <div class="box">
-                <i class="fa-solid fa-cog fa-4x"></i>
-                <h3>Development</h3>
-                <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Aut voluptatem repellendus vero fuga quaerat minima voluptate nemo, voluptatibus iure officia?0000</p>
-            </div>
-            <div class="box">
-                <i class="fa-solid fa-users fa-4x"></i>
-                <h3>Support</h3>
-                <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Aut voluptatem repellendus vero fuga quaerat minima voluptate nemo, voluptatibus iure officia?0000</p>
-            </div>
-        </section>
-        <!-- Info Section -->
-        <section class="info">
-            <img class="img" src="img/pexels-designecologist-1779487.jpg" alt="">
-            <div>
-                <h2>Your Business On web</h2>
-                <p>d ipsam nostrum exercitationem repellendus aliquid cupiditate labore sed aspernatur asperiores consequatur veniam necessitatibus, corrupti odit animi magnam illo adipisci voluptas. Minus, dicta obcaecati?</p>
+  <header class="top-bar">
+    <div class="shell top-bar-inner">
+      <a href="#top" class="agency-brand" aria-label="GridBizz Digital Agency">
+        <span class="brand-grid-icon" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+        <span>GridBizz<span class="brand-sub">Agency</span></span>
+      </a>
 
-            </div>
-        </section>
-        <!-- Portfolio -->
-        <section class="portfolio">
-            <img src="https://source.unsplash.com/random/200x200" alt="">
-            <img src="https://source.unsplash.com/random/201x200" alt="">
-            <img src="https://source.unsplash.com/random/202x200" alt="">
-            <img src="https://source.unsplash.com/random/203x200" alt="">
-            <img src="https://source.unsplash.com/random/204x200" alt="">
-            <img src="https://source.unsplash.com/random/205x200" alt="">
-            <img src="https://source.unsplash.com/random/206x200" alt="">
-            <img src="https://source.unsplash.com/random/207x200" alt="">
-            <img src="https://source.unsplash.com/random/208x200" alt="">
+      <nav class="main-nav" aria-label="Primary navigation">
+        <a href="#stage-grid">Retainers</a>
+        <a href="#capabilities">Capabilities</a>
+        <a href="#showcase">Portfolio</a>
+        <a href="#bookings" id="navBookingLink">My Brief <span class="count-chip mono" id="bookingCountChip">0</span></a>
+      </nav>
 
-        </section>
-        <!-- Footer -->
-        <footer>
-            <p>GridBizz &copy; 2024</p>
-        </footer>
+      <div class="bar-controls">
+        <div class="billing-pill" role="group" aria-label="Billing interval">
+          <button type="button" class="bill-opt" data-cycle="monthly" aria-pressed="false">Monthly</button>
+          <button type="button" class="bill-opt is-active" data-cycle="annual" aria-pressed="true">Annual <em>-20%</em></button>
+        </div>
+
+        <button type="button" class="mute-btn" id="audioMuteBtn" aria-label="Toggle interface audio" aria-pressed="false" title="Toggle Web Audio (M)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+          </svg>
+        </button>
+      </div>
     </div>
-    <!-- Wrapper Ends -->
+  </header>
 
+  <main id="top" class="shell">
+    <!-- STAGE 1: Asymmetric Architectural Grid Hero + Live Billing Cards -->
+    <section id="stage-grid" class="asymmetric-grid" aria-labelledby="hero-headline">
+      <article class="hero-showcase" style="--hero-img: url('../img/pexels-designecologist-1779487.jpg');">
+        <div class="hero-scrim" aria-hidden="true"></div>
+        <div class="hero-content">
+          <p class="eyebrow mono">STAGE 01 // ARCHITECTURAL DIGITAL STUDIO</p>
+          <h1 id="hero-headline">Your web presence, structured with Swiss grid clarity.</h1>
+          <p class="hero-lead">
+            GridBizz builds high-conversion brand systems, telemetry-backed growth funnels, and full-stack web applications on deterministic sprint retainers.
+          </p>
+          <div class="hero-actions">
+            <button type="button" class="btn btn-accent" data-open-booking="pro">Customize Retainer Plan</button>
+            <button type="button" class="btn btn-light-ghost" id="launchLightboxHero">Open Portfolio Lightbox</button>
+          </div>
+        </div>
+      </article>
 
+      <article class="tier-card tier-pro" aria-label="Studio Pro Membership">
+        <div class="tier-head">
+          <span class="mono tier-tag">TIER 01 · VELOCITY</span>
+          <span class="mono tier-badge">POPULAR</span>
+        </div>
+        <h2>Studio Pro</h2>
+        <p class="tier-desc">Senior product designer + frontend engineer shipping weekly releases.</p>
+        <div class="price-stack">
+          <strong class="mono price-num" id="pricePro">$2,390</strong>
+          <span class="price-unit">/mo</span>
+        </div>
+        <p class="mono price-sub" id="subPro">Billed annually · saves $7,176/yr</p>
+        <button type="button" class="btn btn-dark full-width" data-open-booking="pro">Configure Studio Pro →</button>
+      </article>
 
-    <script src="js/main.js"></script>
+      <article class="tier-card tier-enterprise" aria-label="Enterprise Grid Retainer">
+        <div class="tier-head">
+          <span class="mono tier-tag">TIER 02 · MULTI-SQUAD</span>
+        </div>
+        <h2>Enterprise Grid</h2>
+        <p class="tier-desc">Dedicated growth analytics, brand architecture, and 24/7 release support.</p>
+        <div class="price-stack">
+          <strong class="mono price-num" id="priceEnterprise">$4,790</strong>
+          <span class="price-unit">/mo</span>
+        </div>
+        <p class="mono price-sub" id="subEnterprise">Billed annually · saves $14,376/yr</p>
+        <button type="button" class="btn btn-outline full-width" data-open-booking="enterprise">Configure Enterprise →</button>
+      </article>
+    </section>
+
+    <!-- STAGE 2A: Interactive Capability Matrix (opens Deliverable Breakdown Drawer) -->
+    <section id="capabilities" class="section-block" aria-labelledby="cap-heading">
+      <div class="section-bar">
+        <div>
+          <p class="eyebrow mono">STAGE 02 // DELIVERABLE INSPECTOR</p>
+          <h2 id="cap-heading">Four core agency disciplines—inspect full sprint deliverables</h2>
+        </div>
+        <span class="mono hint-tag">Click any discipline for SLA &amp; artifacts</span>
+      </div>
+
+      <div class="capabilities-grid" id="capabilitiesGrid"></div>
+    </section>
+
+    <!-- Feature Split Story -->
+    <section class="editorial-split" aria-labelledby="editorial-heading">
+      <figure class="editorial-media">
+        <img src="img/neom-StbFt6TU1xs-unsplash.jpg" alt="Architectural coastal horizon representing structural brand clarity" />
+      </figure>
+      <div class="editorial-copy">
+        <p class="eyebrow mono">OPERATING MODEL</p>
+        <h2 id="editorial-heading">Design systems that scale from landing launch to global platform.</h2>
+        <p>
+          Every GridBizz engagement ships with documented CSS Grid blueprints, conversion instrumentation, and reusable section modules so your marketing and engineering teams move in lockstep without technical debt.
+        </p>
+        <dl class="agency-stats">
+          <div>
+            <dt>Avg. Conversion Lift</dt>
+            <dd class="mono">+38%</dd>
+          </div>
+          <div>
+            <dt>Sprint Cadence</dt>
+            <dd class="mono">5 Days</dd>
+          </div>
+          <div>
+            <dt>Client Retention</dt>
+            <dd class="mono">94%</dd>
+          </div>
+        </dl>
+        <button type="button" class="btn btn-dark" data-open-booking="pro">Book a Discovery Sprint →</button>
+      </div>
+    </section>
+
+    <!-- STAGE 2B: Portfolio Grid & Fullscreen Keyboard Lightbox -->
+    <section id="showcase" class="section-block" aria-labelledby="showcase-heading">
+      <div class="section-bar">
+        <div>
+          <p class="eyebrow mono">STAGE 02B // CURATED WORK ARCHIVE</p>
+          <h2 id="showcase-heading">Selected identity &amp; spatial grid commissions</h2>
+        </div>
+        <span class="mono hint-tag">Keyboard: ← / → navigate · Esc close</span>
+      </div>
+
+      <div class="portfolio-grid" id="portfolioGrid"></div>
+    </section>
+
+    <!-- STAGE 3: Saved Bookings & Customizations Log -->
+    <section id="bookings" class="section-block bookings-vault" aria-labelledby="bookings-heading">
+      <div class="section-bar">
+        <div>
+          <p class="eyebrow mono">STAGE 03 // SAVED RESERVATIONS</p>
+          <h2 id="bookings-heading">Confirmed agency plan bookings</h2>
+        </div>
+        <div class="vault-actions">
+          <button type="button" class="btn btn-accent btn-sm" data-open-booking="pro">+ New Plan Booking</button>
+          <button type="button" class="btn btn-outline btn-sm" id="clearBookingsBtn">Clear History</button>
+        </div>
+      </div>
+
+      <div id="bookingsContainer" class="bookings-list" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <footer class="agency-footer">
+    <div class="shell footer-inner">
+      <p><strong>GridBizz Digital Agency</strong> · Architectural CSS Grid Systems &amp; Growth Engineering</p>
+      <p class="mono">hello@gridbizz.studio · Press M to toggle Web Audio</p>
+    </div>
+  </footer>
+
+  <!-- Deliverable Breakdown Slide-Over Drawer -->
+  <div class="overlay-scrim" id="drawerBackdrop" hidden></div>
+  <aside class="deliverable-drawer" id="deliverableDrawer" role="dialog" aria-modal="true" aria-labelledby="drawerHeading" hidden>
+    <div class="drawer-head">
+      <div>
+        <span class="mono drawer-kicker" id="drawerKicker">CAPABILITY DOSSIER</span>
+        <h2 id="drawerHeading">Analytics &amp; Attribution</h2>
+      </div>
+      <button type="button" class="close-btn" id="closeDrawerBtn" aria-label="Close deliverable drawer">✕</button>
+    </div>
+    <div class="drawer-content" id="drawerContent"></div>
+    <div class="drawer-foot">
+      <button type="button" class="btn btn-accent full-width" id="drawerBookBtn">Add Capability to Plan Booking →</button>
+    </div>
+  </aside>
+
+  <!-- Fullscreen Keyboard-Navigable Showcase Lightbox -->
+  <div class="lightbox-modal" id="lightboxModal" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle" hidden>
+    <div class="lightbox-bar">
+      <span class="mono" id="lightboxCounter">01 / 06</span>
+      <button type="button" class="close-btn light" id="closeLightboxBtn" aria-label="Close portfolio lightbox">✕</button>
+    </div>
+    <div class="lightbox-stage">
+      <button type="button" class="lb-nav" id="lbPrevBtn" aria-label="Previous work">←</button>
+      <figure class="lb-figure">
+        <div class="lb-media-wrap" id="lbMediaWrap"></div>
+        <figcaption class="lb-caption">
+          <div>
+            <span class="mono lb-cat" id="lightboxCat">BRAND ARCHITECTURE</span>
+            <h3 id="lightboxTitle">Title</h3>
+            <p id="lightboxDesc">Description</p>
+          </div>
+          <span class="mono lb-metrics" id="lightboxMetrics">LCP 0.6s</span>
+        </figcaption>
+      </figure>
+      <button type="button" class="lb-nav" id="lbNextBtn" aria-label="Next work">→</button>
+    </div>
+  </div>
+
+  <!-- Stage 3: Plan Customization & Booking Confirmation Modal -->
+  <div class="booking-modal-backdrop" id="bookingModal" role="dialog" aria-modal="true" aria-labelledby="bookingModalTitle" hidden>
+    <div class="booking-modal">
+      <div class="modal-head">
+        <div>
+          <span class="mono drawer-kicker">STAGE 03 // PLAN CUSTOMIZER</span>
+          <h2 id="bookingModalTitle">Configure &amp; Reserve Retainer</h2>
+        </div>
+        <button type="button" class="close-btn" id="closeBookingBtn" aria-label="Close plan configurator">✕</button>
+      </div>
+
+      <form id="bookingForm" class="booking-form" novalidate>
+        <div class="modal-grid">
+          <div class="field">
+            <label for="bmTier">Retainer Tier</label>
+            <select id="bmTier" name="tier">
+              <option value="pro">Studio Pro ($2,390/mo annual · $2,990/mo monthly)</option>
+              <option value="enterprise">Enterprise Grid ($4,790/mo annual · $5,990/mo monthly)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="bmCycle">Billing Interval</label>
+            <select id="bmCycle" name="cycle">
+              <option value="annual">Annual (-20% discount)</option>
+              <option value="monthly">Monthly flexible</option>
+            </select>
+          </div>
+        </div>
+
+        <fieldset class="addon-fieldset">
+          <legend>Optional Sprint Accelerators</legend>
+          <div class="addon-checks" id="modalAddonChecks"></div>
+        </fieldset>
+
+        <div class="modal-grid">
+          <div class="field">
+            <label for="bmName">Contact Name</label>
+            <input type="text" id="bmName" placeholder="Jordan Brooks" required />
+          </div>
+          <div class="field">
+            <label for="bmEmail">Work Email</label>
+            <input type="email" id="bmEmail" placeholder="jordan@northstar.co" required />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="bmCompany">Brand / Project Name</label>
+          <input type="text" id="bmCompany" placeholder="Northstar Commerce" required />
+        </div>
+
+        <p class="form-err" id="bookingFormError" aria-live="polite"></p>
+
+        <div class="modal-total-bar">
+          <div>
+            <span class="mono">PROJECTED RETAINER</span>
+            <strong class="mono" id="modalLiveTotal">$2,390/mo</strong>
+          </div>
+          <button type="submit" class="btn btn-accent">Confirm Reservation →</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+  <script src="js/main.js"></script>
 </body>
 </html>

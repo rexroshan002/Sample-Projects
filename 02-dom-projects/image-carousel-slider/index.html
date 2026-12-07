@@ -1,79 +1,151 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Rex Roshan Carousels | Global Travel</title>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
-    <link rel="stylesheet" href="./css/style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Global Travel 3D Coverflow Atlas — Field Guide &amp; Route Planner</title>
+  <!-- SEO:START -->
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="Rex Roshan" />
+  <meta name="description" content="3-stage 3D coverflow atlas with dynamic ambient color syncing, Destination Field Guide drawer, and Multi-Stop Trip Budget Planner. Built with semantic HTML, CSS" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23111111'/%3E%3Crect x='14' y='16' width='16' height='14' rx='3' fill='%23FDFDFD'/%3E%3Crect x='34' y='16' width='16' height='14' rx='3' fill='%232563EB'/%3E%3Crect x='14' y='34' width='36' height='14' rx='3' fill='%23FDFDFD' opacity='0.88'/%3E%3C/svg%3E" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Frontend Practice Library" />
+  <meta property="og:title" content="Global Travel 3D Coverflow Atlas — Field Guide &amp;amp; Route Planner" />
+  <meta property="og:description" content="3-stage 3D coverflow atlas with dynamic ambient color syncing, Destination Field Guide drawer, and Multi-Stop Trip Budget Planner. Built with semantic HTML, CSS" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Global Travel 3D Coverflow Atlas — Field Guide &amp;amp; Route Planner" />
+  <meta name="twitter:description" content="3-stage 3D coverflow atlas with dynamic ambient color syncing, Destination Field Guide drawer, and Multi-Stop Trip Budget Planner. Built with semantic HTML, CSS" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Global Travel 3D Coverflow Atlas — Field Guide &amp; Route Planner",
+    "description": "3-stage 3D coverflow atlas with dynamic ambient color syncing, Destination Field Guide drawer, and Multi-Stop Trip Budget Planner. Built with semantic HTML, CSS",
+    "author": {
+      "@type": "Person",
+      "name": "Rex Roshan",
+      "url": "https://github.com/rexroshan002"
+    },
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "Frontend Practice Library"
+    },
+    "applicationCategory": "DesignApplication",
+    "operatingSystem": "All",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+  <!-- SEO:END -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+  <div class="ambient-backdrop" aria-hidden="true"></div>
 
-    <section class="carousel-section">
-        <header class="carousel-header">
-            <h1>Rex Roshan Carousels</h1>
-            <p>Enjoy the exotic life of Roshan</p>
-        </header>
+  <header class="atlas-header">
+    <div class="container header-row">
+      <div class="brand">
+        <span class="compass-dot" aria-hidden="true"></span>
+        <span>Atlas 3D Coverflow</span>
+      </div>
 
-        <div class="swiper travel-swiper">
-            <div class="swiper-wrapper">
-                <div class="swiper-slide card-one">
-                    <span>Subtropical</span>
-                    <div class="content">
-                        <h2>Maui, Hawaii</h2>
-                        <p><i data-lucide="map-pin"></i> Domestic Paradise</p>
-                    </div>
-                </div>
+      <div class="header-actions">
+        <button type="button" class="pill-btn" id="plannerOpenBtn">
+          Trip Route (<span id="routeCount" class="mono">0</span>)
+        </button>
+        <button type="button" class="pill-btn" id="sfxToggle" aria-pressed="false">SFX On</button>
+      </div>
+    </div>
+  </header>
 
-                <div class="swiper-slide card-two">
-                    <span>History</span>
-                    <div class="content">
-                        <h2>Lanzarote, Spain</h2>
-                        <p><i data-lucide="map-pin"></i> Volcanic Wonders</p>
-                    </div>
-                </div>
+  <main class="atlas-main">
+    <!-- STAGE 1: 3D PERSPECTIVE COVERFLOW -->
+    <section class="coverflow-zone" aria-label="Stage 1: 3D Coverflow Navigator">
+      <div class="container stage-meta">
+        <span class="mono coord-tag" id="activeCoords">35.0116° N · 135.7681° E</span>
+        <h1 id="activeCity">Kyoto, Japan</h1>
+        <p id="activeTagline">Cedar shrines, dawn lantern alleys, and Uji matcha terraces.</p>
+      </div>
 
-                <div class="swiper-slide card-three">
-                    <span>Culture</span>
-                    <div class="content">
-                        <h2>Paris, France</h2>
-                        <p><i data-lucide="map-pin"></i> Awesome Eiffel Tower</p>
-                    </div>
-                </div>
+      <div class="coverflow-viewport" id="coverflowViewport" tabindex="0" aria-label="Drag, scroll, or use arrow keys to browse destinations">
+        <div class="coverflow-track" id="coverflowTrack"></div>
+      </div>
 
-                <div class="swiper-slide card-four">
-                    <span>Mayans</span>
-                    <div class="content">
-                        <h2>Yucatan, Mexico</h2>
-                        <p><i data-lucide="map-pin"></i> Ancient Ruins</p>
-                    </div>
-                </div>
+      <div class="container nav-controls">
+        <button type="button" class="nav-arrow" id="prevDest" aria-label="Previous destination">←</button>
+        <div class="dot-rail" id="dotRail" role="tablist" aria-label="Destinations"></div>
+        <button type="button" class="nav-arrow" id="nextDest" aria-label="Next destination">→</button>
+      </div>
 
-                <div class="swiper-slide card-five">
-                    <span>Amazon</span>
-                    <div class="content">
-                        <h2>The Rainforest</h2>
-                        <p><i data-lucide="trees"></i> Jungle HighLife</p>
-                    </div>
-                </div>
-
-                <div class="swiper-slide card-six">
-                    <span>Exclusive</span>
-                    <div class="content">
-                        <h2>Eden Colony</h2>
-                        <p><i data-lucide="home"></i> Mangalpet Estate</p>
-                    </div>
-                </div>
-            </div>
-
-            <div class="swiper-pagination"></div>
-            <div class="swiper-button-next"></div>
-            <div class="swiper-button-prev"></div>
-        </div>
+      <div class="container cta-bar">
+        <button type="button" class="btn-accent" id="openGuideBtn">Open Field Guide &amp; Weather</button>
+        <button type="button" class="btn-outline" id="toggleRouteBtn">Add Stop to Trip Planner</button>
+      </div>
     </section>
+  </main>
 
-    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
-    <script src="https://unpkg.com/lucide@latest"></script>
-    <script src="./js/main.js"></script>
+  <!-- STAGE 2: DESTINATION FIELD GUIDE DRAWER -->
+  <div class="drawer-backdrop" id="guideDrawer" role="dialog" aria-modal="true" aria-labelledby="guideTitle" hidden>
+    <div class="drawer-panel">
+      <div class="drawer-head">
+        <div>
+          <span class="mono eyebrow" id="guideRegion">EAST ASIA · FIELD GUIDE</span>
+          <h2 id="guideTitle">Kyoto, Japan</h2>
+        </div>
+        <button type="button" class="pill-btn" id="closeGuideBtn">Close</button>
+      </div>
+
+      <div class="telemetry-grid mono" id="guideTelemetry"></div>
+
+      <section class="drawer-block">
+        <h3 class="mono">SEASONAL WEATHER MATRIX</h3>
+        <div class="season-grid mono" id="seasonGrid"></div>
+      </section>
+
+      <section class="drawer-block">
+        <h3 class="mono">NEIGHBORHOOD WAYPOINTS</h3>
+        <ul class="waypoint-list" id="waypointList"></ul>
+      </section>
+
+      <button type="button" class="btn-accent full" id="guideRouteBtn">Add Stop to Trip Planner</button>
+    </div>
+  </div>
+
+  <!-- STAGE 3: MULTI-STOP TRIP PLANNER DRAWER -->
+  <div class="drawer-backdrop" id="plannerDrawer" role="dialog" aria-modal="true" aria-labelledby="plannerTitle" hidden>
+    <div class="drawer-panel">
+      <div class="drawer-head">
+        <div>
+          <span class="mono eyebrow">STAGE 03 · ROUTE &amp; BUDGET</span>
+          <h2 id="plannerTitle">Multi-Stop Trip Planner</h2>
+        </div>
+        <button type="button" class="pill-btn" id="closePlannerBtn">Close</button>
+      </div>
+
+      <div class="budget-card mono">
+        <div class="budget-row"><span>TOTAL STOPS</span><strong id="planStops">0 Cities</strong></div>
+        <div class="budget-row"><span>TOTAL NIGHTS</span><strong id="planNights">0 Nights</strong></div>
+        <div class="budget-row"><span>EST. FLIGHTS + STAYS</span><strong id="planTotal" class="accent-val">$0</strong></div>
+      </div>
+
+      <div class="route-list" id="routeList"></div>
+
+      <div class="planner-foot">
+        <button type="button" class="btn-accent full" id="exportRouteBtn">Export Itinerary (.txt)</button>
+        <button type="button" class="btn-outline full" id="clearRouteBtn">Clear Route</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/main.js"></script>
 </body>
 </html>
