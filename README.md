@@ -1,8 +1,4 @@
 <div align="center">
-## 🚀 Live Demo
-
-**[View the live project on GitHub Pages](https://rexroshan002.github.io/Sample-Projects/)**
-
 
 <img src="./public/og-card.jpg" alt="Frontend Practice Library — Monochrome Editorial Showcase Hub" width="100%" />
 
@@ -40,12 +36,21 @@
 </div>
 
 ---
+<div align="center">
+
+# Frontend Practice Library
+
+**An interactive showcase hub and live engineering workbench for standalone HTML, CSS, and JavaScript web applications—built with React 19, Vite 8, Tailwind CSS v4, Express 5, and full static GitHub Pages support.**
+
+[![Live Demo](https://img.shields.io/badge/Live_Demo-GitHub_Pages-2563EB?style=for-the-badge&logo=githubpages&logoColor=white)](https://rexroshan002.github.io/Sample-Projects/)
+
 
 ## Overview
 
 **Frontend Practice Library** transforms a multi-track frontend repository into a unified, calm developer-tool workbench. Every demo runs live inside an interactive viewport frame (**Desktop `100%`**, **Tablet `768px`**, **Mobile `390px`**) alongside a **syntax-highlighted source inspector** and an **automated Design Rules extractor** that parses CSS custom properties, color palettes, typography scales, breakpoints, motion curves, and craft compliance directly from each project's source code.
 
 <details open>
+  
 <summary><strong>Key Capabilities at a Glance (Click to collapse / expand)</strong></summary>
 
 | Capability | Implementation | Where to Inspect |
