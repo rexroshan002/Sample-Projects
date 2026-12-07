@@ -10,7 +10,7 @@
 
 ## Learning Tracks
 
-### Track 01: UI Layouts (13 projects)
+### Track 01: UI Layouts (12 projects)
 Responsive landing pages, flexbox/grid compositions, glassmorphism, and parallax layouts.
 
 - [Loruki Cloud Hosting](https://rexroshan002.github.io/frontend-practice-library/demos/01-ui-layouts/responsive-flex-layout/index.html): 4-stage cloud platform with streaming CLI simulator, vCPU/RAM resource calculator, runnable SDK sandbox, and Deploy Wizard.
@@ -23,7 +23,6 @@ Responsive landing pages, flexbox/grid compositions, glassmorphism, and parallax
 - [StreamVault 2026 Streaming](https://rexroshan002.github.io/frontend-practice-library/demos/01-ui-layouts/netflix-landing/index.html): 3-stage streaming platform with multi-currency 4K plans, genre-filterable Canvas trailer deck, My List, and 3-step onboarding.
 - [Streamline Depth Parallax](https://rexroshan002.github.io/frontend-practice-library/demos/01-ui-layouts/parallax-landing/index.html): 3-stage storytelling showcase with reduced-motion-safe parallax, Chapter Rail, Canvas Showreel scrubber, and Dossier export.
 - [Spatial Architecture Monograph](https://rexroshan002.github.io/frontend-practice-library/demos/01-ui-layouts/parallax-multi-section/index.html): 3-stage architectural reader with Chapter Progress Rail, 6-plate scrubber + Spec Drawer, Light/Dark paper, and Edition Manifest.
-- [Phono Studio One Audio](https://rexroshan002.github.io/frontend-practice-library/demos/01-ui-layouts/phono-product-landing/dist/index.html): 3-stage audio flagship with 360° colorway viewer, real-time 3-band Web Audio EQ & ANC lab, and custom laser engraving.
 - [Sluralpright Developer Portal](https://rexroshan002.github.io/frontend-practice-library/demos/01-ui-layouts/pluralsight-homepage/index.html): 2-stage developer portal transitioning from entropy-checked Auth & SSO into a live Skill IQ Quiz and Course Progress Dashboard.
 - [AERO-X 3D Sneaker Studio](https://rexroshan002.github.io/frontend-practice-library/demos/01-ui-layouts/shoe-store-landing/index.html): 3-stage sneaker studio with cursor-tracking 3D tilt, US/UK/EU fit & midsole telemetry customizer, and promo reservation bag.
 

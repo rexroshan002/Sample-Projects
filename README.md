@@ -139,7 +139,7 @@ Expand any track below to inspect projects, jump directly to a **Workbench Deep 
 ### Track 01 — UI Layouts (`01-ui-layouts/`)
 
 <details>
-<summary><strong>📂 Expand Track 01 · Responsive Landings, Audio DSP, 3D Studios &amp; Multi-Page Systems (12 active builds + 1 slot)</strong></summary>
+<summary><strong>📂 Expand Track 01 · Responsive Landings, Audio Ecosystems, 3D Studios &amp; Multi-Page Systems (12 builds)</strong></summary>
 
 | # | Project | Summary &amp; Multi-Stage Flow | Key Tech &amp; APIs | Links |
 | :-: | :--- | :--- | :--- | :--- |
@@ -153,9 +153,8 @@ Expand any track below to inspect projects, jump directly to a **Workbench Deep 
 | **08** | **StreamVault 2026 Streaming** | 3-stage streaming flagship: INR/USD/EUR/GBP 4K plan matrix, genre-filtered catalog + Canvas trailer scrubber + My List, and 3-step member onboarding. | Multi-currency · `<canvas>` trailer · Persistent My List | [Folder](./01-ui-layouts/netflix-landing) · [Hub](https://rexroshan002.github.io/frontend-practice-library/#project=netflix-landing) |
 | **09** | **Streamline Depth Parallax** | 3-stage storytelling showcase: reduced-motion-safe parallax layers, `IntersectionObserver` Chapter Rail, 3-reel Canvas Showreel scrubber, Light/Dark paper &amp; Dossier export. | `IntersectionObserver` · Paper switch · Dossier download | [Folder](./01-ui-layouts/parallax-landing) · [Hub](https://rexroshan002.github.io/frontend-practice-library/#project=parallax-landing) |
 | **10** | **Spatial Architecture Monograph** | 3-stage architectural monograph reader: fixed-parallax chapters, 6-plate interactive archive &amp; elevation Spec Drawer, paper/type toggles, and Edition Manifest export. | Plate scrubber · Spec drawer · Manifest export | [Folder](./01-ui-layouts/parallax-multi-section) · [Hub](https://rexroshan002.github.io/frontend-practice-library/#project=parallax-multi-section) |
-| **11** | **Phono Studio One Audio** | *(Archived slot in repository tree; originally 3-stage Web Audio DSP flagship — folder currently cleaned)* | — | [Folder](./01-ui-layouts/phono-product-landing) |
-| **12** | **Sluralpright Developer Portal** | 2-stage developer portal transitioning from Sign In / Sign Up / SSO with Shannon entropy meter &amp; 1-click demo autofill into a persisted Skill Path Tracker &amp; 5-question Skill IQ quiz. | Shannon entropy · Quiz scorer · Course progress | [Folder](./01-ui-layouts/pluralsight-homepage) · [Hub](https://rexroshan002.github.io/frontend-practice-library/#project=pluralsight-homepage) |
-| **13** | **AERO-X 3D Sneaker Studio** | 3-stage sneaker studio: cursor-tracking 3D tilt colorway showcase, US/UK/EU size converter + midsole density telemetry, and size-locked Quick-Bag with promo codes. | Pointer 3D tilt · Size matrix · Cart reservation | [Folder](./01-ui-layouts/shoe-store-landing) · [Hub](https://rexroshan002.github.io/frontend-practice-library/#project=shoe-store-landing) |
+| **11** | **Sluralpright Developer Portal** | 2-stage developer portal transitioning from Sign In / Sign Up / SSO with Shannon entropy meter &amp; 1-click demo autofill into a persisted Skill Path Tracker &amp; 5-question Skill IQ quiz. | Shannon entropy · Quiz scorer · Course progress | [Folder](./01-ui-layouts/pluralsight-homepage) · [Hub](https://rexroshan002.github.io/frontend-practice-library/#project=pluralsight-homepage) |
+| **12** | **AERO-X 3D Sneaker Studio** | 3-stage sneaker studio: cursor-tracking 3D tilt colorway showcase, US/UK/EU size converter + midsole density telemetry, and size-locked Quick-Bag with promo codes. | Pointer 3D tilt · Size matrix · Cart reservation | [Folder](./01-ui-layouts/shoe-store-landing) · [Hub](https://rexroshan002.github.io/frontend-practice-library/#project=shoe-store-landing) |
 
 </details>
 

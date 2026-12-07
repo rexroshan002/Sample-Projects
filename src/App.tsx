@@ -15,15 +15,15 @@ import { ProjectWorkbench } from './components/ProjectWorkbench';
 import { CommandSearchModal } from './components/CommandSearchModal';
 import { resolvePublicUrl } from './utils/paths';
 
-const DEFAULT_TITLE = 'Frontend Practice Library — 27 Interactive Web Demos';
+const DEFAULT_TITLE = 'Frontend Practice Library — 26 Interactive Web Demos';
 const DEFAULT_DESCRIPTION =
-  'Explore 27 interactive HTML, CSS, and JavaScript web projects by Rex Roshan with live responsive viewports, source inspection, and extracted design rules.';
+  'Explore 26 interactive HTML, CSS, and JavaScript web projects by Rex Roshan with live responsive viewports, source inspection, and extracted design rules.';
 
 const LIBRARY_FAQ = [
   {
     question: 'What is included in the Frontend Practice Library?',
     answer:
-      'The library includes 27 standalone, multi-stage interactive web applications built with vanilla HTML, CSS, and JavaScript across four tracks: UI Layouts (13), DOM Projects (6), Logic Apps (4), and Advanced UI (4), all accessible inside a live responsive workbench.',
+      'The library includes 26 standalone, multi-stage interactive web applications built with vanilla HTML, CSS, and JavaScript across four tracks: UI Layouts (12), DOM Projects (6), Logic Apps (4), and Advanced UI (4), all accessible inside a live responsive workbench.',
   },
   {
     question: 'How do the interactive demos persist user state without a backend?',
@@ -33,12 +33,12 @@ const LIBRARY_FAQ = [
   {
     question: 'Does the showcase hub work statically on GitHub Pages?',
     answer:
-      'Yes. The production build uses relative asset paths, copies all 27 standalone demos into dist/demos, pre-generates static design-rules JSON files, and falls back seamlessly from Express API routes to static files so live previews, source inspection, and design-rules extraction work with zero server dependencies.',
+      'Yes. The production build uses relative asset paths, copies all 26 standalone demos into dist/demos, pre-generates static design-rules JSON files, and falls back seamlessly from Express API routes to static files so live previews, source inspection, and design-rules extraction work with zero server dependencies.',
   },
   {
-    question: 'What accessibility and motion standards do the 27 projects follow?',
+    question: 'What accessibility and motion standards do the 26 projects follow?',
     answer:
-      'All 27 projects pass a 6-point automated craft audit verifying CSS custom property design tokens, responsive media queries, semantic HTML landmarks with ARIA attributes, zero blocking alert() calls, zero placeholder Lorem ipsum copy, and prefers-reduced-motion support alongside muted-by-toggle Web Audio feedback.',
+      'All 26 projects pass a 6-point automated craft audit verifying CSS custom property design tokens, responsive media queries, semantic HTML landmarks with ARIA attributes, zero blocking alert() calls, zero placeholder Lorem ipsum copy, and prefers-reduced-motion support alongside muted-by-toggle Web Audio feedback.',
   },
 ];
 
@@ -210,7 +210,7 @@ export function App() {
             Frontend Practice Library
           </h1>
           <p className="mt-3 max-w-[60ch] text-[14px] leading-[1.6] text-[var(--text-secondary)]">
-            A curated interactive archive of 27 standalone HTML, CSS, and JavaScript builds by Rex
+            A curated interactive archive of 26 standalone HTML, CSS, and JavaScript builds by Rex
             Roshan. Open any card to test live responsive viewports and inspect the source code.
           </p>
           <div className="mt-4 flex flex-wrap items-center gap-x-2 gap-y-1 text-[12px] text-[var(--text-tertiary)] tabular-nums">
@@ -261,7 +261,7 @@ export function App() {
                 No matching projects
               </p>
               <p className="mt-1 max-w-[40ch] text-[13px] text-[var(--text-secondary)]">
-                Try clearing your search terms or switching back to all 27 frontend builds.
+                Try clearing your search terms or switching back to all 26 frontend builds.
               </p>
               <button
                 type="button"
@@ -412,7 +412,7 @@ export function App() {
               Architecture &amp; Reference
             </h2>
             <p className="mt-1.5 text-[13.5px] leading-relaxed text-[var(--text-secondary)]">
-              Concise answers covering the 27-project stack, client-side persistence, accessibility
+              Concise answers covering the 26-project stack, client-side persistence, accessibility
               checks, and static GitHub Pages deployment.
             </p>
           </div>
@@ -439,7 +439,7 @@ export function App() {
       <footer className="border-t border-[var(--border-subtle)] py-8">
         <div className="mx-auto flex max-w-[1240px] flex-col items-start justify-between gap-3 px-4 text-[12px] text-[var(--text-tertiary)] sm:flex-row sm:items-center sm:px-6 lg:px-8">
           <p className="m-0">
-            Frontend Practice Collection · Built by Rex Roshan · 27 interactive demos
+            Frontend Practice Collection · Built by Rex Roshan · {PROJECTS.length} interactive demos
           </p>
           <nav aria-label="Reference links" className="flex flex-wrap items-center gap-4">
             <a

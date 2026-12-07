@@ -112,8 +112,8 @@ async function run() {
   }
   const sitemapXml = await fs.readFile(path.join(DIST, 'sitemap.xml'), 'utf-8');
   const locCount = (sitemapXml.match(/<loc>/g) || []).length;
-  if (locCount < 28) {
-    errors.push(`sitemap.xml only contains ${locCount} URLs (expected >= 28 for hub + 27 demos)`);
+  if (locCount < PROJECTS.length + 1) {
+    errors.push(`sitemap.xml only contains ${locCount} URLs (expected >= ${PROJECTS.length + 1} for hub + ${PROJECTS.length} demos)`);
   }
   const llmsTxt = await fs.readFile(path.join(DIST, 'llms.txt'), 'utf-8');
   if (!llmsTxt.includes('llms-full.txt') || PROJECTS.some((p) => !llmsTxt.includes(p.title))) {
@@ -121,7 +121,7 @@ async function run() {
   }
   checks.push(`Crawl & AEO manifests (robots.txt, ${locCount}-URL sitemap.xml, llms.txt + llms-full.txt)`);
 
-  // 4. Verify all 27 projects in dist/demos/ + static design-rules JSON + per-page SEO & JSON-LD
+  // 4. Verify all projects in dist/demos/ + static design-rules JSON + per-page SEO & JSON-LD
   let htmlValidated = 0;
   let jsValidated = 0;
 
@@ -204,7 +204,7 @@ async function run() {
     }
   }
 
-  checks.push(`27/27 projects validated (${htmlValidated} HTML SEO/JSON-LD views, ${jsValidated} JS bundles, 27 static craft audits)`);
+  checks.push(`${PROJECTS.length}/${PROJECTS.length} projects validated (${htmlValidated} HTML SEO/JSON-LD views, ${jsValidated} JS bundles, ${PROJECTS.length} static craft audits)`);
 
   console.log(
     JSON.stringify(

@@ -82,7 +82,7 @@ export const TRACKS: TrackMeta[] = [
 ];
 
 export const PROJECTS: ProjectEntry[] = [
-  // ── 01 UI LAYOUTS (13) ──
+  // ── 01 UI LAYOUTS (12) ──
   {
     id: 'responsive-flex-layout',
     index: 1,
@@ -277,27 +277,8 @@ export const PROJECTS: ProjectEntry[] = [
     repairsApplied: 'Built 3-stage monograph reader: fixed-parallax chapters with IntersectionObserver rail, 6-plate interactive archive & elevation spec drawer, paper/type toggles, and downloadable Edition Manifest.',
   },
   {
-    id: 'phono-product-landing',
-    index: 11,
-    title: 'Phono Studio One Audio',
-    track: 'ui-layouts',
-    trackLabel: 'UI Layouts',
-    featured: true,
-    summary: '3-stage audio flagship with 360° colorway viewer, real-time 3-band Web Audio EQ & ANC lab, and custom laser engraving.',
-    tags: ['Web Audio DSP', 'ANC Simulator', 'Laser Engraving'],
-    entryPath: '/demos/01-ui-layouts/phono-product-landing/dist/index.html',
-    previewImage: '/demos/01-ui-layouts/phono-product-landing/dist/Screenshot%20(97).png',
-    stageKind: 'screenshot',
-    sourceFiles: [
-      { label: 'index.html', path: '01-ui-layouts/phono-product-landing/dist/index.html', language: 'html' },
-      { label: 'style.css', path: '01-ui-layouts/phono-product-landing/dist/css/style.css', language: 'css' },
-      { label: 'main.js', path: '01-ui-layouts/phono-product-landing/dist/js/main.js', language: 'javascript' },
-    ],
-    repairsApplied: 'Engineered 3-stage flagship: 4-angle studio viewer, live BiquadFilterNode 3-band EQ + ANC simulator + AnalyserNode FFT canvas, and live laser-engraved earcup pre-order flow.',
-  },
-  {
     id: 'pluralsight-homepage',
-    index: 12,
+    index: 11,
     title: 'Sluralpright Developer Portal',
     track: 'ui-layouts',
     trackLabel: 'UI Layouts',
@@ -316,7 +297,7 @@ export const PROJECTS: ProjectEntry[] = [
   },
   {
     id: 'shoe-store-landing',
-    index: 13,
+    index: 12,
     title: 'AERO-X 3D Sneaker Studio',
     track: 'ui-layouts',
     trackLabel: 'UI Layouts',
@@ -337,7 +318,7 @@ export const PROJECTS: ProjectEntry[] = [
   // ── 02 DOM PROJECTS (6) ──
   {
     id: 'event-countdown-timer',
-    index: 14,
+    index: 13,
     title: 'DevConnect Event Command Center',
     track: 'dom-projects',
     trackLabel: 'DOM Projects',
@@ -356,7 +337,7 @@ export const PROJECTS: ProjectEntry[] = [
   },
   {
     id: 'image-carousel-slider',
-    index: 15,
+    index: 14,
     title: 'Global Travel 3D Coverflow Atlas',
     track: 'dom-projects',
     trackLabel: 'DOM Projects',
@@ -374,7 +355,7 @@ export const PROJECTS: ProjectEntry[] = [
   },
   {
     id: 'marvel-slider',
-    index: 16,
+    index: 15,
     title: 'Multiverse Hero Dossier & Squad',
     track: 'dom-projects',
     trackLabel: 'DOM Projects',
@@ -393,7 +374,7 @@ export const PROJECTS: ProjectEntry[] = [
   },
   {
     id: 'rock-paper-scissors-game',
-    index: 17,
+    index: 16,
     title: 'Tactical RPS Duel Arena',
     track: 'dom-projects',
     trackLabel: 'DOM Projects',
@@ -412,7 +393,7 @@ export const PROJECTS: ProjectEntry[] = [
   },
   {
     id: 'scroll-animation-effects',
-    index: 18,
+    index: 17,
     title: 'Expanding Creator Network Studio',
     track: 'dom-projects',
     trackLabel: 'DOM Projects',
@@ -431,7 +412,7 @@ export const PROJECTS: ProjectEntry[] = [
   },
   {
     id: 'scroll-image-gallery',
-    index: 19,
+    index: 18,
     title: "Rex's Editography Darkroom",
     track: 'dom-projects',
     trackLabel: 'DOM Projects',
@@ -452,7 +433,7 @@ export const PROJECTS: ProjectEntry[] = [
   // ── 03 LOGIC APPS (4) ──
   {
     id: 'minesweeper-js-game',
-    index: 20,
+    index: 19,
     title: 'Tactical Minesweeper Pro',
     track: 'logic-apps',
     trackLabel: 'Logic Apps',
@@ -470,7 +451,7 @@ export const PROJECTS: ProjectEntry[] = [
   },
   {
     id: 'password-generator-app',
-    index: 21,
+    index: 20,
     title: 'KeyForge Cryptographic Suite',
     track: 'logic-apps',
     trackLabel: 'Logic Apps',
@@ -489,7 +470,7 @@ export const PROJECTS: ProjectEntry[] = [
   },
   {
     id: 'auth-ui-localstorage',
-    index: 22,
+    index: 21,
     title: 'Frost Pages Reading OS',
     track: 'logic-apps',
     trackLabel: 'Logic Apps',
@@ -507,7 +488,7 @@ export const PROJECTS: ProjectEntry[] = [
   },
   {
     id: 'contacts-manager-app',
-    index: 23,
+    index: 22,
     title: 'Pulse CRM Contact OS',
     track: 'logic-apps',
     trackLabel: 'Logic Apps',
@@ -528,7 +509,7 @@ export const PROJECTS: ProjectEntry[] = [
   // ── 04 ADVANCED UI (4) ──
   {
     id: 'microsoft-homepage-clone',
-    index: 24,
+    index: 23,
     title: 'Microsoft Fluent 2 Flagship',
     track: 'advanced-ui',
     trackLabel: 'Advanced UI',
@@ -547,7 +528,7 @@ export const PROJECTS: ProjectEntry[] = [
   },
   {
     id: 'personal-portfolio-v1',
-    index: 25,
+    index: 24,
     title: 'Rex Roshan Interactive Portfolio',
     track: 'advanced-ui',
     trackLabel: 'Advanced UI',
@@ -566,7 +547,7 @@ export const PROJECTS: ProjectEntry[] = [
   },
   {
     id: 'lume-modern-website',
-    index: 26,
+    index: 25,
     title: 'AppTheme Product Studio',
     track: 'advanced-ui',
     trackLabel: 'Advanced UI',
@@ -588,7 +569,7 @@ export const PROJECTS: ProjectEntry[] = [
   },
   {
     id: 'responsive-grid-demo',
-    index: 27,
+    index: 26,
     title: 'GridBizz Digital Agency',
     track: 'advanced-ui',
     trackLabel: 'Advanced UI',

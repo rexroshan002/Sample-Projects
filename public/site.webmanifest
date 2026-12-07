@@ -1,7 +1,7 @@
 {
   "name": "Frontend Practice Library — Rex Roshan",
   "short_name": "Frontend Library",
-  "description": "Interactive showcase hub for 27 HTML, CSS, and JavaScript frontend practice projects with live viewport previews, source inspection, and design rules.",
+  "description": "Interactive showcase hub for 26 HTML, CSS, and JavaScript frontend practice projects with live viewport previews, source inspection, and design rules.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
